@@ -29,7 +29,7 @@
       "url": "https://pomaroli.com.br/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://pomaroli.com.br/wp-content/uploads/2026/07/cubo-pomaroli-preto.png",
+        "url": "https://pomaroli.com.br/wp-content/uploads/2026/07/cubo-pomaroli-verde.png",
         "width": 512,
         "height": 512
       },
@@ -3246,8 +3246,8 @@ html, body {
 }
 
 /* ==============================================================
-   MENU FIXO BLINDADO — PÍLULA FLUTUANTE PERMANENTE POMAROLI
-   Design consistente no topo e ao rolar (elimina faixa cinza e travamentos)
+   MENU FIXO BLINDADO — ABERTO NO TOPO → PÍLULA FLUTUANTE AO ROLAR
+   Transição fluida entre barra completa no topo e pílula compacta no scroll
    ============================================================== */
 .pomaroli-root .nav,
 .nav {
@@ -3257,11 +3257,26 @@ html, body {
   right: 0 !important;
   width: 100% !important;
   z-index: 99999 !important;
+  background: rgba(245, 246, 241, 0.86) !important;
+  backdrop-filter: saturate(140%) blur(14px) !important;
+  -webkit-backdrop-filter: saturate(140%) blur(14px) !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(16, 18, 10, 0.08) !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  pointer-events: auto !important;
+  transition:
+    background 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 380ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.pomaroli-root .nav.is-scrolled,
+.nav.is-scrolled {
   background: transparent !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border: none !important;
-  border-bottom: none !important;
+  border-bottom-color: transparent !important;
   padding-top: 14px !important;
   padding-bottom: 14px !important;
   pointer-events: none !important;
@@ -3275,35 +3290,60 @@ main {
 
 .pomaroli-root .hero,
 .hero {
-  padding-top: 88px !important;
+  padding-top: 104px !important;
 }
 
 .pomaroli-root .nav__inner,
 .nav__inner {
   pointer-events: auto !important;
-  max-width: 860px !important;
-  width: max-content !important;
-  height: 56px !important;
+  width: 100% !important;
+  max-width: 1180px !important;
+  height: 68px !important;
   margin-inline: auto !important;
-  padding: 4px 8px 4px 14px !important;
+  padding: 0 24px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  box-sizing: border-box !important;
+  transition:
+    max-width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 320ms ease,
+    border-color 320ms ease,
+    border-radius 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms ease !important;
+}
+
+.pomaroli-root .nav.is-scrolled .nav__inner,
+.nav.is-scrolled .nav__inner {
+  pointer-events: auto !important;
+  width: calc(100% - 32px) !important;
+  max-width: 740px !important;
+  height: 56px !important;
+  padding: 4px 8px 4px 16px !important;
   background: rgba(255, 255, 255, 0.94) !important;
   border: 1px solid rgba(16, 18, 10, 0.14) !important;
   border-radius: 999px !important;
   box-shadow: 0 16px 40px -16px rgba(16, 24, 4, 0.22), 0 2px 8px rgba(16, 24, 4, 0.06) !important;
   backdrop-filter: saturate(140%) blur(16px) !important;
   -webkit-backdrop-filter: saturate(140%) blur(16px) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
   gap: 12px !important;
-  box-sizing: border-box !important;
 }
 
 .pomaroli-root .logo,
 .logo {
-  display: flex !important;
+  display: inline-flex !important;
   align-items: center !important;
-  justify-content: center !important;
+  justify-content: flex-start !important;
+  width: auto !important;
   padding: 0 !important;
   margin: 0 !important;
   flex-shrink: 0 !important;
@@ -3402,11 +3442,23 @@ main {
 @media (max-width: 768px) {
   .pomaroli-root .nav,
   .nav {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .pomaroli-root .nav.is-scrolled,
+  .nav.is-scrolled {
     padding-top: 10px !important;
     padding-bottom: 10px !important;
   }
   .pomaroli-root .nav__inner,
   .nav__inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 60px !important;
+    padding: 0 16px !important;
+  }
+  .pomaroli-root .nav.is-scrolled .nav__inner,
+  .nav.is-scrolled .nav__inner {
     width: calc(100% - 24px) !important;
     max-width: calc(100% - 24px) !important;
     height: 52px !important;
@@ -3543,7 +3595,7 @@ h2.finalcta__title {
   <header class="nav">
     <div class="nav__inner container">
       <a href="/plataforma-de-questoes/" class="logo" aria-label="Pomaroli — início">
-        <img src="https://pomaroli.com.br/wp-content/uploads/2026/07/cubo-pomaroli-preto.png" alt="Pomaroli" class="logo__img" width="28" height="32" loading="eager" decoding="async" fetchpriority="high" style="width: 28px !important; max-width: 28px !important; height: 32px !important; max-height: 32px !important; object-fit: contain !important; display: block !important; margin: 0 !important;" />
+        <img src="https://pomaroli.com.br/wp-content/uploads/2026/07/cubo-pomaroli-verde.png" alt="Pomaroli" class="logo__img" width="28" height="32" loading="eager" decoding="async" fetchpriority="high" style="width: 28px !important; max-width: 28px !important; height: 32px !important; max-height: 32px !important; object-fit: contain !important; display: block !important; margin: 0 !important;" />
       </a>
 
       <nav class="nav__pill" aria-label="Navegação principal">
@@ -3555,7 +3607,7 @@ h2.finalcta__title {
       </nav>
 
       <div class="nav__actions">
-        <a href="/plataforma-de-questoes/" class="btn btn--ghost btn--nav">Entrar</a>
+        <a href="https://questoes.pomaroli.com.br/" class="btn btn--ghost btn--nav">Entrar</a>
         <a href="#planos" class="btn btn--lime btn--sm nav__cta-scroll" hidden><span class="btn__label">Ver Planos</span></a>
         <button class="nav__burger" aria-label="Abrir menu" aria-expanded="false">
           <span></span><span></span>
@@ -3570,7 +3622,7 @@ h2.finalcta__title {
       <a href="#faq">Dúvidas</a>
       <a href="/blog">Blog</a>
       <a href="#planos" class="btn btn--lime btn--block"><span class="btn__label">Ver Planos</span></a>
-      <a href="/plataforma-de-questoes/" class="btn btn--ghost">Entrar</a>
+      <a href="https://questoes.pomaroli.com.br/" class="btn btn--ghost">Entrar</a>
     </div>
   </header>
 
@@ -4068,7 +4120,7 @@ h2.finalcta__title {
     <div class="container footer__inner">
       <div class="footer__brand">
         <a href="/plataforma-de-questoes/" class="logo">
-          <img src="https://pomaroli.com.br/wp-content/uploads/2026/07/cubo-pomaroli-preto.png" alt="Pomaroli" class="logo__img" width="28" height="32" loading="lazy" decoding="async" style="width: 28px !important; max-width: 28px !important; height: 32px !important; max-height: 32px !important; object-fit: contain !important; display: block !important; margin: 0 !important;" />
+          <img src="https://pomaroli.com.br/wp-content/uploads/2026/07/cubo-pomaroli-verde.png" alt="Pomaroli" class="logo__img" width="28" height="32" loading="lazy" decoding="async" style="width: 28px !important; max-width: 28px !important; height: 32px !important; max-height: 32px !important; object-fit: contain !important; display: block !important; margin: 0 !important;" />
         </a>
         <p>Plataforma white-label de questões para cursos de concurso.</p>
       </div>
@@ -4131,7 +4183,7 @@ h2.finalcta__title {
     if (scrollTicking) return;
     scrollTicking = true;
     requestAnimationFrame(() => {
-      const y = window.scrollY;
+      const y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
       nav.classList.toggle("is-scrolled", y > 24);
       if (mockup) if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         mockup.classList.toggle("is-flat", y > 40);
