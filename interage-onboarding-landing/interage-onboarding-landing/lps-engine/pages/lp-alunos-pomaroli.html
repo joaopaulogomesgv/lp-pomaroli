@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Pomaroli — Estude o que mais cai com edital verticalizado, questões e simulados</title>
+  <meta name="description" content="Saiba exatamente o que estudar todo dia com edital verticalizado, 96 mil+ questões reais, simulados cronometrados e estudo que se adapta aos seus pontos fracos. Experimente 7 dias grátis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ====================================================================
+       POMAROLI — LARGURA TOTAL NO WORDPRESS / ELEMENTOR CANVAS
+       ==================================================================== -->
+  <style id="pomaroli-fullwidth-wp">
+    :root {
+      --wp--style--global--content-size: 100% !important;
+      --wp--style--global--wide-size: 100% !important;
+      --wp--style--root--padding-left: 0 !important;
+      --wp--style--root--padding-right: 0 !important;
+      --wp--style--root--padding-top: 0 !important;
+      --wp--style--root--padding-bottom: 0 !important;
+    }
+    main.wp-block-group,
+    main#wp--skip-link--target,
+    .entry-content,
+    .wp-block-post-content,
+    main .is-layout-constrained,
+    main .has-global-padding,
+    .elementor,
+    .elementor-section,
+    .elementor-container,
+    .elementor-widget-container,
+    .e-con,
+    .e-con-inner {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .is-layout-constrained > * { margin-block-start: 0 !important; }
+    .wp-site-blocks > header,
+    .wp-site-blocks > footer,
+    .wp-site-blocks > .wp-block-template-part,
+    header.wp-block-template-part,
+    footer.wp-block-template-part,
+    .wp-block-post-title { display: none !important; }
+  </style>
+  <script id="pomaroli-fullwidth-wp-js">
+    (function () {
+      function pomaroliFullWidth() {
+        var nodes = document.querySelectorAll(".is-layout-constrained, .has-global-padding");
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].classList.remove("is-layout-constrained", "has-global-padding");
+          nodes[i].style.margin = "0";
+          nodes[i].style.padding = "0";
+          nodes[i].style.maxWidth = "none";
+        }
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", pomaroliFullWidth);
+      } else {
+        pomaroliFullWidth();
+      }
+    })();
+  </script>
+
+  <!-- ====================================================================
+       DESIGN SYSTEM — POMAROLI LP DIDÁTICA & LIMPA (ALUNOS)
+       Classes isoladas com prefixo .pm- para zero conflito no WordPress
+       ==================================================================== -->
+  <style id="pomaroli-lp-clean-css">
+    :root,
+    html,
+    body {
+      color-scheme: light !important;
+      --pm-bg: #ffffff;
+      --pm-bg-soft: #f5f6f1;
+      --pm-bg-dark: #10120a;
+      --pm-bg-dark-card: #181b10;
+      --pm-text-1: #10120a;
+      --pm-text-2: rgba(16, 18, 10, 0.68);
+      --pm-text-3: rgba(16, 18, 10, 0.46);
+      --pm-lime: #b9d806;
+      --pm-lime-hover: #c9ea0c;
+      --pm-lime-ink: #0c0f02;
+      --pm-lime-text: #4d5f04;
+      --pm-lime-soft: rgba(185, 216, 6, 0.16);
+      --pm-border: rgba(16, 18, 10, 0.1);
+      --pm-border-strong: rgba(16, 18, 10, 0.18);
+      --pm-shadow-sm: 0 2px 10px rgba(16, 18, 10, 0.05);
+      --pm-shadow-md: 0 18px 44px -14px rgba(16, 18, 10, 0.1);
+      --pm-shadow-lg: 0 28px 64px -18px rgba(16, 18, 10, 0.16);
+      --pm-font-display: "Bricolage Grotesque", -apple-system, sans-serif;
+      --pm-font-body: "Inter", -apple-system, sans-serif;
+      --pm-font-mono: "JetBrains Mono", monospace;
+    }
+
+    .pm-page,
+    .pm-page * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    html,
+    body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      background: var(--pm-bg) !important;
+      color: var(--pm-text-1) !important;
+      font-family: var(--pm-font-body) !important;
+      line-height: 1.55;
+      overflow-x: clip !important;
+    }
+
+    .pm-page {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background: var(--pm-bg);
+      color: var(--pm-text-1);
+      font-family: var(--pm-font-body);
+    }
+
+    .pm-hero__grid > *,
+    .pm-bancas__grid > *,
+    .pm-showcase > *,
+    .pm-pillars > *,
+    .pm-careers > *,
+    .pm-plans > *,
+    .pm-footer__grid > *,
+    .pm-app-kpis > *,
+    .pm-filter-row > * {
+      min-width: 0;
+    }
+
+    .pm-page a { text-decoration: none; color: inherit; }
+    .pm-page ul { list-style: none; margin: 0; padding: 0; }
+    .pm-page h1, .pm-page h2, .pm-page h3, .pm-page h4, .pm-page p { margin: 0; }
+
+    .pm-container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .pm-container--narrow { max-width: 820px; }
+
+    /* ============ BOTÕES BLINDADOS (ALTURA E PROPORÇÃO UNIFICADAS) ============ */
+    html body .pm-btn-lime,
+    .pm-btn-lime,
+    html body .pm-btn-dark,
+    .pm-btn-dark,
+    html body .pm-btn-outline,
+    .pm-btn-outline {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 9px !important;
+      height: 52px !important;
+      min-height: 52px !important;
+      max-height: 52px !important;
+      padding: 0 28px !important;
+      border-radius: 999px !important;
+      font-family: var(--pm-font-body) !important;
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.01em !important;
+      line-height: 1 !important;
+      box-sizing: border-box !important;
+      cursor: pointer !important;
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      position: relative !important;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+    }
+
+    html body .pm-btn-lime,
+    .pm-btn-lime {
+      background: linear-gradient(180deg, #c6e608 0%, #b4d305 100%) !important;
+      color: #0c0f02 !important;
+      border: 1.5px solid rgba(92, 114, 0, 0.28) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 10px 24px -10px rgba(138, 166, 0, 0.55),
+        0 2px 6px rgba(16, 18, 10, 0.06) !important;
+    }
+
+    html body .pm-btn-lime:hover,
+    .pm-btn-lime:hover {
+      background: linear-gradient(180deg, #d1f20c 0%, #bddc06 100%) !important;
+      color: #0c0f02 !important;
+      transform: translateY(-2px) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 16px 30px -10px rgba(138, 166, 0, 0.65),
+        0 4px 10px rgba(16, 18, 10, 0.08) !important;
+    }
+
+    html body .pm-btn-lime:active,
+    .pm-btn-lime:active,
+    html body .pm-btn-outline:active,
+    .pm-btn-outline:active,
+    html body .pm-btn-dark:active,
+    .pm-btn-dark:active {
+      transform: translateY(0) scale(0.985) !important;
+    }
+
+    html body .pm-btn-dark,
+    .pm-btn-dark {
+      background: #10120a !important;
+      background-color: #10120a !important;
+      color: #ffffff !important;
+      border: 1.5px solid #10120a !important;
+      box-shadow: 0 8px 20px -10px rgba(16, 18, 10, 0.45) !important;
+    }
+
+    html body .pm-btn-dark:hover,
+    .pm-btn-dark:hover {
+      background: #232815 !important;
+      color: #ffffff !important;
+      transform: translateY(-2px) !important;
+    }
+
+    html body .pm-btn-outline,
+    .pm-btn-outline {
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+      color: #10120a !important;
+      font-weight: 600 !important;
+      border: 1.5px solid rgba(16, 18, 10, 0.16) !important;
+      box-shadow: 0 2px 8px rgba(16, 18, 10, 0.05) !important;
+    }
+
+    html body .pm-btn-outline:hover,
+    .pm-btn-outline:hover {
+      border-color: rgba(16, 18, 10, 0.38) !important;
+      background: #f8f9f5 !important;
+      color: #10120a !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 10px 22px -12px rgba(16, 18, 10, 0.18) !important;
+    }
+
+    html body .pm-btn-sm,
+    .pm-btn-sm {
+      height: 40px !important;
+      min-height: 40px !important;
+      max-height: 40px !important;
+      padding: 0 18px !important;
+      font-size: 13.5px !important;
+    }
+
+    .pm-btn-full { width: 100% !important; }
+
+    .pm-btn-lime svg,
+    .pm-btn-dark svg,
+    .pm-btn-outline svg {
+      width: 16px !important;
+      height: 16px !important;
+      flex-shrink: 0 !important;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    .pm-btn-lime:hover svg,
+    .pm-btn-dark:hover svg,
+    .pm-btn-outline:hover svg {
+      transform: translateX(4px) !important;
+    }
+
+    /* ============ HEADER LIMPO (ABERTO NO TOPO -> PÍLULA AO ROLAR) ============ */
+    .pm-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: saturate(140%) blur(14px);
+      -webkit-backdrop-filter: saturate(140%) blur(14px);
+      border-bottom: 1px solid var(--pm-border);
+      transition: background 0.3s ease, border-color 0.3s ease, padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pm-nav.is-scrolled {
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom-color: transparent;
+      padding: 12px 16px;
+      pointer-events: none;
+    }
+
+    .pm-nav__inner {
+      width: 100%;
+      max-width: 1160px;
+      height: 72px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      pointer-events: auto;
+      border: 1px solid transparent;
+      border-radius: 0px;
+      transition:
+        max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.32s ease,
+        padding 0.32s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        border-radius 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.32s ease;
+    }
+
+    .pm-nav.is-scrolled .pm-nav__inner {
+      max-width: 820px;
+      height: 58px;
+      padding: 0 10px 0 18px;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(16, 18, 10, 0.14);
+      border-radius: 999px;
+      box-shadow: 0 16px 40px -16px rgba(16, 18, 10, 0.2), 0 2px 8px rgba(16, 18, 10, 0.06);
+      backdrop-filter: saturate(140%) blur(16px);
+      -webkit-backdrop-filter: saturate(140%) blur(16px);
+    }
+
+    .pm-nav.is-scrolled .pm-nav__links {
+      gap: 2px;
+    }
+
+    .pm-nav.is-scrolled .pm-nav__links a {
+      padding: 7px 10px;
+      font-size: 13.5px;
+    }
+
+    .pm-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .pm-brand__img {
+      width: 28px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .pm-brand__name {
+      font-family: var(--pm-font-display);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--pm-text-1);
+    }
+
+    .pm-nav__links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pm-nav__links a {
+      padding: 8px 13px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--pm-text-2);
+      border-radius: 999px;
+      transition: color 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .pm-nav__links a:hover {
+      color: var(--pm-text-1);
+      background: rgba(16, 18, 10, 0.05);
+    }
+
+    .pm-nav__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .pm-burger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      outline: none !important;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .pm-burger span {
+      width: 17px;
+      height: 2px;
+      background: var(--pm-text-1);
+      border-radius: 2px;
+    }
+
+    .pm-mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px 24px 22px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--pm-border);
+      pointer-events: auto;
+    }
+
+    .pm-mobile-menu.is-open { display: flex; }
+
+    .pm-mobile-menu a {
+      padding: 10px 8px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--pm-text-1);
+    }
+
+    /* ============ HERO LIMPO & DIDÁTICO ============ */
+    .pm-hero {
+      padding: 124px 0 76px;
+      background:
+        radial-gradient(640px 420px at 82% 24%, rgba(185, 216, 6, 0.16), transparent 70%),
+        radial-gradient(520px 360px at 12% 18%, rgba(185, 216, 6, 0.08), transparent 70%),
+        #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pm-hero__grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pm-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--pm-bg-soft);
+      border: 1px solid var(--pm-border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--pm-text-2);
+      margin-bottom: 22px;
+    }
+
+    .pm-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #84cc16;
+      box-shadow: 0 0 0 4px rgba(185, 216, 6, 0.25);
+    }
+
+    .pm-hero__title {
+      font-family: var(--pm-font-display);
+      font-size: clamp(34px, 4.3vw, 54px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.032em;
+      color: var(--pm-text-1);
+      margin-bottom: 20px;
+    }
+
+    .pm-hero__title mark {
+      background: linear-gradient(180deg, transparent 58%, rgba(185, 216, 6, 0.55) 58%);
+      color: inherit;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    .pm-hero__sub {
+      font-size: 17px;
+      line-height: 1.62;
+      color: var(--pm-text-2);
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .pm-hero__cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pm-hero__note {
+      font-size: 13px;
+      color: var(--pm-text-3);
+      margin-bottom: 28px;
+    }
+
+    .pm-hero__trust {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--pm-border);
+    }
+
+    .pm-trust-stat strong {
+      display: block;
+      font-family: var(--pm-font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--pm-text-1);
+      line-height: 1.1;
+    }
+
+    .pm-trust-stat span {
+      font-size: 12px;
+      color: var(--pm-text-3);
+    }
+
+    .pm-trust-div {
+      width: 1px;
+      height: 30px;
+      background: var(--pm-border);
+    }
+
+    /* ============ MOCKUP VISUAL DO HERO (ESTILO ESTUDEI / 123) ============ */
+    .pm-hero-visual {
+      position: relative;
+    }
+
+    .pm-app-window {
+      background: #ffffff;
+      border: 1px solid var(--pm-border-strong);
+      border-radius: 22px;
+      box-shadow: var(--pm-shadow-lg);
+      overflow: hidden;
+    }
+
+    .pm-app-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: var(--pm-bg-soft);
+      border-bottom: 1px solid var(--pm-border);
+    }
+
+    .pm-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pm-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .pm-dots i:nth-child(1) { background: #ff5f57; }
+    .pm-dots i:nth-child(2) { background: #febc2e; }
+    .pm-dots i:nth-child(3) { background: #28c840; }
+
+    .pm-app-url {
+      font-family: var(--pm-font-mono);
+      font-size: 11px;
+      color: var(--pm-text-3);
+      background: #ffffff;
+      border: 1px solid var(--pm-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .pm-app-body {
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .pm-app-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .pm-kpi {
+      background: var(--pm-bg-soft);
+      border: 1px solid var(--pm-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .pm-kpi span {
+      display: block;
+      font-size: 11px;
+      color: var(--pm-text-3);
+      margin-bottom: 4px;
+    }
+
+    .pm-kpi strong {
+      font-family: var(--pm-font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--pm-text-1);
+    }
+
+    .pm-kpi--accent {
+      background: rgba(185, 216, 6, 0.16);
+      border-color: rgba(122, 148, 0, 0.3);
+    }
+
+    .pm-kpi--accent strong { color: var(--pm-lime-text); }
+
+    .pm-q-box {
+      background: #ffffff;
+      border: 1px solid var(--pm-border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .pm-q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pm-q-tag {
+      font-family: var(--pm-font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--pm-lime-text);
+      background: var(--pm-lime-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .pm-q-org {
+      font-size: 11.5px;
+      color: var(--pm-text-3);
+    }
+
+    .pm-q-text {
+      font-size: 13.5px;
+      color: var(--pm-text-1);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .pm-ia-box {
+      background: #10120a;
+      color: #f5f7ee;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .pm-ia-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--pm-font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #b9d806;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 5px;
+    }
+
+    .pm-ia-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #b9d806;
+    }
+
+    .pm-float-pill {
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1px solid var(--pm-border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--pm-shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+
+    .pm-float-pill strong { color: var(--pm-text-1); }
+    .pm-float-pill span { color: var(--pm-text-2); }
+    .pm-float-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--pm-lime-soft);
+      color: var(--pm-lime-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ============ FAIXA DE BANCAS (INSPIRADA 123 QUESTÕES) ============ */
+    .pm-bancas {
+      background: var(--pm-bg-soft);
+      border-top: 1px solid var(--pm-border);
+      border-bottom: 1px solid var(--pm-border);
+      padding: 44px 0;
+    }
+
+    .pm-bancas__title {
+      text-align: center;
+      font-family: var(--pm-font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--pm-text-1);
+      margin-bottom: 6px;
+    }
+
+    .pm-bancas__sub {
+      text-align: center;
+      font-size: 14px;
+      color: var(--pm-text-2);
+      margin-bottom: 24px;
+    }
+
+    .pm-bancas__grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .pm-banca-chip {
+      background: #ffffff;
+      border: 1px solid var(--pm-border);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      font-family: var(--pm-font-display);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--pm-text-1);
+      letter-spacing: -0.01em;
+      box-shadow: var(--pm-shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pm-banca-chip:hover {
+      transform: translateY(-2px);
+      border-color: rgba(122, 148, 0, 0.45);
+    }
+
+    .pm-banca-chip small {
+      display: block;
+      font-family: var(--pm-font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--pm-text-3);
+      margin-top: 3px;
+    }
+
+    /* ============ SEÇÕES GENÉRICAS ============ */
+    .pm-section {
+      padding: 84px 0;
+    }
+
+    .pm-section--soft {
+      background: var(--pm-bg-soft);
+      border-top: 1px solid var(--pm-border);
+      border-bottom: 1px solid var(--pm-border);
+    }
+
+    .pm-section--dark {
+      background: var(--pm-bg-dark);
+      color: #f5f7ee;
+    }
+
+    .pm-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 52px;
+    }
+
+    .pm-eyebrow {
+      display: inline-block;
+      font-family: var(--pm-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pm-lime-text);
+      background: var(--pm-lime-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .pm-section--dark .pm-eyebrow {
+      color: #b9d806;
+      background: rgba(185, 216, 6, 0.14);
+    }
+
+    .pm-title {
+      font-family: var(--pm-font-display);
+      font-size: clamp(28px, 3.3vw, 40px);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      color: var(--pm-text-1);
+      margin-bottom: 14px;
+    }
+
+    .pm-section--dark .pm-title { color: #ffffff; }
+
+    .pm-title em {
+      font-style: normal;
+      color: var(--pm-lime-text);
+    }
+
+    .pm-section--dark .pm-title em { color: #b9d806; }
+
+    .pm-desc {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--pm-text-2);
+    }
+
+    .pm-section--dark .pm-desc { color: rgba(245, 247, 238, 0.7); }
+
+    /* ============ VITRINE 2x2 COM UI PREVIEWS (DIDÁTICA) ============ */
+    .pm-showcase {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .pm-show-card {
+      background: #ffffff;
+      border: 1px solid var(--pm-border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--pm-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .pm-show-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--pm-border-strong);
+      box-shadow: var(--pm-shadow-md);
+    }
+
+    .pm-ui-preview {
+      background: var(--pm-bg-soft);
+      border: 1px solid var(--pm-border);
+      border-radius: 16px;
+      padding: 18px;
+      min-height: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .pm-filter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pm-filter-box {
+      background: #ffffff;
+      border: 1px solid var(--pm-border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--pm-text-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pm-filter-box strong { color: var(--pm-text-1); font-weight: 600; }
+
+    .pm-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pm-mini-chip {
+      font-family: var(--pm-font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--pm-border);
+      color: var(--pm-text-2);
+    }
+
+    .pm-mini-chip--active {
+      background: #b9d806;
+      border-color: #b9d806;
+      color: #0c0f02;
+    }
+
+    .pm-bar-item {
+      display: grid;
+      gap: 5px;
+      font-size: 12px;
+    }
+
+    .pm-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--pm-text-2);
+    }
+
+    .pm-bar-meta strong { color: var(--pm-text-1); }
+
+    .pm-bar-track {
+      height: 8px;
+      background: rgba(16, 18, 10, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .pm-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8ba800, #b9d806);
+    }
+
+    .pm-fc-card {
+      background: #ffffff;
+      border: 1px solid var(--pm-border);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--pm-shadow-sm);
+    }
+
+    .pm-fc-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--pm-font-mono);
+      font-size: 10.5px;
+      color: var(--pm-lime-text);
+      margin-bottom: 6px;
+    }
+
+    .pm-fc-q {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--pm-text-1);
+      margin-bottom: 10px;
+    }
+
+    .pm-fc-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-size: 11px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .pm-fc-btns span {
+      padding: 5px 6px;
+      border-radius: 8px;
+      background: var(--pm-bg-soft);
+      border: 1px solid var(--pm-border);
+      color: var(--pm-text-2);
+    }
+
+    .pm-fc-btns .is-good {
+      background: var(--pm-lime-soft);
+      border-color: rgba(122, 148, 0, 0.35);
+      color: var(--pm-lime-text);
+    }
+
+    .pm-show-tag {
+      display: inline-block;
+      font-family: var(--pm-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pm-lime-text);
+      background: var(--pm-lime-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .pm-show-title {
+      font-family: var(--pm-font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--pm-text-1);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .pm-show-desc {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--pm-text-2);
+    }
+
+    /* ============ 6 PILARES (FAIXA ESCURA INSPIRADA ESTUDEI) ============ */
+    .pm-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+
+    .pm-pillar {
+      background: var(--pm-bg-dark-card);
+      border: 1px solid rgba(185, 216, 6, 0.16);
+      border-radius: 20px;
+      padding: 26px 24px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pm-pillar:hover {
+      transform: translateY(-3px);
+      border-color: rgba(185, 216, 6, 0.45);
+    }
+
+    .pm-pillar__num {
+      font-family: var(--pm-font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #b9d806;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .pm-pillar__title {
+      font-family: var(--pm-font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .pm-pillar__text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(245, 247, 238, 0.68);
+    }
+
+    .pm-center-cta {
+      text-align: center;
+    }
+
+    /* ============ CARREIRAS ============ */
+    .pm-careers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .pm-career {
+      background: #ffffff;
+      border: 1px solid var(--pm-border);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: var(--pm-shadow-sm);
+    }
+
+    .pm-career__tag {
+      font-family: var(--pm-font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--pm-lime-text);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .pm-career h3 {
+      font-family: var(--pm-font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--pm-text-1);
+      margin-bottom: 6px;
+    }
+
+    .pm-career p {
+      font-size: 13.5px;
+      color: var(--pm-text-2);
+      line-height: 1.5;
+    }
+
+    /* ============ PLANOS + BANNER 7 DIAS GRÁTIS ============ */
+    .pm-trial-banner {
+      background: #10120a;
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 26px 32px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      border: 1px solid rgba(185, 216, 6, 0.35);
+      box-shadow: var(--pm-shadow-md);
+    }
+
+    .pm-trial-banner__eyebrow {
+      font-family: var(--pm-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #b9d806;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .pm-trial-banner h3 {
+      font-family: var(--pm-font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .pm-trial-banner p {
+      font-size: 14px;
+      color: rgba(245, 247, 238, 0.72);
+    }
+
+    .pm-plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .pm-plan {
+      background: #ffffff;
+      border: 1px solid var(--pm-border);
+      border-radius: 24px;
+      padding: 32px 26px;
+      box-shadow: var(--pm-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .pm-plan:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--pm-shadow-md);
+    }
+
+    .pm-plan--featured {
+      border: 2px solid #b9d806;
+      box-shadow: 0 22px 52px -18px rgba(185, 216, 6, 0.35);
+    }
+
+    .pm-plan__badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #b9d806;
+      color: #0c0f02;
+      font-family: var(--pm-font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pm-plan__name {
+      font-family: var(--pm-font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--pm-text-1);
+      margin-bottom: 6px;
+    }
+
+    .pm-plan__for {
+      font-size: 13.5px;
+      color: var(--pm-text-2);
+      margin-bottom: 20px;
+    }
+
+    .pm-plan__price {
+      font-family: var(--pm-font-display);
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--pm-text-1);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--pm-border);
+    }
+
+    .pm-plan__price small {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--pm-lime-text);
+      margin-right: 3px;
+    }
+
+    .pm-plan__price span {
+      font-family: var(--pm-font-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--pm-text-3);
+    }
+
+    .pm-plan__list {
+      display: grid;
+      gap: 11px;
+      margin-bottom: 28px;
+    }
+
+    .pm-plan__list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.5px;
+      color: var(--pm-text-2);
+      line-height: 1.45;
+    }
+
+    .pm-plan__list li strong { color: var(--pm-text-1); }
+
+    .pm-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--pm-lime-soft);
+      color: var(--pm-lime-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ============ FAQ ============ */
+    .pm-faq {
+      display: grid;
+      gap: 12px;
+    }
+
+    .pm-faq__item {
+      background: #ffffff;
+      border: 1px solid var(--pm-border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .pm-faq__item summary {
+      padding: 20px 22px;
+      font-family: var(--pm-font-display);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--pm-text-1);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .pm-faq__item summary::-webkit-details-marker { display: none; }
+
+    .pm-faq__plus {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--pm-bg-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--pm-font-mono);
+      font-size: 15px;
+      color: var(--pm-text-2);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .pm-faq__item[open] .pm-faq__plus {
+      transform: rotate(45deg);
+      background: #b9d806;
+      color: #0c0f02;
+    }
+
+    .pm-faq__item p {
+      padding: 0 22px 20px;
+      font-size: 14.5px;
+      color: var(--pm-text-2);
+      line-height: 1.62;
+    }
+
+    /* ============ CTA FINAL ============ */
+    .pm-final-cta {
+      background: var(--pm-bg-soft);
+      border: 1px solid var(--pm-border-strong);
+      border-radius: 28px;
+      padding: 58px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pm-final-cta::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #b9d806, transparent);
+    }
+
+    .pm-final-cta__actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    /* ============ FOOTER ============ */
+    .pm-footer {
+      background: var(--pm-bg-soft);
+      border-top: 1px solid var(--pm-border);
+      padding: 54px 0 32px;
+    }
+
+    .pm-footer__grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--pm-border);
+    }
+
+    .pm-footer__tag {
+      font-size: 13.5px;
+      color: var(--pm-text-2);
+      margin-top: 12px;
+      max-width: 280px;
+      line-height: 1.55;
+    }
+
+    .pm-footer h4 {
+      font-family: var(--pm-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pm-text-3);
+      margin-bottom: 12px;
+    }
+
+    .pm-footer__col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .pm-footer__col a {
+      font-size: 13.5px;
+      color: var(--pm-text-2);
+      transition: color 0.15s ease;
+    }
+
+    .pm-footer__col a:hover { color: var(--pm-text-1); }
+
+    .pm-footer__bottom {
+      padding-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--pm-text-3);
+    }
+
+    .pm-footer__links {
+      display: flex;
+      gap: 18px;
+    }
+
+    /* ============ RESPONSIVO ============ */
+    @media (max-width: 980px) {
+      .pm-hero__grid { grid-template-columns: 1fr; gap: 36px; }
+      .pm-bancas__grid { grid-template-columns: repeat(3, 1fr); }
+      .pm-showcase { grid-template-columns: 1fr; }
+      .pm-pillars { grid-template-columns: repeat(2, 1fr); }
+      .pm-careers { grid-template-columns: repeat(2, 1fr); }
+      .pm-plans { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
+      .pm-footer__grid { grid-template-columns: 1fr 1fr; }
+      .pm-nav__links { display: none; }
+      .pm-nav__actions .pm-btn-outline,
+      .pm-nav__actions .pm-btn-lime { display: none !important; }
+      .pm-burger { display: flex; }
+      .pm-nav.is-scrolled { padding: 10px 14px; }
+      .pm-nav.is-scrolled .pm-nav__inner {
+        max-width: 100%;
+        height: 54px;
+        padding: 0 12px 0 16px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .pm-container { padding: 0 16px; }
+      .pm-nav__inner { height: 60px; padding: 0 16px; }
+      .pm-nav.is-scrolled { padding: 8px 12px; }
+      .pm-nav.is-scrolled .pm-nav__inner { height: 52px; padding: 0 10px 0 14px; }
+      .pm-mobile-menu { padding: 14px 16px 20px; }
+
+      .pm-hero { padding: 86px 0 48px; }
+      .pm-pill-badge {
+        font-size: 11.5px;
+        padding: 5px 12px;
+        margin-bottom: 16px;
+        max-width: 100%;
+        line-height: 1.35;
+      }
+      .pm-hero__title { font-size: 31px; line-height: 1.12; margin-bottom: 14px; }
+      .pm-hero__sub { font-size: 15px; line-height: 1.55; margin-bottom: 22px; }
+      .pm-hero__cta { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 12px; }
+      .pm-hero__note { font-size: 12px; text-align: center; margin-bottom: 22px; }
+
+      .pm-hero__trust {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        text-align: center;
+        padding-top: 16px;
+      }
+      .pm-trust-div { display: none; }
+      .pm-trust-stat strong { font-size: 17px; }
+      .pm-trust-stat span { font-size: 11px; }
+
+      .pm-app-window { border-radius: 18px; }
+      .pm-app-topbar { padding: 10px 12px; gap: 8px; }
+      .pm-app-url { font-size: 10px; padding: 3px 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .pm-app-body { padding: 14px; gap: 12px; }
+      .pm-app-kpis { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .pm-kpi { padding: 10px 8px; border-radius: 12px; text-align: center; }
+      .pm-kpi span { font-size: 10px; }
+      .pm-kpi strong { font-size: 17px; }
+      .pm-q-box { padding: 12px; border-radius: 12px; }
+      .pm-q-text { font-size: 12.5px; }
+      .pm-ia-box { padding: 10px 12px; font-size: 12px; }
+      .pm-float-pill { padding: 10px 12px; font-size: 12px; border-radius: 12px; }
+
+      .pm-bancas { padding: 34px 0; }
+      .pm-bancas__title { font-size: 18px; }
+      .pm-bancas__sub { font-size: 13px; margin-bottom: 18px; }
+      .pm-bancas__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .pm-banca-chip { padding: 13px 8px; font-size: 14px; border-radius: 12px; }
+      .pm-banca-chip small { font-size: 9.5px; }
+
+      .pm-section { padding: 52px 0; }
+      .pm-head { margin-bottom: 32px; }
+      .pm-title { font-size: 26px; }
+      .pm-desc { font-size: 14.5px; }
+
+      .pm-showcase { gap: 16px; }
+      .pm-show-card { padding: 18px; border-radius: 20px; gap: 16px; }
+      .pm-ui-preview { padding: 14px; min-height: auto; border-radius: 14px; }
+      .pm-show-title { font-size: 19px; }
+      .pm-show-desc { font-size: 14px; }
+      .pm-filter-row { grid-template-columns: 1fr; }
+
+      .pm-pillars { grid-template-columns: 1fr; gap: 12px; margin-bottom: 28px; }
+      .pm-pillar { padding: 20px 18px; border-radius: 16px; }
+      .pm-pillar__title { font-size: 17px; }
+
+      .pm-careers { grid-template-columns: 1fr; gap: 12px; }
+      .pm-career { padding: 18px; }
+
+      .pm-trial-banner { padding: 22px 18px; border-radius: 18px; gap: 16px; margin-bottom: 24px; }
+      .pm-trial-banner h3 { font-size: 19px; }
+      .pm-plans { gap: 18px; }
+      .pm-plan { padding: 26px 20px; border-radius: 20px; }
+      .pm-plan__name { font-size: 20px; }
+      .pm-plan__price { font-size: 32px; }
+
+      .pm-faq__item summary { padding: 16px 18px; font-size: 15px; }
+      .pm-faq__item p { padding: 0 18px 16px; font-size: 14px; }
+
+      .pm-final-cta { padding: 38px 18px; border-radius: 22px; }
+      .pm-final-cta__actions { flex-direction: column; align-items: stretch; gap: 10px; }
+
+      .pm-footer { padding: 40px 0 28px; }
+      .pm-footer__grid { grid-template-columns: 1fr; gap: 24px; }
+      .pm-footer__bottom { flex-direction: column; text-align: center; }
+
+      html body .pm-btn-lime,
+      .pm-btn-lime,
+      html body .pm-btn-dark,
+      .pm-btn-dark,
+      html body .pm-btn-outline,
+      .pm-btn-outline {
+        height: 48px !important;
+        min-height: 48px !important;
+        max-height: 48px !important;
+        padding: 0 20px !important;
+        font-size: 14.5px !important;
+      }
+
+      .pm-hero__cta .pm-btn-lime,
+      .pm-hero__cta .pm-btn-outline,
+      .pm-final-cta__actions .pm-btn-lime,
+      .pm-final-cta__actions .pm-btn-outline,
+      .pm-trial-banner .pm-btn-lime,
+      .pm-center-cta .pm-btn-lime {
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="pm-page">
+
+    <!-- ============ HEADER ============ -->
+    <header class="pm-nav" id="pmNav">
+      <div class="pm-nav__inner">
+        <a href="#topo" class="pm-brand" aria-label="Pomaroli — Início">
+          <img src="https://pomaroli.com.br/wp-content/uploads/2026/12/pomaroli-simbolo-light.png" alt="Pomaroli" class="pm-brand__img" width="28" height="32" />
+        </a>
+
+        <nav class="pm-nav__links" aria-label="Navegação principal">
+          <a href="#recursos">Recursos</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#carreiras">Carreiras</a>
+          <a href="#planos">Planos</a>
+          <a href="#faq">Dúvidas</a>
+        </nav>
+
+        <div class="pm-nav__actions">
+          <a href="https://questoes.pomaroli.com.br/" class="pm-btn-outline pm-btn-sm">Entrar</a>
+          <a href="https://questoes.pomaroli.com.br/entrar/?convite=uhalmaUgiRmTJlxo" target="_blank" rel="noopener noreferrer" class="pm-btn-lime pm-btn-sm">Testar 7 dias grátis</a>
+          <button type="button" class="pm-burger" id="pmBurger" aria-label="Abrir menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pm-mobile-menu" id="pmMobileMenu">
+        <a href="#recursos">Recursos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#carreiras">Carreiras</a>
+        <a href="#planos">Planos</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="https://questoes.pomaroli.com.br/entrar/?convite=uhalmaUgiRmTJlxo" target="_blank" rel="noopener noreferrer" class="pm-btn-lime pm-btn-full" style="margin-top: 8px;">Testar 7 dias grátis</a>
+        <a href="https://questoes.pomaroli.com.br/" class="pm-btn-outline pm-btn-full" style="margin-top: 6px;">Entrar na plataforma</a>
+      </div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="pm-hero" id="topo">
+      <div class="pm-container pm-hero__grid">
+        <div>
+          <div class="pm-pill-badge">
+            <span class="pm-pill-dot" aria-hidden="true"></span>
+            +96 mil questões reais · Edital verticalizado · 7 dias grátis
+          </div>
+
+          <h1 class="pm-hero__title">
+            A plataforma que mostra o que estudar todo dia e <mark>o que mais cai.</mark>
+          </h1>
+
+          <p class="pm-hero__sub">
+            Siga seu edital verticalizado tópico por tópico, pratique com questões reais da sua banca, faça simulados cronometrados e deixe a plataforma adaptar o estudo aos seus pontos fracos.
+          </p>
+
+          <div class="pm-hero__cta">
+            <a href="https://questoes.pomaroli.com.br/entrar/?convite=uhalmaUgiRmTJlxo" target="_blank" rel="noopener noreferrer" class="pm-btn-lime">
+              Experimentar 7 dias grátis
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#planos" class="pm-btn-outline">Ver planos</a>
+          </div>
+
+          <p class="pm-hero__note">
+            Acesso imediato por 7 dias grátis · Depois, planos a partir de R$ 29,90/mês · Garantia de 7 dias
+          </p>
+
+          <div class="pm-hero__trust">
+            <div class="pm-trust-stat">
+              <strong>96 mil+</strong>
+              <span>questões reais</span>
+            </div>
+            <div class="pm-trust-div"></div>
+            <div class="pm-trust-stat">
+              <strong>140+</strong>
+              <span>editais mapeados</span>
+            </div>
+            <div class="pm-trust-div"></div>
+            <div class="pm-trust-stat">
+              <strong>1.800+</strong>
+              <span>simulados prontos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Limpo da Plataforma -->
+        <div class="pm-hero-visual">
+          <div class="pm-app-window">
+            <div class="pm-app-topbar">
+              <div class="pm-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="pm-app-url">questoes.pomaroli.com.br</span>
+              <span style="font-size: 11px; font-weight: 700; color: var(--pm-lime-text);">● SEU PLANO</span>
+            </div>
+
+            <div class="pm-app-body">
+              <div class="pm-app-kpis">
+                <div class="pm-kpi">
+                  <span>Questões resolvidas</span>
+                  <strong>1.248</strong>
+                </div>
+                <div class="pm-kpi pm-kpi--accent">
+                  <span>Taxa de acerto</span>
+                  <strong>84%</strong>
+                </div>
+                <div class="pm-kpi">
+                  <span>Edital concluído</span>
+                  <strong>68%</strong>
+                </div>
+              </div>
+
+              <div class="pm-q-box">
+                <div class="pm-q-meta">
+                  <span class="pm-q-tag">EDITAL VERTICALIZADO · HOJE</span>
+                  <span class="pm-q-org">Polícia Federal · Cebraspe</span>
+                </div>
+                <div style="display: grid; gap: 8px; margin-bottom: 12px;">
+                  <div class="pm-bar-item">
+                    <div class="pm-bar-meta"><span>✓ Atos Administrativos (Alta incidência)</span><strong>88%</strong></div>
+                    <div class="pm-bar-track"><div class="pm-bar-fill" style="width: 88%;"></div></div>
+                  </div>
+                  <div class="pm-bar-item">
+                    <div class="pm-bar-meta"><span>● Controle da Administração (Ponto fraco)</span><strong>52%</strong></div>
+                    <div class="pm-bar-track"><div class="pm-bar-fill" style="width: 52%; background: #f59e0b;"></div></div>
+                  </div>
+                </div>
+                <div class="pm-ia-box">
+                  <div class="pm-ia-head">
+                    <span class="pm-ia-dot"></span>
+                    Estudo adaptado ao seu nível
+                  </div>
+                  <strong>Foco de hoje ajustado:</strong> priorizamos 25 questões de <em>Controle da Administração</em> (seu ponto fraco) + simulado cronometrado de revisão.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pm-float-pill">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="pm-float-check">✓</span>
+              <div>
+                <strong>Meta do dia concluída!</strong>
+                <span> Seu edital avançou e a revisão de amanhã já está pronta.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BANCAS ============ -->
+    <section class="pm-bancas">
+      <div class="pm-container">
+        <h2 class="pm-bancas__title">Pratique questões das principais bancas do Brasil com 1 clique</h2>
+        <p class="pm-bancas__sub">Provas reais atualizadas, filtradas por cargo, órgão, disciplina, assunto e ano.</p>
+        <div class="pm-bancas__grid">
+          <div class="pm-banca-chip">Cebraspe<small>Certo/Errado &amp; Múltipla</small></div>
+          <div class="pm-banca-chip">FGV<small>Carreiras &amp; Tribunais</small></div>
+          <div class="pm-banca-chip">FCC<small>Tribunais &amp; Fiscais</small></div>
+          <div class="pm-banca-chip">Vunesp<small>Policiais &amp; Estaduais</small></div>
+          <div class="pm-banca-chip">Cesgranrio<small>Federais &amp; Bancárias</small></div>
+          <div class="pm-banca-chip">IBFC &amp; AOCP<small>Polícias &amp; Prefeituras</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VITRINE DIDÁTICA DE RECURSOS (GRID 2x2 COM UI PREVIEWS) ============ -->
+    <section class="pm-section" id="recursos">
+      <div class="pm-container">
+        <div class="pm-head">
+          <span class="pm-eyebrow">Por dentro da plataforma</span>
+          <h2 class="pm-title">Tudo o que você precisa para estudar com <em>clareza e precisão</em></h2>
+          <p class="pm-desc">Sem planilhas confusas, sem PDFs soltos e sem perder horas procurando o que estudar. Cada ferramenta trabalha junto para subir sua nota.</p>
+        </div>
+
+        <div class="pm-showcase">
+          <!-- Card 1: O que mais cai -->
+          <article class="pm-show-card">
+            <div class="pm-ui-preview" aria-hidden="true">
+              <div class="pm-filter-row">
+                <div class="pm-filter-box"><span>Banca</span><strong>Cebraspe ▾</strong></div>
+                <div class="pm-filter-box"><span>Carreira</span><strong>Polícia Federal ▾</strong></div>
+                <div class="pm-filter-box"><span>Disciplina</span><strong>Dir. Penal ▾</strong></div>
+                <div class="pm-filter-box"><span>Ano</span><strong>2022 – 2026 ▾</strong></div>
+              </div>
+              <div class="pm-chip-row">
+                <span class="pm-mini-chip pm-mini-chip--active">Tópicos que mais caem</span>
+                <span class="pm-mini-chip">Não respondidas</span>
+                <span class="pm-mini-chip">Só as que errei</span>
+              </div>
+            </div>
+            <div>
+              <span class="pm-show-tag">Foco no que Mais Cai</span>
+              <h3 class="pm-show-title">Pare de perder tempo com o que não cai na prova</h3>
+              <p class="pm-show-desc">Filtre mais de 96 mil questões reais por banca, cargo, disciplina e assunto. Direcione sua energia exatamente para os temas mais cobrados do seu concurso.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Edital Verticalizado -->
+          <article class="pm-show-card">
+            <div class="pm-ui-preview" aria-hidden="true">
+              <div class="pm-fc-card" style="display: grid; gap: 9px;">
+                <div class="pm-fc-top" style="margin-bottom: 0;">
+                  <span>EDITAL VERTICALIZADO · ROTEIRO DO DIA</span>
+                  <span>68% fechado</span>
+                </div>
+                <div class="pm-filter-box"><span>✓ Princípios Constitucionais</span><strong style="color: var(--pm-lime-text);">92%</strong></div>
+                <div class="pm-filter-box"><span>✓ Poderes da Administração</span><strong style="color: var(--pm-lime-text);">85%</strong></div>
+                <div class="pm-filter-box" style="border-color: rgba(122, 148, 0, 0.45); background: rgba(185, 216, 6, 0.08);"><span>● Controle da Administração</span><strong>Estudar hoje</strong></div>
+              </div>
+            </div>
+            <div>
+              <span class="pm-show-tag">Edital Verticalizado</span>
+              <h3 class="pm-show-title">Saiba exatamente o que estudar todos os dias</h3>
+              <p class="pm-show-desc">Seu edital organizado tópico por tópico, mostrando o que já foi vencido, o que você precisa estudar hoje e quanto falta para fechar 100% antes da prova.</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Simulados & Revisão -->
+          <article class="pm-show-card">
+            <div class="pm-ui-preview" aria-hidden="true">
+              <div class="pm-fc-card">
+                <div class="pm-fc-top">
+                  <span>SIMULADO CRONOMETRADO · CEBRASPE C/E</span>
+                  <span>01:42:18</span>
+                </div>
+                <div class="pm-fc-q">45 de 60 questões respondidas · Regra de anulação ativa</div>
+                <div class="pm-fc-btns">
+                  <span>Tempo real</span>
+                  <span class="is-good">Nota líquida</span>
+                  <span>Revisar erros</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <span class="pm-show-tag">Simulados &amp; Revisão</span>
+              <h3 class="pm-show-title">Simulados reais e revisões automáticas dos seus erros</h3>
+              <p class="pm-show-desc">Treine no tempo e formato exatos da sua banca — inclusive Certo/Errado. Cada erro vira flashcard de revisão espaçada para você não errar de novo.</p>
+            </div>
+          </article>
+
+          <!-- Card 4: Estudo que se adapta aos seus pontos fracos -->
+          <article class="pm-show-card">
+            <div class="pm-ui-preview" aria-hidden="true">
+              <div class="pm-bar-item">
+                <div class="pm-bar-meta"><span>Direito Constitucional</span><strong>88% de acerto</strong></div>
+                <div class="pm-bar-track"><div class="pm-bar-fill" style="width: 88%;"></div></div>
+              </div>
+              <div class="pm-bar-item">
+                <div class="pm-bar-meta"><span>Direito Administrativo</span><strong>81% de acerto</strong></div>
+                <div class="pm-bar-track"><div class="pm-bar-fill" style="width: 81%;"></div></div>
+              </div>
+              <div class="pm-bar-item">
+                <div class="pm-bar-meta"><span>Raciocínio Lógico (Ponto fraco)</span><strong>54% de acerto</strong></div>
+                <div class="pm-bar-track"><div class="pm-bar-fill" style="width: 54%; background: #f59e0b;"></div></div>
+              </div>
+            </div>
+            <div>
+              <span class="pm-show-tag">Estudo Adaptativo</span>
+              <h3 class="pm-show-title">O estudo se adapta ao seu conhecimento real</h3>
+              <p class="pm-show-desc">O painel mapeia automaticamente seus pontos fracos por matéria e assunto, mostrando onde estão os pontos perdidos para você evoluir mais rápido.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6 PILARES (FAIXA ESCURA DIDÁTICA) ============ -->
+    <section class="pm-section pm-section--dark" id="como-funciona">
+      <div class="pm-container">
+        <div class="pm-head">
+          <span class="pm-eyebrow">Método simples e direto</span>
+          <h2 class="pm-title">Transforme suas horas de estudo em <em>pontos na prova</em></h2>
+          <p class="pm-desc">Tudo reunido em um só lugar — do primeiro treino até o simulado final.</p>
+        </div>
+
+        <div class="pm-pillars">
+          <div class="pm-pillar">
+            <span class="pm-pillar__num">01</span>
+            <h3 class="pm-pillar__title">Foco no que Mais Cai</h3>
+            <p class="pm-pillar__text">Estude direcionado pelas questões reais mais cobradas da sua banca, sem perder tempo com conteúdo que não cai.</p>
+          </div>
+          <div class="pm-pillar">
+            <span class="pm-pillar__num">02</span>
+            <h3 class="pm-pillar__title">Edital Verticalizado</h3>
+            <p class="pm-pillar__text">Saiba exatamente o que estudar todo dia, marque os tópicos vencidos e acompanhe quanto falta para fechar 100% do edital.</p>
+          </div>
+          <div class="pm-pillar">
+            <span class="pm-pillar__num">03</span>
+            <h3 class="pm-pillar__title">Estudo Adaptado a Você</h3>
+            <p class="pm-pillar__text">A plataforma detecta seus pontos fracos por matéria e direciona suas revisões conforme o seu nível real de conhecimento.</p>
+          </div>
+          <div class="pm-pillar">
+            <span class="pm-pillar__num">04</span>
+            <h3 class="pm-pillar__title">Simulados Cronometrados</h3>
+            <p class="pm-pillar__text">Treine no tempo e formato reais da sua prova — incluindo provas Certo/Errado com critério de anulação e diagnóstico de nota.</p>
+          </div>
+          <div class="pm-pillar">
+            <span class="pm-pillar__num">05</span>
+            <h3 class="pm-pillar__title">Flashcards &amp; Revisões</h3>
+            <p class="pm-pillar__text">Decks prontos por matéria e flashcards com repetição espaçada gerados dos seus erros para você não esquecer mais.</p>
+          </div>
+          <div class="pm-pillar">
+            <span class="pm-pillar__num">06</span>
+            <h3 class="pm-pillar__title">Celular e Computador</h3>
+            <p class="pm-pillar__text">Resolva questões no intervalo pelo celular e faça simulados completos no computador com todo o progresso sincronizado.</p>
+          </div>
+        </div>
+
+        <div class="pm-center-cta">
+          <a href="https://questoes.pomaroli.com.br/entrar/?convite=uhalmaUgiRmTJlxo" target="_blank" rel="noopener noreferrer" class="pm-btn-lime">
+            Começar meus 7 dias grátis agora
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CARREIRAS ============ -->
+    <section class="pm-section" id="carreiras">
+      <div class="pm-container">
+        <div class="pm-head">
+          <span class="pm-eyebrow">Feito sob medida para você</span>
+          <h2 class="pm-title">Escolha sua carreira e comece a <em>treinar hoje</em></h2>
+          <p class="pm-desc">Mais de 140 carreiras mapeadas com filtros prontos e editais verticalizados.</p>
+        </div>
+
+        <div class="pm-careers">
+          <div class="pm-career">
+            <span class="pm-career__tag">Mais procurado</span>
+            <h3>Carreiras Policiais</h3>
+            <p>Polícia Federal, PRF, PCDF, PM, Polícia Civil, Penal e Corpo de Bombeiros.</p>
+          </div>
+          <div class="pm-career">
+            <span class="pm-career__tag">Alta cobrança</span>
+            <h3>Tribunais &amp; Jurídicas</h3>
+            <p>TJ, TRT, TRE, TRF, MPU e carreiras de Técnico e Analista Judiciário.</p>
+          </div>
+          <div class="pm-career">
+            <span class="pm-career__tag">Alto nível</span>
+            <h3>Fiscais &amp; Controle</h3>
+            <p>Receita Federal, SEFAZ estaduais, ISS e Tribunais de Contas (TCU/TCE).</p>
+          </div>
+          <div class="pm-career">
+            <span class="pm-career__tag">Grandes editais</span>
+            <h3>INSS &amp; Administrativas</h3>
+            <p>INSS, Bancos Públicos, Correios, Agências Reguladoras e Prefeituras.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLANOS + 7 DIAS GRÁTIS ============ -->
+    <section class="pm-section pm-section--soft" id="planos">
+      <div class="pm-container">
+        <div class="pm-head">
+          <span class="pm-eyebrow">Planos transparentes</span>
+          <h2 class="pm-title">Escolha o plano ideal ou <em>teste 7 dias grátis</em></h2>
+          <p class="pm-desc">Acesso imediato, sem fidelidade e com garantia incondicional de 7 dias em todos os planos.</p>
+        </div>
+
+        <!-- Banner 7 Dias Grátis -->
+        <div class="pm-trial-banner">
+          <div>
+            <div class="pm-trial-banner__eyebrow">Teste gratuito · R$ 0,00</div>
+            <h3>Quer experimentar a plataforma antes de assinar?</h3>
+            <p>Ative 7 dias gratuitos agora, explore seu edital verticalizado, faça simulados e descubra seus pontos fracos na prática.</p>
+          </div>
+          <a href="https://questoes.pomaroli.com.br/entrar/?convite=uhalmaUgiRmTJlxo" target="_blank" rel="noopener noreferrer" class="pm-btn-lime">
+            Ativar 7 dias grátis
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <!-- 3 Planos Oficiais -->
+        <div class="pm-plans">
+          <!-- Plano Carreira -->
+          <article class="pm-plan">
+            <div>
+              <h3 class="pm-plan__name">Plano Carreira</h3>
+              <p class="pm-plan__for">Para quem quer focar na sua carreira e estudar com IA</p>
+              <p class="pm-plan__price"><small>R$</small>29,90<span>/mês</span></p>
+              <ul class="pm-plan__list">
+                <li><span class="pm-check">✓</span><span>Banco completo com <strong>96 mil+ questões</strong></span></li>
+                <li><span class="pm-check">✓</span><span>Acesso a <strong>1 carreira de concurso</strong></span></li>
+                <li><span class="pm-check">✓</span><span>Tutor IA com até 50 consultas/mês</span></li>
+                <li><span class="pm-check">✓</span><span>Flashcards com repetição espaçada</span></li>
+                <li><span class="pm-check">✓</span><span>Gabaritos comentados com pegadinhas</span></li>
+                <li><span class="pm-check">✓</span><span>App para celular e computador</span></li>
+                <li><span class="pm-check">✓</span><span>Garantia incondicional de 7 dias</span></li>
+              </ul>
+            </div>
+            <button type="button" class="pm-btn-outline pm-btn-full js-pm-checkout" data-off="02e1pyg9">Assinar Carreira</button>
+          </article>
+
+          <!-- Plano Policial & Carreiras -->
+          <article class="pm-plan pm-plan--featured">
+            <span class="pm-plan__badge">Mais escolhido</span>
+            <div>
+              <h3 class="pm-plan__name">Plano Policial &amp; Carreiras</h3>
+              <p class="pm-plan__for">Preparação intensiva com Tutor IA ilimitado e editais</p>
+              <p class="pm-plan__price"><small>R$</small>49,90<span>/mês</span></p>
+              <ul class="pm-plan__list">
+                <li><span class="pm-check">✓</span><span><strong>Tudo do plano Carreira</strong></span></li>
+                <li><span class="pm-check">✓</span><span><strong>Tutor IA ilimitado</strong> que desmonta pegadinhas 24/7</span></li>
+                <li><span class="pm-check">✓</span><span><strong>Editais verticalizados</strong> da sua prova</span></li>
+                <li><span class="pm-check">✓</span><span>Simulados cronometrados ilimitados</span></li>
+                <li><span class="pm-check">✓</span><span>Decks de flashcards prontos das matérias</span></li>
+                <li><span class="pm-check">✓</span><span>Análise de pontos fracos e diagnóstico de nota</span></li>
+                <li><span class="pm-check">✓</span><span>Garantia incondicional de 7 dias</span></li>
+              </ul>
+            </div>
+            <button type="button" class="pm-btn-lime pm-btn-full js-pm-checkout" data-off="9ubsopfi">Assinar Policial &amp; Carreiras</button>
+          </article>
+
+          <!-- Plano Black IA Total -->
+          <article class="pm-plan">
+            <div>
+              <h3 class="pm-plan__name">Plano Black IA Total</h3>
+              <p class="pm-plan__for">Acesso total a todas as carreiras com IA prioritária</p>
+              <p class="pm-plan__price"><small>R$</small>79,90<span>/mês</span></p>
+              <ul class="pm-plan__list">
+                <li><span class="pm-check">✓</span><span><strong>Acesso ilimitado a TODAS as carreiras</strong></span></li>
+                <li><span class="pm-check">✓</span><span>Polícia Federal, PRF, PCDF, Tribunais e Fiscais</span></li>
+                <li><span class="pm-check">✓</span><span>Tutor IA Prioritário (alta velocidade)</span></li>
+                <li><span class="pm-check">✓</span><span>Geração automática de flashcards via IA</span></li>
+                <li><span class="pm-check">✓</span><span>Editais pós-edital atualizados no mesmo dia</span></li>
+                <li><span class="pm-check">✓</span><span>Suporte prioritário via WhatsApp</span></li>
+                <li><span class="pm-check">✓</span><span>Garantia incondicional de 7 dias</span></li>
+              </ul>
+            </div>
+            <button type="button" class="pm-btn-outline pm-btn-full js-pm-checkout" data-off="jk7zhfg1">Assinar Black IA</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="pm-section" id="faq">
+      <div class="pm-container pm-container--narrow">
+        <div class="pm-head">
+          <span class="pm-eyebrow">Dúvidas frequentes</span>
+          <h2 class="pm-title">Perguntas comuns antes de <em>começar</em></h2>
+        </div>
+
+        <div class="pm-faq">
+          <details class="pm-faq__item" open>
+            <summary>Como funciona o teste de 7 dias gratuitos?<span class="pm-faq__plus">+</span></summary>
+            <p>Você clica em “Experimentar 7 dias grátis”, cria seu acesso em menos de 1 minuto e já entra na plataforma real da Pomaroli para usar o edital verticalizado, resolver questões, fazer simulados e acompanhar seus pontos fracos sem pagar nada durante 7 dias.</p>
+          </details>
+          <details class="pm-faq__item">
+            <summary>Como a plataforma adapta o estudo ao meu conhecimento?<span class="pm-faq__plus">+</span></summary>
+            <p>Conforme você resolve questões e simulados, o sistema calcula seu percentual de acerto por disciplina e assunto, destaca automaticamente seus pontos fracos e gera revisões e flashcards focados exatamente no que você mais precisa melhorar.</p>
+          </details>
+          <details class="pm-faq__item">
+            <summary>Quais bancas estão disponíveis no banco de questões?<span class="pm-faq__plus">+</span></summary>
+            <p>São mais de 96 mil questões reais das principais bancas do Brasil, incluindo Cebraspe (Certo/Errado e múltipla escolha), FGV, FCC, Vunesp, Cesgranrio, IBFC, Instituto AOCP e Quadrix.</p>
+          </details>
+          <details class="pm-faq__item">
+            <summary>Funciona no celular e no computador?<span class="pm-faq__plus">+</span></summary>
+            <p>Sim! Você pode estudar pelo celular e pelo computador com todo o seu histórico de questões, flashcards e estatísticas sincronizados automaticamente.</p>
+          </details>
+          <details class="pm-faq__item">
+            <summary>Tem fidelidade ou multa se eu quiser cancelar?<span class="pm-faq__plus">+</span></summary>
+            <p>Não. Todos os planos são sem fidelidade e contam com garantia incondicional de 7 dias. Você pode gerenciar ou cancelar quando quiser.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="pm-section" style="padding-top: 12px;">
+      <div class="pm-container">
+        <div class="pm-final-cta">
+          <span class="pm-eyebrow">Comece hoje mesmo</span>
+          <h2 class="pm-title">Estude o que mais cai e veja sua <em>nota subir de verdade</em></h2>
+          <p class="pm-desc" style="max-width: 560px; margin: 0 auto;">
+            Experimente a Pomaroli gratuitamente por 7 dias, organize sua rotina no edital verticalizado e ataque exatamente os seus pontos fracos.
+          </p>
+          <div class="pm-final-cta__actions">
+            <a href="https://questoes.pomaroli.com.br/entrar/?convite=uhalmaUgiRmTJlxo" target="_blank" rel="noopener noreferrer" class="pm-btn-lime">
+              Experimentar 7 dias grátis
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#planos" class="pm-btn-outline">Comparar planos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="pm-footer">
+      <div class="pm-container">
+        <div class="pm-footer__grid">
+          <div>
+            <a href="#topo" class="pm-brand" aria-label="Pomaroli">
+              <img src="https://pomaroli.com.br/wp-content/uploads/2026/12/pomaroli-simbolo-light.png" alt="Pomaroli" class="pm-brand__img" width="28" height="32" />
+            </a>
+            <p class="pm-footer__tag">Plataforma de questões, edital verticalizado, simulados cronometrados e estudo adaptativo para aprovação em concursos públicos.</p>
+          </div>
+          <div class="pm-footer__col">
+            <h4>Plataforma</h4>
+            <a href="#recursos">Recursos</a>
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#carreiras">Carreiras</a>
+            <a href="#planos">Planos</a>
+          </div>
+          <div class="pm-footer__col">
+            <h4>Acesso</h4>
+            <a href="https://questoes.pomaroli.com.br/">Entrar</a>
+            <a href="https://questoes.pomaroli.com.br/entrar/?convite=uhalmaUgiRmTJlxo" target="_blank" rel="noopener noreferrer">Testar 7 dias grátis</a>
+            <a href="/blog">Blog</a>
+            <a href="/afiliados">Afiliados</a>
+          </div>
+          <div class="pm-footer__col">
+            <h4>Suporte</h4>
+            <a href="#faq">Dúvidas frequentes</a>
+            <a href="mailto:contato@pomaroli.com.br">contato@pomaroli.com.br</a>
+          </div>
+        </div>
+        <div class="pm-footer__bottom">
+          <span>© 2026 Pomaroli Tecnologia Educacional. Todos os direitos reservados.</span>
+          <div class="pm-footer__links">
+            <a href="/termos">Termos de Uso</a>
+            <a href="/privacidade">Privacidade</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============ SCRIPTS (SEM && PARA COMPATIBILIDADE 100% WORDPRESS) ============ -->
+  <script id="pomaroli-lp-clean-js">
+    (function () {
+      "use strict";
+
+      /* 1. Força modo claro para evitar sobrescrita de dark mode do plugin WP */
+      try {
+        localStorage.setItem("pomaroli_theme", "light");
+        localStorage.setItem("interage_dark_mode", "no");
+        document.documentElement.classList.remove("interage-dark-mode");
+        document.documentElement.classList.add("interage-light-mode");
+        if (document.body) {
+          document.body.classList.remove("interage-dark-mode");
+          document.body.classList.add("interage-light-mode");
+        }
+      } catch (e) {}
+
+      /* 2. Menu aberto no topo -> pílula flutuante ao rolar */
+      var nav = document.getElementById("pmNav");
+      if (nav) {
+        var onScroll = function () {
+          var y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+          nav.classList.toggle("is-scrolled", y > 24);
+        };
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+      }
+
+      /* 3. Menu mobile */
+      var burger = document.getElementById("pmBurger");
+      var mobileMenu = document.getElementById("pmMobileMenu");
+      if (burger) {
+        if (mobileMenu) {
+          burger.addEventListener("click", function () {
+            var open = mobileMenu.classList.toggle("is-open");
+            burger.setAttribute("aria-expanded", String(open));
+          });
+          mobileMenu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+              mobileMenu.classList.remove("is-open");
+              burger.setAttribute("aria-expanded", "false");
+            });
+          });
+        }
+      }
+
+      /* 4. FAQ: apenas 1 item aberto por vez */
+      var faqItems = document.querySelectorAll(".pm-faq__item");
+      faqItems.forEach(function (item) {
+        item.addEventListener("toggle", function () {
+          if (!item.open) return;
+          faqItems.forEach(function (other) {
+            if (other !== item) other.open = false;
+          });
+        });
+      });
+
+      /* 5. Botões de checkout dos planos (protegidos contra remoção de links externos no WP) */
+      var checkoutBase = ["https://", "pay.", "hotmart.com", "/F107350441I?off="].join("");
+      document.querySelectorAll(".js-pm-checkout").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          var off = btn.getAttribute("data-off") || "9ubsopfi";
+          window.open(checkoutBase + off, "_blank", "noopener,noreferrer");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

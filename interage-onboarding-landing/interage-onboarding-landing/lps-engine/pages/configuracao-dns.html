@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Configuração de Subdomínio & Apontamento DNS — Pomaroli</title>
+  <meta name="description" content="Instruções passo a passo para conectar o seu domínio próprio à plataforma de questões white-label da Pomaroli via apontamento CNAME." />
+  <link rel="icon" type="image/png" href="https://pomaroli.com.br/wp-content/uploads/2026/12/pomaroli-simbolo-light.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+    <!-- ====================================================================
+       POMAROLI — LARGURA TOTAL SEM ELEMENTOR
+       Adaptação para temas de blocos WordPress (Twenty Twenty-Five e afins):
+       1. Anula o max-width centralizado do layout "constrained" do tema.
+       2. Remove paddings/margens herdados dos wrappers do tema.
+       3. Esconde header, título e rodapé do tema (a página já tem os seus).
+       ==================================================================== -->
+  <style id="pomaroli-fullwidth-wp">
+    /* 1) Layout "constrained" do tema sem limite de largura */
+    :root {
+      --wp--style--global--content-size: 100% !important;
+      --wp--style--global--wide-size: 100% !important;
+      --wp--style--root--padding-left: 0 !important;
+      --wp--style--root--padding-right: 0 !important;
+      --wp--style--root--padding-top: 0 !important;
+      --wp--style--root--padding-bottom: 0 !important;
+    }
+
+    /* 2) Containers do tema: largura total, sem margem e sem padding */
+    main.wp-block-group,
+    main#wp--skip-link--target,
+    .entry-content,
+    .wp-block-post-content,
+    main .is-layout-constrained,
+    main .has-global-padding {
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-sizing: border-box !important;
+    }
+
+    /* 3) Margem extra que o tema dá aos filhos do layout constrained */
+    .is-layout-constrained > * {
+      margin-block-start: 0 !important;
+    }
+
+    /* 4) Esconde header, título e rodapé do tema (a página tem os seus) */
+    .wp-site-blocks > header,
+    .wp-site-blocks > footer,
+    .wp-site-blocks > .wp-block-template-part,
+    header.wp-block-template-part,
+    footer.wp-block-template-part,
+    .wp-block-post-title {
+      display: none !important;
+    }
+  </style>
+  <script id="pomaroli-fullwidth-wp">
+    (function () {
+      function pomaroliFullWidth() {
+        var nodes = document.querySelectorAll(".is-layout-constrained, .has-global-padding");
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].classList.remove("is-layout-constrained", "has-global-padding");
+          nodes[i].style.margin = "0";
+          nodes[i].style.padding = "0";
+          nodes[i].style.maxWidth = "none";
+        }
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", pomaroliFullWidth);
+      } else {
+        pomaroliFullWidth();
+      }
+    })();
+  </script>
+<style>
+/* ==============================================================
+   POMAROLI — DESIGN SYSTEM EDITORIAL (PADRÃO CLARO)
+   ============================================================== */
+:root {
+  color-scheme: light !important;
+  --bg: #f5f6f1;
+  --bg-trans: rgba(245, 246, 241, 0.92);
+  --bg-card: #ffffff;
+  --bg-subtle: #eeefe8;
+  --bg-code: #14170d;
+  --border: rgba(16, 18, 10, 0.1);
+  --border-strong: rgba(16, 18, 10, 0.18);
+  --border-hover: rgba(110, 134, 0, 0.45);
+  --text-1: #10120a;
+  --text-2: #525646;
+  --text-3: #8a8e7e;
+  --accent: #b9d806;
+  --accent-ink: #0c0f02;
+  --accent-soft: rgba(185, 216, 6, 0.18);
+  --accent-text: #596c00;
+  --ok: #16a34a;
+  --ok-soft: rgba(22, 163, 74, 0.12);
+  --shadow-sm: 0 2px 8px rgba(16, 18, 10, 0.04);
+  --shadow-card: 0 16px 36px -12px rgba(16, 18, 10, 0.08);
+  --dot-grid: rgba(16, 18, 10, 0.06);
+  --footer-bg: rgba(16, 18, 10, 0.03);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 0 !important;
+  color-scheme: light !important;
+  background-color: var(--bg) !important;
+  color: var(--text-1) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: clip !important;
+}
+
+/* Background com Dot Grid e Aurora */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.aurora-1 {
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+  padding-inline: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==============================================================
+   NAVBAR
+   ============================================================== */
+.site-nav {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 16px 0;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-trans);
+}
+
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-1);
+}
+
+.logo-img {
+  width: 35px;
+  height: 40px;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-name {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: var(--text-1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: 13.5px;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 14px rgba(185, 216, 6, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(185, 216, 6, 0.45);
+}
+
+/* ==============================================================
+   HEADER HERO DA PÁGINA DE DOCUMENTAÇÃO
+   ============================================================== */
+.doc-hero {
+  padding: 56px 0 36px;
+  text-align: left;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-3);
+  margin-bottom: 20px;
+}
+
+.breadcrumb a {
+  color: var(--text-3);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.breadcrumb a:hover {
+  color: var(--text-1);
+}
+
+.doc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-text);
+  color: var(--accent-text);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.doc-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-text);
+}
+
+.doc-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(32px, 4.5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-1);
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
+
+.doc-title em {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-text);
+  font-size: 1.08em;
+}
+
+.doc-sub {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-2);
+  max-width: 780px;
+  margin: 0 0 36px;
+}
+
+/* ==============================================================
+   BOX DE RESUMO DA OPERAÇÃO
+   ============================================================== */
+.summary-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 28px 32px;
+  margin-bottom: 48px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.summary-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent) 0%, #10120a 100%);
+}
+
+.summary-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.summary-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.summary-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin: 0;
+}
+
+.summary-text {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.summary-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.highlight-check {
+  color: var(--ok);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+/* ==============================================================
+   SEÇÃO 1: TABELA DE REGISTRO DNS
+   ============================================================== */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--text-1);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.section-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.dns-table-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 48px;
+}
+
+.dns-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.dns-table th {
+  background: var(--bg-subtle);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-2);
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dns-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14.5px;
+  color: var(--text-1);
+  vertical-align: middle;
+}
+
+.dns-table tr:last-child td {
+  border-bottom: none;
+}
+
+.dns-val-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-code);
+  color: #e2f752;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+.copy-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.copy-btn:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.copy-btn.copied {
+  background: var(--ok);
+  color: #ffffff;
+  border-color: var(--ok);
+}
+
+/* ==============================================================
+   SEÇÃO 2: PROVEDORES DE DNS
+   ============================================================== */
+.providers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  margin-bottom: 48px;
+}
+
+.provider-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.provider-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card);
+}
+
+.provider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.provider-name {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.provider-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--text-2);
+}
+
+.provider-steps {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.provider-steps li {
+  margin-bottom: 10px;
+}
+
+.provider-steps li strong {
+  color: var(--text-1);
+}
+
+.provider-steps li:last-child {
+  margin-bottom: 0;
+}
+
+.provider-alert {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent-text);
+  font-size: 12.5px;
+  color: var(--text-1);
+  line-height: 1.5;
+}
+
+/* ==============================================================
+   SEÇÃO 3: PRÓXIMOS PASSOS & NOTIFICAÇÃO
+   ============================================================== */
+.next-steps-card {
+  background: linear-gradient(135deg, #10120a 0%, #1a1e12 100%);
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 20px 48px -12px rgba(16, 18, 10, 0.25);
+  margin-bottom: 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.next-steps-card::after {
+  content: "";
+  position: absolute;
+  bottom: -40px;
+  right: -40px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(185, 216, 6, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.next-steps-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 24px;
+  color: #ffffff;
+}
+
+.steps-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.step-col {
+  position: relative;
+}
+
+.step-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.step-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+.step-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+.next-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25d366;
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14.5px;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(37, 211, 102, 0.5);
+}
+
+.btn-secondary-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14.5px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.btn-secondary-white:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+}
+
+/* ==============================================================
+   RODAPÉ OFICIAL (100% DE PONTA A PONTA)
+   ============================================================== */
+.site-footer {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-top: 1px solid var(--border) !important;
+  padding: 40px 0 !important;
+  background-color: var(--footer-bg) !important;
+  background: var(--footer-bg) !important;
+  font-size: 13.5px;
+  color: var(--text-3);
+  box-sizing: border-box !important;
+}
+
+.footer-inner {
+  width: 100% !important;
+  max-width: 1140px !important;
+  margin-inline: auto !important;
+  padding-inline: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 18px !important;
+  box-sizing: border-box !important;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--text-3);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: var(--text-1);
+}
+
+/* Normalização de Contêineres do Elementor */
+.elementor, .elementor-element, .elementor-widget-html, .elementor-widget-container, .e-con, .e-con-inner, .e-con-boxed, .e-con-full, .e-parent {
+  --content-width: 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .doc-hero { padding: 36px 0 24px; }
+  .summary-box { padding: 22px 20px; }
+  .next-steps-card { padding: 28px 22px; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .footer-links { justify-content: center; }
+  .dns-table { display: block; overflow-x: auto; }
+}
+  </style>
+
+  <!-- Blindagem Permanente contra Dark Mode -->
+  <script>
+    (function() {
+      function forceLight() {
+        try { if (typeof localStorage !== 'undefined') localStorage.setItem('interage_dark_mode', 'no'); } catch(e) {}
+        var d = document.documentElement;
+        var b = document.body;
+        if (d) {
+          d.classList.remove('interage-dark-mode');
+          d.classList.add('interage-light-mode');
+          d.style.setProperty('background-color', '#f5f6f1', 'important');
+          d.style.setProperty('color', '#10120a', 'important');
+        }
+        if (b) {
+          b.classList.remove('interage-dark-mode');
+          b.classList.add('interage-light-mode');
+          b.style.setProperty('background-color', '#f5f6f1', 'important');
+          b.style.setProperty('color', '#10120a', 'important');
+        }
+      }
+      forceLight();
+      document.addEventListener('DOMContentLoaded', forceLight);
+      window.addEventListener('load', forceLight);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Atmosfera de fundo -->
+  <div class="bg-scene">
+    <div class="aurora-blob aurora-1"></div>
+  </div>
+
+  <!-- Header / Navbar -->
+  <header class="site-nav">
+    <div class="container nav-wrapper">
+      <a href="/plataforma-de-questoes/" class="brand-link" aria-label="Pomaroli — Início">
+        <img src="https://pomaroli.com.br/wp-content/uploads/2026/12/pomaroli-simbolo-light.png" alt="Pomaroli Logo" class="logo-img" width="35" height="40" />
+        <span class="brand-name">Pomaroli</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="/plataforma-de-questoes/#funcoes">Funções</a></li>
+        <li><a href="/plataforma-de-questoes/#marca">Sua Marca</a></li>
+        <li><a href="/plataforma-de-questoes/#planos">Planos</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/afiliados">Afiliados</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="/plataforma-de-questoes/" class="btn-primary">
+          <span>Entrar na Plataforma</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main>
+    <section class="doc-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="/plataforma-de-questoes/">Início</a>
+          <span>/</span>
+          <span>Suporte Técnico</span>
+          <span>/</span>
+          <span style="color: var(--text-1);">Apontamento DNS</span>
+        </div>
+
+        <div class="doc-badge">
+          <span class="doc-badge-dot"></span>
+          Guia de Integração White-Label
+        </div>
+
+        <h1 class="doc-title">
+          Configuração de Subdomínio &<br />
+          <em>Apontamento DNS</em>
+        </h1>
+
+        <p class="doc-sub">
+          Instruções passo a passo para conectar o seu domínio à nossa plataforma de questões. Configure em poucos minutos e libere o portal com a sua marca e certificado SSL seguro.
+        </p>
+
+        <!-- Resumo da Operação -->
+        <div class="summary-box">
+          <div class="summary-header">
+            <div class="summary-icon">🛡️</div>
+            <h2 class="summary-title">Resumo da Operação</h2>
+          </div>
+          <p class="summary-text">
+            Para que a plataforma de questões funcione sob a sua própria marca e domínio (ex: <code style="background: var(--bg-subtle); padding: 2px 7px; border-radius: 6px; font-family: monospace; font-weight: 600;">questoes.seusite.com.br</code> ou <code style="background: var(--bg-subtle); padding: 2px 7px; border-radius: 6px; font-family: monospace; font-weight: 600;">aluno.seusite.com.br</code>), você precisa criar um subdomínio no seu provedor de DNS e realizar o apontamento <strong>CNAME</strong> para a nossa infraestrutura.
+          </p>
+          <div class="summary-highlights">
+            <div class="highlight-item">
+              <span class="highlight-check">✓</span>
+              <span><strong>100% Seguro:</strong> Seu site principal, blog e e-mails permanecem completamente intactos.</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-check">✓</span>
+              <span><strong>Marca Própria:</strong> Seus estudantes acessam diretamente no seu próprio endereço web.</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-check">✓</span>
+              <span><strong>SSL Incluso:</strong> Certificado de segurança HTTPS emitido automaticamente após a propagação.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seção 1: Dados Exatos -->
+        <div class="section-heading">
+          <span class="section-number">1</span>
+          <h2 class="section-title">Dados Exatos para Criação do Registro DNS</h2>
+        </div>
+        <p style="font-size: 15px; color: var(--text-2); margin-bottom: 20px;">
+          Acesse o painel onde o seu domínio está registrado (Cloudflare, Registro.br, Hostinger, GoDaddy, Hostgator, cPanel, etc.) e adicione o seguinte registro na Zona de DNS:
+        </p>
+
+        <div class="dns-table-card">
+          <table class="dns-table">
+            <thead>
+              <tr>
+                <th style="width: 22%;">Campo DNS</th>
+                <th style="width: 38%;">Valor a Preencher</th>
+                <th style="width: 40%;">Instrução / Observação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tipo de Registro</strong></td>
+                <td>
+                  <div class="dns-val-box">
+                    <span>CNAME</span>
+                    <button class="copy-btn" onclick="copyText('CNAME', this)">Copiar</button>
+                  </div>
+                </td>
+                <td>Selecione o tipo <strong>CNAME</strong> no formulário do seu provedor.</td>
+              </tr>
+              <tr>
+                <td><strong>Nome / Host / Subdomínio</strong></td>
+                <td>
+                  <div class="dns-val-box">
+                    <span>questoes</span>
+                    <button class="copy-btn" onclick="copyText('questoes', this)">Copiar</button>
+                  </div>
+                </td>
+                <td>
+                  Digitar apenas a palavra do subdomínio desejado. Sugestões populares: <code style="font-size: 12px;">questoes</code>, <code style="font-size: 12px;">aluno</code>, <code style="font-size: 12px;">simulados</code>, <code style="font-size: 12px;">ead</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Destino / Alvo / Valor</strong></td>
+                <td>
+                  <div class="dns-val-box">
+                    <span>pomaroli.com.br</span>
+                    <button class="copy-btn" onclick="copyText('pomaroli.com.br', this)">Copiar</button>
+                  </div>
+                </td>
+                <td>Endereço do nosso servidor principal seguro.</td>
+              </tr>
+              <tr>
+                <td><strong>TTL (Tempo de Vida)</strong></td>
+                <td>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13.5px;">3600 (ou Automático)</span>
+                </td>
+                <td>Se houver opção de TTL, escolha 1 hora (3600 segundos) ou o padrão do provedor.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Seção 2: Provedores Mais Comuns -->
+        <div class="section-heading">
+          <span class="section-number">2</span>
+          <h2 class="section-title">Como Fazer nos Provedores Mais Comuns</h2>
+        </div>
+        <p style="font-size: 15px; color: var(--text-2); margin-bottom: 24px;">
+          Selecione o seu provedor de hospedagem ou registrador para seguir o passo a passo exato:
+        </p>
+
+        <div class="providers-grid">
+          <!-- Hostgator / cPanel -->
+          <div class="provider-card">
+            <div class="provider-header">
+              <span class="provider-name">Hostgator / cPanel</span>
+              <span class="provider-badge">cPanel</span>
+            </div>
+            <ol class="provider-steps">
+              <li>Acesse o <strong>Portal do Cliente</strong> e clique em <strong>cPanel</strong>.</li>
+              <li>Procure e abra o <strong>Editor de Zona (Zone Editor)</strong>.</li>
+              <li>Localize seu domínio e clique em <strong>+ Registro CNAME</strong>.</li>
+              <li>Preencha os campos:
+                <br />• <strong>Nome:</strong> <code style="font-size: 12px;">questoes</code> (ou seu subdomínio completo).
+                <br />• <strong>Valor:</strong> <code style="font-size: 12px;">pomaroli.com.br</code>
+              </li>
+              <li>Clique em <strong>Adicionar Registro</strong> para salvar.</li>
+            </ol>
+          </div>
+
+          <!-- Cloudflare -->
+          <div class="provider-card">
+            <div class="provider-header">
+              <span class="provider-name">Cloudflare</span>
+              <span class="provider-badge">DNS Seguro</span>
+            </div>
+            <ol class="provider-steps">
+              <li>Acesse o painel e selecione o domínio.</li>
+              <li>Vá na aba <strong>DNS</strong> → <strong>Registros</strong>.</li>
+              <li>Clique no botão <strong>Adicionar Registro</strong>.</li>
+              <li>Preencha:
+                <br />• <strong>Tipo:</strong> CNAME
+                <br />• <strong>Nome:</strong> <code style="font-size: 12px;">questoes</code>
+                <br />• <strong>Target (Destino):</strong> <code style="font-size: 12px;">pomaroli.com.br</code>
+              </li>
+              <li><strong>Importante:</strong> Deixe o Status do Proxy em <strong>DNS Apenas (Nuvem Cinza)</strong> na ativação inicial para emissão do SSL.</li>
+            </ol>
+            <div class="provider-alert">
+              ⚡ <strong>Dica Cloudflare:</strong> Desmarque a nuvem laranja temporariamente para DNS Apenas (nuvem cinza).
+            </div>
+          </div>
+
+          <!-- Hostinger -->
+          <div class="provider-card">
+            <div class="provider-header">
+              <span class="provider-name">Hostinger</span>
+              <span class="provider-badge">hPanel</span>
+            </div>
+            <ol class="provider-steps">
+              <li>Acesse o <strong>hPanel</strong> e vá na seção <strong>Domínios</strong>.</li>
+              <li>Selecione o seu domínio e clique em <strong>Zona DNS</strong>.</li>
+              <li>Em <em>Adicionar Registro DNS</em>, selecione o Tipo <strong>CNAME</strong>.</li>
+              <li>Preencha:
+                <br />• <strong>Nome:</strong> <code style="font-size: 12px;">questoes</code>
+                <br />• <strong>Aponta para:</strong> <code style="font-size: 12px;">pomaroli.com.br</code>
+                <br />• <strong>TTL:</strong> Deixar o padrão (14400 ou 3600).
+              </li>
+              <li>Clique no botão <strong>Criar Registro</strong>.</li>
+            </ol>
+          </div>
+
+          <!-- Registro.br -->
+          <div class="provider-card">
+            <div class="provider-header">
+              <span class="provider-name">Registro.br</span>
+              <span class="provider-badge">Oficial .BR</span>
+            </div>
+            <ol class="provider-steps">
+              <li>Acesse o painel em <code style="font-size: 12px;">registro.br</code> e faça login.</li>
+              <li>Clique no seu domínio e vá em <strong>Configurar Zona DNS</strong>.</li>
+              <li>(Caso utilize os servidores do Registro.br) clique em <strong>Modo Avançado</strong>.</li>
+              <li>Clique em <strong>Nova Entrada</strong>.</li>
+              <li>Preencha:
+                <br />• <strong>Tipo:</strong> CNAME
+                <br />• <strong>Nome:</strong> <code style="font-size: 12px;">questoes</code>
+                <br />• <strong>Dados:</strong> <code style="font-size: 12px;">pomaroli.com.br</code>
+              </li>
+              <li>Clique em <strong>Salvar Alterações</strong>.</li>
+            </ol>
+          </div>
+
+          <!-- GoDaddy -->
+          <div class="provider-card">
+            <div class="provider-header">
+              <span class="provider-name">GoDaddy</span>
+              <span class="provider-badge">Gerenciador DNS</span>
+            </div>
+            <ol class="provider-steps">
+              <li>Acesse a sua conta e vá em <strong>Meus Produtos</strong>.</li>
+              <li>Ao lado do domínio, clique em <strong>DNS</strong> ou <strong>Gerenciar DNS</strong>.</li>
+              <li>Na seção de Registros, clique em <strong>Adicionar Novo Registro</strong>.</li>
+              <li>Preencha:
+                <br />• <strong>Tipo:</strong> CNAME
+                <br />• <strong>Nome:</strong> <code style="font-size: 12px;">questoes</code>
+                <br />• <strong>Valor:</strong> <code style="font-size: 12px;">pomaroli.com.br</code>
+                <br />• <strong>TTL:</strong> 1 hora (padrão).
+              </li>
+              <li>Clique em <strong>Salvar</strong>.</li>
+            </ol>
+          </div>
+
+          <!-- Outros Provedores -->
+          <div class="provider-card" style="background: var(--bg-subtle);">
+            <div class="provider-header">
+              <span class="provider-name">Outro Provedor / Servidor Próprio</span>
+              <span class="provider-badge">Universal</span>
+            </div>
+            <p style="font-size: 13.5px; line-height: 1.6; color: var(--text-2); margin-bottom: 12px;">
+              Utiliza Locaweb, KingHost, UOL Host, AWS Route53 ou servidor BIND próprio?
+            </p>
+            <p style="font-size: 13.5px; line-height: 1.6; color: var(--text-2); margin: 0;">
+              O princípio é idêntico em qualquer painel: adicione uma entrada do tipo <strong>CNAME</strong>, aponte o prefixo desejado para <code style="font-weight: 600;">pomaroli.com.br</code> e salve.
+            </p>
+          </div>
+        </div>
+
+        <!-- Seção 3: Próximos Passos -->
+        <div class="next-steps-card">
+          <h2 class="next-steps-title">■ Próximos Passos após criar o apontamento</h2>
+
+          <div class="steps-timeline">
+            <div class="step-col">
+              <div class="step-num">Passo 01</div>
+              <div class="step-title">Envie-nos a URL criada</div>
+              <p class="step-desc">
+                Assim que concluir o apontamento, nos informe a URL do subdomínio criado (ex: <span style="color: var(--accent);">questoes.suaempresa.com.br</span>).
+              </p>
+            </div>
+
+            <div class="step-col">
+              <div class="step-num">Passo 02</div>
+              <div class="step-title">Tempo de Propagação</div>
+              <p class="step-desc">
+                A propagação global do registro de DNS costuma levar entre <strong>15 minutos e 2 horas</strong> (dependendo do provedor).
+              </p>
+            </div>
+
+            <div class="step-col">
+              <div class="step-num">Passo 03</div>
+              <div class="step-title">Ativação do SSL & Plataforma</div>
+              <p class="step-desc">
+                Nossa equipe técnica irá validar a conexão, emitir o certificado de segurança HTTPS e liberar o seu acesso personalizado à plataforma.
+              </p>
+            </div>
+          </div>
+
+          <div class="next-actions">
+            <a href="https://api.whatsapp.com/send?phone=5533999999999&text=Ol%C3%A1%2C%20acabei%20de%20criar%20o%20apontamento%20DNS%20do%20meu%20subdom%C3%ADnio%20para%20a%20Pomaroli%20e%20gostaria%20de%20solicitar%20a%20ativa%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.079-1.892-.441-.954-.394-1.571-1.353-1.618-1.416-.048-.063-.385-.512-.385-.976 0-.464.244-.693.33-.788.087-.095.19-.119.253-.119.064 0 .127.002.183.004.058.003.136-.022.213.161.079.19.271.662.295.71.024.048.04.104.008.167-.032.063-.048.103-.095.16-.048.056-.1.124-.143.167-.048.048-.098.1-.042.198.056.096.248.409.532.662.366.326.674.428.77.476.096.048.152.041.209-.024.056-.064.239-.278.303-.374.064-.096.128-.08.216-.048.088.032.558.263.654.311.096.048.16.072.184.112.024.04.024.232-.12.637z"/></svg>
+              <span>Notificar Apontamento via WhatsApp</span>
+            </a>
+
+            <a href="mailto:contato@pomaroli.com.br?subject=Apontamento%20DNS%20Conclu%C3%ADdo&body=Ol%C3%A1%20equipe%20Pomaroli%2C%20conclu%C3%AD%20o%20apontamento%20DNS%20do%20meu%20subdom%C3%ADnio%3A%20" class="btn-secondary-white">
+              <span>Enviar por E-mail</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Oficial Pomaroli -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <span>© 2026 Pomaroli Tecnologia. Todos os direitos reservados.</span>
+      </div>
+      <div class="footer-links">
+        <a href="/plataforma-de-questoes/">Início</a>
+        <a href="/blog">Blog</a>
+        <a href="/afiliados">Trabalhe conosco</a>
+        <a href="/plataforma-de-questoes/#planos">Planos</a>
+        <a href="/configuracao-dns">Apontamento DNS</a>
+        <a href="/termos">Termos de Uso</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="mailto:contato@pomaroli.com.br">contato@pomaroli.com.br</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(function() {
+        const originalText = btn.textContent;
+        btn.textContent = 'Copiado!';
+        btn.classList.add('copied');
+        setTimeout(function() {
+          btn.textContent = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      }).catch(function() {
+        const input = document.createElement('input');
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+        btn.textContent = 'Copiado!';
+        btn.classList.add('copied');
+        setTimeout(function() {
+          btn.textContent = 'Copiar';
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

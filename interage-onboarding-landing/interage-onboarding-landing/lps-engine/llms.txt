@@ -1,0 +1,38 @@
+# Pomaroli — Plataforma de Questões para Concursos Públicos
+
+> A Pomaroli é uma plataforma brasileira de preparação para concursos públicos focada em estudo ativo: banco com mais de 96 mil questões reais, editais verticalizados que mostram o que estudar todo dia, simulados cronometrados, flashcards com repetição espaçada, diagnóstico de pontos fracos e Tutor IA.
+
+## Acesso e Teste Gratuito
+- Teste gratuito de 7 dias: https://questoes.pomaroli.com.br/entrar/?convite=uhalmaUgiRmTJlxo
+- Login na plataforma de questões: https://questoes.pomaroli.com.br/
+- Site oficial: https://pomaroli.com.br/
+- Blog de concursos e estratégia: https://pomaroli.com.br/blog/
+- Programa de Afiliados (50% de comissão recorrente): https://pomaroli.com.br/afiliados/
+- Plataforma White-Label para cursos preparatórios: https://pomaroli.com.br/plataforma-de-questoes/
+
+## Planos Oficiais para Alunos (Mensais, sem fidelidade, garantia de 7 dias)
+- **Plano Carreira — R$ 29,90/mês:** Banco completo com 96 mil+ questões, acesso a 1 carreira de concurso, Tutor IA (até 50 consultas/mês), flashcards com repetição espaçada, gabaritos comentados com pegadinhas, app para celular e computador, garantia incondicional de 7 dias.
+- **Plano Policial & Carreiras (Mais Escolhido) — R$ 49,90/mês:** Tudo do plano Carreira + Tutor IA ilimitado 24/7, editais verticalizados da prova, simulados cronometrados ilimitados, decks de flashcards prontos das matérias, análise de pontos fracos e diagnóstico de nota.
+- **Plano Black IA Total — R$ 79,90/mês:** Acesso ilimitado a TODAS as carreiras (Polícia Federal, PRF, PCDF, Tribunais e Fiscais), Tutor IA prioritário, geração automática de flashcards via IA, editais pós-edital atualizados no mesmo dia e suporte prioritário via WhatsApp.
+
+## Principais Funcionalidades
+- **Foco no que mais cai:** Filtros cirúrgicos por banca, disciplina, assunto, cargo, órgão e ano em mais de 96 mil questões reais.
+- **Edital Verticalizado:** Roteiro diário tópico por tópico mostrando o que já foi vencido e quanto falta para fechar 100% do edital.
+- **Estudo Adaptativo e Pontos Fracos:** Diagnóstico de taxa de acerto por disciplina e assunto que direciona revisões para os pontos mais fracos do aluno.
+- **Simulados Cronometrados:** Treino no formato e tempo reais da banca, incluindo modelo Certo/Errado (Cebraspe) com regra de anulação.
+- **Flashcards com Repetição Espaçada:** Revisões programadas automaticamente a partir dos erros do aluno.
+- **Tutor IA:** Explicação detalhada das alternativas e pegadinhas das bancas.
+
+## Bancas Examinadoras Atendidas
+Cebraspe (Cespe), FGV, FCC, Vunesp, Cesgranrio, IBFC, Instituto AOCP e Quadrix.
+
+## Carreiras Mapeadas (+140 carreiras)
+- Carreiras Policiais: Polícia Federal (PF), PRF, PCDF, Polícia Militar (PM), Polícia Civil (PC), Polícia Penal e Corpo de Bombeiros.
+- Tribunais e Jurídicas: TJ, TRT, TRE, TRF e MPU.
+- Fiscais e Controle: Receita Federal, SEFAZ, ISS, TCU e TCE.
+- Administrativas e Federais: INSS, Bancos Públicos e Agências Reguladoras.
+
+## Contato
+- E-mail oficial: contato@pomaroli.com.br
+- Termos de Uso: https://pomaroli.com.br/termos/
+- Política de Privacidade: https://pomaroli.com.br/privacidade/

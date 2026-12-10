@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pomaroli — Plataforma White-Label de Questões</title>
+  <meta name="description" content="A infraestrutura de questões e simulados dos maiores cursos preparatórios. White-label com a sua marca.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <!-- ====================================================================
+       POMAROLI — LARGURA TOTAL SEM ELEMENTOR
+       Adaptação para temas de blocos WordPress (Twenty Twenty-Five e afins):
+       1. Anula o max-width centralizado do layout "constrained" do tema.
+       2. Remove paddings/margens herdados dos wrappers do tema.
+       3. Esconde header, título e rodapé do tema (a página já tem os seus).
+       ==================================================================== -->
+  <style id="pomaroli-fullwidth-wp">
+    /* 1) Layout "constrained" do tema sem limite de largura */
+    :root {
+      --wp--style--global--content-size: 100% !important;
+      --wp--style--global--wide-size: 100% !important;
+      --wp--style--root--padding-left: 0 !important;
+      --wp--style--root--padding-right: 0 !important;
+      --wp--style--root--padding-top: 0 !important;
+      --wp--style--root--padding-bottom: 0 !important;
+    }
+
+    /* 2) Containers do tema: largura total, sem margem e sem padding */
+    main.wp-block-group,
+    main#wp--skip-link--target,
+    .entry-content,
+    .wp-block-post-content,
+    main .is-layout-constrained,
+    main .has-global-padding {
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-sizing: border-box !important;
+    }
+
+    /* 3) Margem extra que o tema dá aos filhos do layout constrained */
+    .is-layout-constrained > * {
+      margin-block-start: 0 !important;
+    }
+
+    /* 4) Esconde header, título e rodapé do tema (a página tem os seus) */
+    .wp-site-blocks > header,
+    .wp-site-blocks > footer,
+    .wp-site-blocks > .wp-block-template-part,
+    header.wp-block-template-part,
+    footer.wp-block-template-part,
+    .wp-block-post-title {
+      display: none !important;
+    }
+  </style>
+  <script id="pomaroli-fullwidth-wp">
+    (function () {
+      function pomaroliFullWidth() {
+        var nodes = document.querySelectorAll(".is-layout-constrained, .has-global-padding");
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].classList.remove("is-layout-constrained", "has-global-padding");
+          nodes[i].style.margin = "0";
+          nodes[i].style.padding = "0";
+          nodes[i].style.maxWidth = "none";
+        }
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", pomaroliFullWidth);
+      } else {
+        pomaroliFullWidth();
+      }
+    })();
+  </script>
+<style>
+/* ==============================================================
+   POMAROLI — EDITORIAL BENTO MICRO-APP (BIO INSTAGRAM & DESKTOP)
+   Design Autoral · 100% Fullscreen Responsivo · Light & Dark
+   ============================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+:root,
+[data-theme="light"] {
+  --bg: #f5f6f1;
+  --bg-card: #ffffff;
+  --bg-subtle: #eeefe8;
+  --border: rgba(16, 18, 10, 0.1);
+  --border-strong: rgba(16, 18, 10, 0.2);
+  --border-hover: rgba(110, 134, 0, 0.5);
+  --text-1: #10120a;
+  --text-2: #525646;
+  --text-3: #8a8e7e;
+  --accent: #b9d806;
+  --accent-ink: #0c0f02;
+  --accent-soft: rgba(185, 216, 6, 0.2);
+  --accent-pill: #ebf5b0;
+  --accent-text: #596c00;
+  --shadow-sm: 0 2px 8px rgba(16, 18, 10, 0.04);
+  --shadow-card: 0 16px 36px -12px rgba(16, 18, 10, 0.08);
+  --shadow-featured: 0 20px 48px -12px rgba(185, 216, 6, 0.35);
+  --dot-grid: rgba(16, 18, 10, 0.06);
+}
+
+[data-theme="dark"] {
+  --bg: #0c0e07;
+  --bg-card: #14170d;
+  --bg-subtle: #1b1f13;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-hover: rgba(185, 216, 6, 0.45);
+  --text-1: #f4f6ec;
+  --text-2: #a7ab98;
+  --text-3: #636657;
+  --accent: #b9d806;
+  --accent-ink: #0c0f02;
+  --accent-soft: rgba(185, 216, 6, 0.15);
+  --accent-pill: #1d2407;
+  --accent-text: #b9d806;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 16px 36px -12px rgba(0, 0, 0, 0.6);
+  --shadow-featured: 0 20px 48px -12px rgba(185, 216, 6, 0.22);
+  --dot-grid: rgba(255, 255, 255, 0.05);
+}
+
+html, body {
+  width: 100% !important;
+  min-width: 100% !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: var(--bg) !important;
+  color: var(--text-1);
+  font-family: 'Inter', -apple-system, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+button {
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Container de Tela Cheia */
+.bento-bio {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100% !important;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 32px 20px 56px !important;
+  background-color: var(--bg) !important;
+  background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Wrap responsivo: No mobile fica em 520px, no desktop expande até 1040px ocupando a tela inteira */
+.bento-wrap {
+  width: 100% !important;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+  z-index: 1;
+  transition: max-width 0.3s ease;
+}
+
+@media (min-width: 860px) {
+  .bento-wrap {
+    max-width: 1040px !important;
+  }
+}
+
+/* ==============================================================
+   TOP UTILITY BAR: SWITCH TEMA + COMPARTILHAR
+   ============================================================== */
+.bento-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 4px 6px;
+}
+
+.bento-brand-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bento-brand-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.bento-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bento-icon-btn {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  background-color: var(--bg-card) !important;
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-1) !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  box-shadow: var(--shadow-sm) !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  outline: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+.bento-icon-btn svg {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  display: block !important;
+  stroke: currentColor !important;
+  flex-shrink: 0 !important;
+}
+.bento-icon-btn .icon-moon {
+  display: block !important;
+}
+.bento-icon-btn .icon-sun {
+  display: none !important;
+}
+[data-theme="dark"] .bento-icon-btn .icon-moon {
+  display: none !important;
+}
+[data-theme="dark"] .bento-icon-btn .icon-sun {
+  display: block !important;
+}
+
+.bento-icon-btn:hover {
+  background-color: var(--bg-card) !important;
+  background: var(--bg-card) !important;
+  color: var(--text-1) !important;
+  border-color: var(--border-strong) !important;
+  transform: translateY(-1px);
+}
+.bento-icon-btn:focus,
+.bento-icon-btn:focus-visible,
+.bento-icon-btn:active {
+  background-color: var(--bg-card) !important;
+  background: var(--bg-card) !important;
+  color: var(--text-1) !important;
+  border-color: var(--border-strong) !important;
+  outline: none !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* ==============================================================
+   HEADER EDITORIAL: NÃO É AVATAR REDONDO DE LINKTREE
+   ============================================================== */
+.bento-hero-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 26px 24px 22px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.bento-hero-header::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bento-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.bento-logo-frame {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s ease;
+}
+.bento-logo-frame .logo-img--light {
+  width: 34px !important;
+  max-width: 34px !important;
+  height: 38px !important;
+  max-height: 38px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+.bento-logo-frame .logo-img--dark {
+  width: 34px !important;
+  max-width: 34px !important;
+  height: 38px !important;
+  max-height: 38px !important;
+  object-fit: contain !important;
+  display: none !important;
+}
+
+[data-theme="dark"] .bento-logo-frame {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(185, 216, 6, 0.25);
+  box-shadow: 0 4px 20px -4px rgba(185, 216, 6, 0.25);
+}
+[data-theme="dark"] .bento-logo-frame .logo-img--light {
+  display: none !important;
+}
+[data-theme="dark"] .bento-logo-frame .logo-img--dark {
+  display: block !important;
+  filter: drop-shadow(0 2px 12px rgba(185, 216, 6, 0.45));
+}
+
+.bento-hero-titles h1 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.1;
+}
+.bento-hero-titles p {
+  font-size: 13.5px;
+  color: var(--text-3);
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+.bento-verified-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.bento-verified-check svg {
+  width: 12px;
+  height: 12px;
+}
+
+.bento-lead-text {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--text-1);
+  font-style: italic;
+  margin-bottom: 16px;
+}
+.bento-lead-text em {
+  font-style: normal;
+  color: var(--accent-text);
+  font-weight: 500;
+}
+[data-theme="dark"] .bento-lead-text em {
+  color: #d8fc22;
+  text-shadow: 0 0 14px rgba(185, 216, 6, 0.45);
+}
+
+.bento-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bento-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+}
+.bento-pill--lime {
+  background: var(--accent-pill);
+  border-color: rgba(185, 216, 6, 0.5);
+  color: #4b5b00;
+}
+
+[data-theme="dark"] .bento-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #e5e7eb;
+}
+[data-theme="dark"] .bento-pill--lime {
+  background: rgba(185, 216, 6, 0.18);
+  border-color: rgba(185, 216, 6, 0.55);
+  color: #d8fc22;
+  text-shadow: 0 0 12px rgba(185, 216, 6, 0.4);
+}
+
+/* ==============================================================
+   GRID PRINCIPAL RESPONSIVO: MOBILE (1 COL) / DESKTOP (2 COLS)
+   ============================================================== */
+.bento-body-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+@media (min-width: 860px) {
+  .bento-body-grid {
+    display: grid !important;
+    grid-template-columns: 1.15fr 1fr !important;
+    gap: 18px !important;
+    align-items: stretch !important;
+  }
+  .bento-col-left {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+  }
+  .bento-col-right {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+  }
+}
+
+/* ==============================================================
+   CARD 1: O INTERATIVO "SUA MARCA AQUI" (A MÁGICA DA POMAROLI)
+   ============================================================== */
+.bento-mockup-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+  text-decoration: none !important;
+  color: inherit !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+.bento-mockup-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-featured);
+}
+
+.bento-card-top-tag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.bento-label-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+[data-theme="dark"] .bento-label-chip {
+  background: rgba(185, 216, 6, 0.16);
+  color: #d8fc22;
+}
+
+.bento-badge-live {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-text);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+[data-theme="dark"] .bento-badge-live {
+  color: #d8fc22;
+}
+.bento-badge-live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  animation: pulseDot 1.4s infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Mini Simulação Interativa do App */
+.mini-app-screen {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  transition: all 0.3s ease;
+}
+
+.mini-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+  margin-bottom: 12px;
+}
+.mini-app-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mini-app-logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--demo-brand, #7bc51f);
+  color: #0c0f02;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  transition: background 0.3s ease;
+}
+.mini-app-name {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.mini-app-status {
+  font-size: 11px;
+  color: var(--text-3);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.mini-app-question {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.mini-app-q-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-bottom: 8px;
+}
+.mini-app-q-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.mini-app-opt {
+  font-size: 11.5px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  color: var(--text-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+[data-theme="dark"] .mini-app-opt {
+  background: rgba(255, 255, 255, 0.05);
+  color: #d1d5db;
+}
+
+.mini-app-opt.is-selected {
+  background: color-mix(in srgb, var(--demo-brand, #7bc51f) 18%, var(--bg-card));
+  border: 1px solid var(--demo-brand, #7bc51f);
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+/* Seletor de Cores da Marca */
+.brand-picker-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin-top: 16px !important;
+  padding-top: 14px !important;
+}
+.brand-picker-label {
+  font-size: 12.5px !important;
+  color: var(--text-2) !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+[data-theme="dark"] .brand-picker-label {
+  color: #d1d5db !important;
+}
+
+.brand-dots {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+}
+.b-dot {
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  max-width: 26px !important;
+  max-height: 26px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  border: 2.5px solid var(--bg-card) !important;
+  box-shadow: 0 0 0 1px var(--border) !important;
+  cursor: pointer !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+  background: var(--dot-color) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+  line-height: 0 !important;
+}
+.b-dot:hover {
+  transform: scale(1.18) !important;
+}
+.b-dot.is-active {
+  box-shadow: 0 0 0 2.5px var(--dot-color) !important;
+  transform: scale(1.12) !important;
+}
+
+.bento-mockup-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.bento-mockup-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.bento-mockup-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+[data-theme="dark"] .bento-mockup-btn {
+  color: #d8fc22;
+}
+.bento-mockup-btn svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s ease;
+}
+.bento-mockup-card:hover .bento-mockup-btn svg {
+  transform: translateX(4px);
+}
+
+/* ==============================================================
+   GRID BENTO DUAL (PLANOS + WHATSAPP)
+   ============================================================== */
+.bento-dual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+}
+
+/* Card de Planos */
+.bento-plan-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 18px;
+  text-decoration: none !important;
+  color: inherit !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+  min-height: 165px;
+}
+.bento-plan-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card);
+}
+.bento-plan-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 3px 8px;
+  border-radius: 6px;
+  align-self: flex-start;
+  margin-bottom: 12px;
+}
+[data-theme="dark"] .bento-plan-tag {
+  background: rgba(185, 216, 6, 0.16);
+  color: #d8fc22;
+}
+
+.bento-plan-price {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--text-1);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-bottom: 4px;
+}
+.bento-plan-price small {
+  font-size: 15px;
+  font-weight: 600;
+}
+.bento-plan-price span {
+  font-size: 12px;
+  color: var(--text-3);
+  font-weight: 400;
+}
+.bento-plan-desc {
+  font-size: 12.5px;
+  color: var(--text-2);
+  line-height: 1.35;
+  margin-top: 6px;
+}
+.bento-plan-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-top: 14px;
+}
+.bento-plan-link svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s ease;
+}
+.bento-plan-card:hover .bento-plan-link svg {
+  transform: translateX(3px);
+  color: var(--accent-text);
+}
+
+/* Card WhatsApp Concierge */
+.bento-wpp-card {
+  background: linear-gradient(135deg, rgba(37, 211, 102, 0.08) 0%, var(--bg-card) 100%);
+  border: 1px solid rgba(37, 211, 102, 0.25);
+  border-radius: 20px;
+  padding: 20px 18px;
+  text-decoration: none !important;
+  color: inherit !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+  min-height: 165px;
+}
+.bento-wpp-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 211, 102, 0.6);
+  box-shadow: 0 12px 28px -10px rgba(37, 211, 102, 0.25);
+}
+.bento-wpp-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #16a34a;
+  background: rgba(37, 211, 102, 0.12);
+  padding: 3px 8px;
+  border-radius: 6px;
+  align-self: flex-start;
+  margin-bottom: 12px;
+}
+.bento-wpp-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #25d366;
+  animation: pulseDot 1.4s infinite;
+}
+.bento-wpp-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.bento-wpp-desc {
+  font-size: 12.5px;
+  color: var(--text-2);
+  line-height: 1.35;
+}
+.bento-wpp-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #16a34a;
+  margin-top: 14px;
+}
+.bento-wpp-btn svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s ease;
+}
+.bento-wpp-card:hover .bento-wpp-btn svg {
+  transform: translateX(3px);
+}
+
+/* ==============================================================
+   CARD 3: ARTIGO EDITORIAL (ESTILO REVISTA DE NEGÓCIOS)
+   ============================================================== */
+.bento-article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 22px;
+  text-decoration: none !important;
+  color: inherit !important;
+  display: block;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+  width: 100%;
+}
+.bento-article-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card);
+}
+
+.bento-article-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 11px;
+  color: var(--text-3);
+  font-family: 'JetBrains Mono', monospace;
+}
+.bento-article-badge {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+[data-theme="dark"] .bento-article-badge {
+  color: #d8fc22;
+}
+
+.bento-article-headline {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-1);
+  margin-bottom: 8px;
+  letter-spacing: -0.015em;
+}
+.bento-article-excerpt {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+.bento-article-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.bento-article-read svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s ease;
+}
+.bento-article-card:hover .bento-article-read svg {
+  transform: translateX(4px);
+  color: var(--accent-text);
+}
+[data-theme="dark"] .bento-article-card:hover .bento-article-read svg {
+  color: #d8fc22;
+}
+
+/* ==============================================================
+   FOOTER MINIMALISTA & REDES
+   ============================================================== */
+.bento-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding-bottom: 12px;
+  width: 100%;
+}
+.bento-social-icons {
+  display: flex;
+  gap: 12px;
+}
+.bento-social-a {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+.bento-social-a svg {
+  width: 16px;
+  height: 16px;
+}
+.bento-social-a:hover {
+  color: var(--text-1);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+.bento-foot-text {
+  font-size: 11.5px;
+  color: var(--text-3);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bento-foot-text a {
+  color: var(--text-2);
+  text-decoration: none;
+}
+.bento-foot-text a:hover {
+  color: var(--accent-text);
+}
+[data-theme="dark"] .bento-foot-text a:hover {
+  color: #d8fc22;
+}
+
+/* Toast */
+.bento-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(40px);
+  background: var(--text-1);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bento-toast.is-active {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+  </style>
+</head>
+<body>
+
+<div class="bento-bio">
+  <div class="bento-wrap">
+    
+    <!-- Top Utility Bar -->
+    <div class="bento-topbar">
+      <div class="bento-brand-tag">Pomaroli Infra</div>
+      <div class="bento-top-actions">
+        <!-- Toggle Tema Light / Dark -->
+        <button type="button" class="bento-icon-btn" id="themeToggle" aria-label="Alternar tema claro e escuro" title="Tema">
+          <!-- Ícone da Lua no Tema Claro -->
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px !important; height: 20px !important; min-width: 20px !important; min-height: 20px !important;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Ícone do Sol no Tema Escuro -->
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px !important; height: 20px !important; min-width: 20px !important; min-height: 20px !important;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <!-- Compartilhar -->
+        <button type="button" class="bento-icon-btn" id="btnShareBio" aria-label="Compartilhar página" title="Compartilhar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px !important; height: 20px !important; min-width: 20px !important; min-height: 20px !important;">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Header Editorial (Identidade Pomaroli) -->
+    <header class="bento-hero-header">
+      <div class="bento-hero-meta">
+        <div class="bento-logo-frame">
+          <img src="https://pomaroli.com.br/wp-content/uploads/2026/12/pomaroli-simbolo-light.png" alt="Pomaroli" class="logo-img logo-img--light" width="34" height="38" style="width: 34px !important; max-width: 34px !important; height: 38px !important; max-height: 38px !important; object-fit: contain !important;" />
+          <img src="https://pomaroli.com.br/wp-content/uploads/2026/12/pomaroli-simbolo-light.png" alt="Pomaroli" class="logo-img logo-img--dark" width="34" height="38" style="width: 34px !important; max-width: 34px !important; height: 38px !important; max-height: 38px !important; object-fit: contain !important;" />
+        </div>
+        <div class="bento-hero-titles">
+          <h1>
+            Pomaroli
+            <span class="bento-verified-check" title="Verificado Oficial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+          </h1>
+          <p>Infraestrutura para cursos preparatórios</p>
+        </div>
+      </div>
+
+      <div class="bento-lead-text">
+        "A plataforma de questões invisível. Seu aluno estuda com o <em>seu nome</em>, não o nosso."
+      </div>
+
+      <div class="bento-pills-row">
+        <span class="bento-pill bento-pill--lime">+100k Questões</span>
+        <span class="bento-pill">Zero Royalties</span>
+        <span class="bento-pill">No ar em 7 dias</span>
+      </div>
+    </header>
+
+    <!-- GRID PRINCIPAL (RESPONSIVO: 1 COLUNA NO MOBILE / 2 COLUNAS NO DESKTOP) -->
+    <main class="bento-body-grid">
+      
+      <!-- COLUNA ESQUERDA: SIMULADOR WHITE-LABEL INTERATIVO -->
+      <div class="bento-col-left">
+        <a href="/plataforma-de-questoes/" class="bento-mockup-card" target="_blank" rel="noopener">
+          <div class="bento-card-top-tag">
+            <span class="bento-label-chip">Experiência White-Label</span>
+            <span class="bento-badge-live">Toque nas cores</span>
+          </div>
+
+          <!-- Mini Simulação de App -->
+          <div class="mini-app-screen" id="miniScreen">
+            <div class="mini-app-header">
+              <div class="mini-app-brand">
+                <div class="mini-app-logo" id="miniLogo">CP</div>
+                <span class="mini-app-name" id="miniCourseName">Curso Preparatório Alfa</span>
+              </div>
+              <span class="mini-app-status">Simulado #04</span>
+            </div>
+            <div class="mini-app-question">
+              <div class="mini-app-q-title">Q12. Qual a principal vantagem do white-label?</div>
+              <div class="mini-app-q-opts">
+                <div class="mini-app-opt">A) Aluno não vaza p/ terceiros</div>
+                <div class="mini-app-opt is-selected" id="miniSelectedOpt">B) 100% da receita fica com você ✓</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seletor de Cores Interativo -->
+          <div class="brand-picker-row" onclick="event.preventDefault(); event.stopPropagation();">
+            <span class="brand-picker-label">Simular cor do seu curso:</span>
+            <div class="brand-dots">
+              <button type="button" class="b-dot is-active" style="--dot-color: #7bc51f;" data-color="#7bc51f" data-name="Curso Alfa Verde" data-letter="AV" aria-label="Verde"></button>
+              <button type="button" class="b-dot" style="--dot-color: #2563eb;" data-color="#2563eb" data-name="Academia Militar Azul" data-letter="AM" aria-label="Azul"></button>
+              <button type="button" class="b-dot" style="--dot-color: #7c3aed;" data-color="#7c3aed" data-name="Instituto Jurídico Roxo" data-letter="IJ" aria-label="Roxo"></button>
+              <button type="button" class="b-dot" style="--dot-color: #ea580c;" data-color="#ea580c" data-name="Carreiras Fiscais Laranja" data-letter="CF" aria-label="Laranja"></button>
+            </div>
+          </div>
+
+          <div class="bento-mockup-footer">
+            <span class="bento-mockup-title">Conhecer todos os recursos</span>
+            <span class="bento-mockup-btn">
+              Acessar página
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- COLUNA DIREITA: PLANOS + WHATSAPP + ARTIGO + BLOG -->
+      <div class="bento-col-right">
+        
+        <!-- GRID DUAL: PLANOS + WHATSAPP -->
+        <div class="bento-dual-grid">
+          
+          <!-- Card Planos -->
+          <a href="/plataforma-de-questoes/#planos" class="bento-plan-card" target="_blank" rel="noopener">
+            <div>
+              <span class="bento-plan-tag">Planos Reais</span>
+              <div class="bento-plan-price">
+                <small>R$</small>197<span>/mês</span>
+              </div>
+              <p class="bento-plan-desc">Acesso completo ao banco de questões e simulados.</p>
+            </div>
+            <div class="bento-plan-link">
+              Ver planos
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </a>
+
+          <!-- Card WhatsApp Concierge -->
+          <a href="https://api.whatsapp.com/send?phone=5533999999999&text=Ol%C3%A1%2C%20sou%20gestor%20de%20curso%20e%20gostaria%20de%20conhecer%20a%20Pomaroli." class="bento-wpp-card" target="_blank" rel="noopener">
+            <div>
+              <div class="bento-wpp-status">
+                <span class="bento-wpp-dot"></span>
+                Online Agora
+              </div>
+              <div class="bento-wpp-title">Falar no WhatsApp</div>
+              <p class="bento-wpp-desc">Tire dúvidas de migração direto com nosso time.</p>
+            </div>
+            <div class="bento-wpp-btn">
+              Iniciar conversa
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- CARD 3: ARTIGO EDITORIAL -->
+        <a href="https://pomaroli.com.br/plataforma-de-questoes-segredo-grandes-cursos/" class="bento-article-card" target="_blank" rel="noopener">
+          <div class="bento-article-meta">
+            <span class="bento-article-badge">Estratégia · Leitura de 4 min</span>
+            <span>Artigo</span>
+          </div>
+          <h2 class="bento-article-headline">O Segredo dos Grandes Cursos: Por que eles abandonaram o envio de PDFs</h2>
+          <p class="bento-article-excerpt">Como gestores experientes transformaram listas soltas de exercícios em uma máquina de mensalidades.</p>
+          <div class="bento-article-read">
+            Ler estudo completo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </div>
+        </a>
+
+        <!-- CARD 4: BLOG GERAL -->
+        <a href="/blog" class="bento-article-card" style="padding: 14px 18px;" target="_blank" rel="noopener">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--bg-subtle); display: grid; place-items: center; font-size: 14px;">📚</div>
+              <div>
+                <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 14px; font-weight: 700; color: var(--text-1);">Acessar Blog da Pomaroli</div>
+                <div style="font-size: 12px; color: var(--text-3);">Artigos e tendências para cursinhos</div>
+              </div>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; color: var(--text-3);">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </div>
+        </a>
+
+        <!-- CARD AFILIADOS -->
+        <a href="/afiliados" class="bento-article-card" style="padding: 14px 18px;" target="_blank" rel="noopener">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--accent-soft); display: grid; place-items: center; font-size: 14px;">💼</div>
+              <div>
+                <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 14px; font-weight: 700; color: var(--text-1);">Programa de Afiliados</div>
+                <div style="font-size: 12px; color: var(--text-3);">Ganhe até 30% de comissão recorrente todo mês</div>
+              </div>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; color: var(--text-3);">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </div>
+        </a>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bento-foot">
+      <div class="bento-social-icons">
+        <a href="https://instagram.com/pomaroli" class="bento-social-a" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="mailto:contato@pomaroli.com.br" class="bento-social-a" aria-label="E-mail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+      </div>
+      <div class="bento-foot-text">
+        <span>© 2026 Pomaroli Tecnologia · Todos os direitos reservados</span>
+        <a href="/plataforma-de-questoes/">pomaroli.com.br</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Toast -->
+  <div class="bento-toast" id="bentoToast">
+    ✓ Link copiado para a área de transferência!
+  </div>
+</div>
+
+<script>
+(function() {
+  // 1. Interatividade do Seletor de Cores da Marca
+  const dots = document.querySelectorAll(".b-dot");
+  const miniLogo = document.getElementById("miniLogo");
+  const miniCourseName = document.getElementById("miniCourseName");
+
+  dots.forEach(dot => {
+    dot.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dots.forEach(d => d.classList.remove("is-active"));
+      dot.classList.add("is-active");
+
+      const color = dot.dataset.color;
+      const name = dot.dataset.name;
+      const letter = dot.dataset.letter;
+
+      document.documentElement.style.setProperty("--demo-brand", color);
+      if (miniLogo) {
+        miniLogo.style.background = color;
+        miniLogo.textContent = letter;
+      }
+      if (miniCourseName) {
+        miniCourseName.textContent = name;
+      }
+      const selectedOpt = document.getElementById("miniSelectedOpt");
+      if (selectedOpt) {
+        selectedOpt.style.borderColor = color;
+        selectedOpt.style.backgroundColor = color + "20";
+      }
+    });
+  });
+
+  // 2. Alternância de Tema Claro / Escuro
+  const themeToggle = document.getElementById("themeToggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      const next = current === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+    });
+  }
+
+  // 3. Compartilhar / Copiar Link
+  const btnShare = document.getElementById("btnShareBio");
+  const toast = document.getElementById("bentoToast");
+
+  if (btnShare) {
+    btnShare.addEventListener("click", async () => {
+      if (navigator.share && /mobile|android|iphone/i.test(navigator.userAgent)) {
+        try {
+          await navigator.share({
+            title: "Pomaroli — Plataforma White-Label",
+            text: "Infraestrutura de questões para o seu curso.",
+            url: window.location.href
+          });
+          return;
+        } catch (err) {}
+      }
+
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+      } catch (e) {
+        const d = document.createElement("input");
+        d.value = window.location.href;
+        document.body.appendChild(d);
+        d.select();
+        document.execCommand("copy");
+        document.body.removeChild(d);
+      }
+
+      if (toast) {
+        toast.classList.add("is-active");
+        setTimeout(() => toast.classList.remove("is-active"), 2500);
+      }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
