@@ -302,6 +302,28 @@ function pomaroli_lps_render_page_config($cfg, $canonical) {
         $html        = pomaroli_lps_inject_legal($html, $with_strip);
     }
 
+    if (function_exists('pomaroli_lps_whatsapp_bar')) {
+        $main_pages = [
+            'lp-alunos-pomaroli.html',
+            'index.html',
+            'teste-gratis-7-dias.html',
+            'afiliados.html',
+            'erro-que-derruba.html',
+            'hackeia.html',
+            'questoes.html',
+            'blog.html',
+        ];
+        if (in_array($cfg['file'], $main_pages, true)) {
+            $wa_bar = pomaroli_lps_whatsapp_bar($cfg['file']);
+            if (stripos($html, '</body>') !== false) {
+                $pos  = strripos($html, '</body>');
+                $html = substr($html, 0, $pos) . $wa_bar . substr($html, $pos);
+            } else {
+                $html .= $wa_bar;
+            }
+        }
+    }
+
     status_header(200);
     header('Content-Type: text/html; charset=UTF-8');
     if (is_user_logged_in()) {

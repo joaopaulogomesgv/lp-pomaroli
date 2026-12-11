@@ -229,6 +229,112 @@ function pomaroli_lps_inject_legal($html, $with_strip = true) {
     return $html;
 }
 
+/**
+ * Barra fixa de WhatsApp que aparece ao rolar a página nas LPs principais.
+ */
+function pomaroli_lps_whatsapp_bar($page_file = '') {
+    $e = pomaroli_lps_company();
+    $is_b2b = ($page_file === 'index.html');
+    $is_aff = ($page_file === 'afiliados.html');
+
+    if ($is_b2b) {
+        $title = 'Fale com um especialista agora!';
+        $sub   = 'Tire dúvidas sobre a plataforma para seu curso · WhatsApp ' . $e['tel'];
+        $cta   = 'Falar com um especialista';
+        $msg   = 'Olá! Vi a página da plataforma white-label da Pomaroli e gostaria de falar com um especialista.';
+    } elseif ($is_aff) {
+        $title = 'Dúvidas sobre o Programa de Afiliados?';
+        $sub   = 'Fale com nossa equipe pelo WhatsApp ' . $e['tel'];
+        $cta   = 'Falar no WhatsApp';
+        $msg   = 'Olá! Vi a página de Afiliados da Pomaroli e tenho uma dúvida.';
+    } else {
+        $title = 'Fale com um especialista agora!';
+        $sub   = 'Tire suas dúvidas pelo WhatsApp ' . $e['tel'];
+        $cta   = 'Falar no WhatsApp';
+        $msg   = 'Olá! Estou no site da Pomaroli e gostaria de tirar uma dúvida.';
+    }
+
+    $wa_url = $e['wa'] . '?text=' . rawurlencode($msg);
+
+    ob_start();
+    ?>
+<style id="pomaroli-wa-bar-css">
+  .pm-wa-bar{position:fixed;left:0;right:0;bottom:0;z-index:99990;background:#ffffff;border-top:7px solid #9cc804;box-shadow:0 -10px 32px rgba(16,18,10,.14);transform:translateY(110%);opacity:0;pointer-events:none;transition:transform .32s cubic-bezier(.16,1,.3,1),opacity .25s ease;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .pm-wa-bar.is-visible{transform:translateY(0);opacity:1;pointer-events:auto}
+  .pm-wa-bar__in{max-width:980px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .pm-wa-bar__left{display:flex;align-items:center;gap:12px;min-width:0}
+  .pm-wa-bar__icon{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .pm-wa-bar__txt{min-width:0}
+  .pm-wa-bar__title{margin:0;font-size:15px;font-weight:700;color:#10120a;line-height:1.25}
+  .pm-wa-bar__sub{margin:2px 0 0;font-size:13.5px;color:#525646;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pm-wa-bar__right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .pm-wa-bar__btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 24px;border-radius:999px;background:#b9d806;color:#0c0f02!important;font-size:14px;font-weight:700;text-decoration:none!important;white-space:nowrap;border:1px solid rgba(12,15,2,.08);transition:background .15s ease,transform .15s ease}
+  .pm-wa-bar__btn:hover{background:#a8c604;transform:translateY(-1px)}
+  .pm-wa-bar__close{width:28px;height:28px;border:0;background:transparent;color:#8a8e7e;font-size:18px;line-height:1;cursor:pointer;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .pm-wa-bar__close:hover{background:rgba(16,18,10,.06);color:#10120a}
+  @media (max-width:680px){
+    .pm-wa-bar__in{padding:10px 14px;gap:10px}
+    .pm-wa-bar__icon{width:24px;height:24px}
+    .pm-wa-bar__title{font-size:13.5px}
+    .pm-wa-bar__sub{font-size:12px}
+    .pm-wa-bar__btn{height:38px;padding:0 16px;font-size:12.5px}
+    .pm-wa-bar__close{display:none}
+  }
+  @media (max-width:460px){
+    .pm-wa-bar__sub{display:none}
+    .pm-wa-bar__title{font-size:13px}
+  }
+</style>
+<div class="pm-wa-bar" id="pmWaBar" role="complementary" aria-label="Atendimento via WhatsApp">
+  <div class="pm-wa-bar__in">
+    <div class="pm-wa-bar__left">
+      <span class="pm-wa-bar__icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+          <circle cx="16" cy="16" r="15" fill="#25D366"/>
+          <path d="M22.9 19.3c-.3-.2-2-.9-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9 0 1.7 1.2 3.4 1.4 3.6.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.2-.6-.4z" fill="#fff"/>
+        </svg>
+      </span>
+      <div class="pm-wa-bar__txt">
+        <p class="pm-wa-bar__title"><?php echo esc_html($title); ?></p>
+        <p class="pm-wa-bar__sub"><?php echo esc_html($sub); ?></p>
+      </div>
+    </div>
+    <div class="pm-wa-bar__right">
+      <a href="<?php echo esc_url($wa_url); ?>" target="_blank" rel="noopener noreferrer" class="pm-wa-bar__btn"><?php echo esc_html($cta); ?></a>
+      <button type="button" class="pm-wa-bar__close" id="pmWaClose" aria-label="Fechar barra de WhatsApp">×</button>
+    </div>
+  </div>
+</div>
+<script id="pomaroli-wa-bar-js">
+(function(){
+  var bar = document.getElementById('pmWaBar');
+  var closeBtn = document.getElementById('pmWaClose');
+  if (!bar) return;
+  var dismissed = false;
+  try { if (sessionStorage.getItem('pm_wa_closed') === '1') dismissed = true; } catch(e) {}
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function(){
+      dismissed = true;
+      bar.classList.remove('is-visible');
+      try { sessionStorage.setItem('pm_wa_closed', '1'); } catch(e) {}
+    });
+  }
+  function onScroll(){
+    if (dismissed) return;
+    if ((window.scrollY || window.pageYOffset || 0) > 320) {
+      bar.classList.add('is-visible');
+    } else {
+      bar.classList.remove('is-visible');
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+    <?php
+    return ob_get_clean();
+}
+
 /* ==========================================================================
    CANAL DO TITULAR (LGPD) — recebimento via AJAX
    ========================================================================== */
