@@ -62,7 +62,7 @@ function pomaroli_purge_cache() {
 
 add_action('admin_menu', function () {
     add_options_page(
-        'Pomaroli — Social',
+        'Pomaroli — Social & Shortcodes',
         'Pomaroli — Social',
         'manage_options',
         'pomaroli-social',
@@ -123,37 +123,91 @@ function pomaroli_render_admin_social_page() {
         return;
     }
 
-    $pages    = pomaroli_lps_get_pages_map();
+    $pages     = pomaroli_lps_get_pages_map();
+    $routes    = function_exists('pomaroli_lps_get_routes') ? pomaroli_lps_get_routes() : array();
     $overrides = pomaroli_get_lps_overrides();
-    $updated  = isset($_GET['updated']);
+    $updated   = isset($_GET['updated']);
+
+    // Mapeia arquivo -> rota automática real
+    $file_to_route = array();
+    foreach ($routes as $slug => $cfg) {
+        if (!empty($cfg['file']) && !isset($file_to_route[$cfg['file']])) {
+            $file_to_route[$cfg['file']] = ($slug === '') ? '/' : '/' . $slug . '/';
+        }
+    }
     ?>
     <div class="wrap">
-        <h1>Pomaroli — Preview nas Redes Sociais</h1>
+        <h1>Pomaroli — Shortcodes &amp; Preview nas Redes Sociais</h1>
         <p class="description">
-            Edite o que aparece quando alguém compartilha o link da página no WhatsApp, Facebook, LinkedIn etc.
-            Campos em branco voltam ao padrão. Ao salvar, o cache do LiteSpeed é limpo.
-            Lembre-se: o Facebook guarda o card em cache — valide no
+            Copie os shortcodes abaixo para usar em qualquer página do WordPress e edite o card social (WhatsApp, Facebook, LinkedIn).
+            Campos em branco voltam ao padrão. Ao salvar, o cache do LiteSpeed é limpo — valide no
             <a href="https://developers.facebook.com/tools/debug/" target="_blank" rel="noopener">Sharing Debugger</a>.
         </p>
         <?php if ($updated): ?>
             <div class="notice notice-success is-dismissible"><p>Card social salvo e cache limpo.</p></div>
         <?php endif; ?>
 
+        <div style="background:#fff;border:1px solid #dcdcde;border-radius:12px;padding:18px 20px;margin:16px 0 24px;max-width:960px;">
+            <h2 style="margin:0 0 6px;font-size:16px;">Shortcodes disponíveis (clique para copiar)</h2>
+            <p class="description" style="margin:0 0 14px;">
+                Cole qualquer shortcode abaixo no editor de uma página do WordPress. As rotas automáticas já funcionam mesmo sem criar página.
+            </p>
+            <table class="widefat striped" style="border-radius:8px;overflow:hidden;">
+                <thead>
+                    <tr>
+                        <th>Shortcode</th>
+                        <th>Página / Descrição</th>
+                        <th>Rota automática</th>
+                        <th style="width:90px;">Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>[interage_onboarding_cursinho]</code></td>
+                        <td><strong>Onboarding Interativo (5 etapas)</strong> — Cadastro de cursinhos</td>
+                        <td><em>Somente via shortcode</em></td>
+                        <td><button type="button" class="button button-small js-pm-copy" data-copy="[interage_onboarding_cursinho]">Copiar</button></td>
+                    </tr>
+                    <?php foreach ($pages as $key => $defaults):
+                        $sc = '[pomaroli_lp pagina="' . $key . '"]';
+                        $rt = isset($file_to_route[$defaults['file']]) ? $file_to_route[$defaults['file']] : '—';
+                    ?>
+                        <tr>
+                            <td><code><?php echo esc_html($sc); ?></code></td>
+                            <td><?php echo esc_html($defaults['title']); ?></td>
+                            <td>
+                                <?php if ($rt !== '—'): ?>
+                                    <a href="<?php echo esc_url(home_url($rt)); ?>" target="_blank" rel="noopener"><code><?php echo esc_html($rt); ?></code></a>
+                                <?php else: ?>
+                                    <em>Somente via shortcode</em>
+                                <?php endif; ?>
+                            </td>
+                            <td><button type="button" class="button button-small js-pm-copy" data-copy="<?php echo esc_attr($sc); ?>">Copiar</button></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+
         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
             <input type="hidden" name="action" value="pomaroli_save_lps_seo" />
             <?php wp_nonce_field('pomaroli_save_lps_seo', 'pomaroli_social_nonce'); ?>
 
             <?php foreach ($pages as $key => $defaults):
-                $ov = isset($overrides[$key]) ? $overrides[$key] : array();
+                $ov    = isset($overrides[$key]) ? $overrides[$key] : array();
                 $title = isset($ov['title']) ? $ov['title'] : $defaults['title'];
                 $desc  = isset($ov['description']) ? $ov['description'] : $defaults['description'];
                 $img   = isset($ov['image']) ? $ov['image'] : $defaults['og_image'];
-                $route = $key === 'blog' ? '/blog/' : '/' . ($key === 'alunos' ? '' : $key) . '/';
+                $route = isset($file_to_route[$defaults['file']]) ? $file_to_route[$defaults['file']] : 'somente shortcode';
+                $sc    = '[pomaroli_lp pagina="' . $key . '"]';
             ?>
                 <div class="pomaroli-og-card" style="background:#fff;border:1px solid #dcdcde;border-radius:12px;padding:18px 20px;margin:16px 0;max-width:960px;">
-                    <h2 style="margin:0 0 4px;font-size:15px;"><?php echo esc_html($defaults['title']); ?></h2>
-                    <p style="margin:0 0 12px;color:#646970;font-size:12px;font-family:monospace;">
-                        <?php echo esc_html($key); ?> · <?php echo esc_html($route); ?>
+                    <h2 style="margin:0 0 6px;font-size:15px;"><?php echo esc_html($defaults['title']); ?></h2>
+                    <p style="margin:0 0 12px;color:#646970;font-size:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                        <span>Rota: <code><?php echo esc_html($route); ?></code></span>
+                        <span>·</span>
+                        <span>Shortcode: <code><?php echo esc_html($sc); ?></code></span>
+                        <button type="button" class="button button-small js-pm-copy" data-copy="<?php echo esc_attr($sc); ?>">Copiar shortcode</button>
                     </p>
 
                     <table class="form-table" style="margin:0;">
@@ -243,6 +297,29 @@ function pomaroli_render_admin_social_page() {
             }
         }
         document.querySelectorAll('.pomaroli-og-card').forEach(bindCard);
+
+        document.addEventListener('click', function (e) {
+            var btn = e.target.closest('.js-pm-copy');
+            if (!btn) return;
+            var txt = btn.getAttribute('data-copy');
+            if (!txt) return;
+            var orig = btn.textContent;
+            function done() {
+                btn.textContent = 'Copiado!';
+                setTimeout(function () { btn.textContent = orig; }, 1400);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(done);
+            } else {
+                var ta = document.createElement('textarea');
+                ta.value = txt;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                done();
+            }
+        });
     })();
     </script>
     <?php
