@@ -10,8 +10,9 @@
 4. No WordPress → **LiteSpeed Cache** → clique em **Limpar tudo** *(Purge All)*.
 
 ## Opção 2 — Subir como plugin independente (`.zip` pronto)
-1. Envie o arquivo `pomaroli-lps-plugin.zip` em **WordPress → Plugins → Adicionar novo → Enviar plugin**.
-2. Ative o plugin e clique em **LiteSpeed Cache → Limpar tudo** *(Purge All)*.
+1. Envie o arquivo `interage-onboarding-landing.zip` em **WordPress → Plugins → Adicionar novo → Enviar plugin**.
+2. Ative o plugin, acesse **Configurações → Links Permanentes** e clique em **Salvar Alterações** (para atualizar o `wp-sitemap.xml`).
+3. Clique em **LiteSpeed Cache → Limpar tudo** *(Purge All)*.
 
 ## Shortcodes disponíveis (opcional — para substituir qualquer página pela URL que você quiser)
 Ao colocar qualquer shortcode abaixo em uma página do WordPress, o plugin intercepta a página e entrega o HTML completo em modo ultra-rápido isolado:

@@ -259,7 +259,14 @@ function pomaroli_lps_render_page_config($cfg, $canonical) {
     $admin_head   = pomaroli_lps_admin_bar_head();
     $admin_footer = pomaroli_lps_admin_bar_footer();
 
+    $is_noindex = in_array($cfg['file'], ['configuracao-dns.html', '404.html'], true);
+    if (!$is_noindex && is_page() && function_exists('pomaroli_is_noindex_post')) {
+        $is_noindex = pomaroli_is_noindex_post(get_queried_object_id());
+    }
+    $robots_meta = $is_noindex ? '<meta name="robots" content="noindex, follow" />' . "\n" : '';
+
     $seo_head = "\n" .
+        $robots_meta .
         '<link rel="canonical" href="' . esc_url($canonical) . '" />' . "\n" .
         '<meta property="og:locale" content="pt_BR" />' . "\n" .
         '<meta property="og:type" content="website" />' . "\n" .

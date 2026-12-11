@@ -3,7 +3,7 @@
  * Plugin Name: Interage - Onboarding e Apresentação do Cursinho (Landing)
  * Plugin URI: https://pomaroli.com.br
  * Description: Micro-plugin unificado Pomaroli: Onboarding interativo em 5 etapas para Donos de Cursinho + Engine de LPs ultra-rápidas ([pomaroli_lp]), SEO, GEO (/llms.txt) e Blog SSR.
- * Version: 1.2.5
+ * Version: 1.2.6
  * Author: Pomaroli & Antigravity
  * License: GPL2
  */
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'INTERAGE_ONBOARDING_LANDING_VERSION' ) ) {
-    define( 'INTERAGE_ONBOARDING_LANDING_VERSION', '1.2.5' );
+    define( 'INTERAGE_ONBOARDING_LANDING_VERSION', '1.2.6' );
 }
 
 class Interage_Onboarding_Landing_Plugin {
@@ -3016,4 +3016,295 @@ function pomaroli_onboarding_anti_zoom_meta() {
 // Engine integrada de LPs ultra-rápidas, SEO, GEO (/llms.txt), UTM e Blog SSR
 if ( file_exists( __DIR__ . '/lps-engine/pomaroli-lps.php' ) ) {
     require_once __DIR__ . '/lps-engine/pomaroli-lps.php';
+}
+
+/* ==========================================================================
+   SEO TÉCNICO: SITEMAP NATIVO (wp-sitemap.xml) & NOINDEX OPERACIONAL
+   ========================================================================== */
+
+/**
+ * Retorna os slugs de páginas operacionais internas excluídas da indexação.
+ *
+ * @return string[]
+ */
+function pomaroli_sitemaps_get_operational_slugs() {
+    $slugs = array( 'dns', 'configuracao-dns', 'onboarding' );
+    return apply_filters( 'pomaroli_noindex_slugs', $slugs );
+}
+
+/**
+ * Verifica se um post/página deve receber noindex e sair do sitemap.
+ *
+ * @param int $post_id ID do post/página.
+ * @return bool
+ */
+function pomaroli_is_noindex_post( $post_id = 0 ) {
+    $post_id = absint( $post_id );
+    if ( ! $post_id ) {
+        return false;
+    }
+
+    // Nunca bloqueia a página inicial.
+    $front_page_id = absint( get_option( 'page_on_front' ) );
+    if ( $front_page_id && $post_id === $front_page_id ) {
+        return false;
+    }
+
+    $slug = (string) get_post_field( 'post_name', $post_id );
+    if ( '' !== $slug && in_array( $slug, pomaroli_sitemaps_get_operational_slugs(), true ) ) {
+        return true;
+    }
+
+    $meta_box_val = (string) get_post_meta( $post_id, '_pomaroli_noindex', true );
+    if ( '1' === $meta_box_val ) {
+        return true;
+    }
+
+    $custom_val = strtolower( trim( (string) get_post_meta( $post_id, 'noindex', true ) ) );
+    if ( in_array( $custom_val, array( '1', 'true', 'yes', 'sim' ), true ) ) {
+        return true;
+    }
+
+    return false;
+}
+
+/**
+ * 1. Remove provedores de usuários e taxonomias do wp-sitemap.xml,
+ *    mantendo apenas posts (posts e pages).
+ *
+ * @param WP_Sitemaps_Provider|false $provider Provedor do sitemap.
+ * @param string                     $name     Nome do provedor.
+ * @return WP_Sitemaps_Provider|false
+ */
+add_filter( 'wp_sitemaps_add_provider', 'pomaroli_sitemaps_filter_providers', 10, 2 );
+function pomaroli_sitemaps_filter_providers( $provider, $name ) {
+    if ( 'users' === $name || 'taxonomies' === $name ) {
+        return false;
+    }
+    return $provider;
+}
+
+/**
+ * 2. Exclui páginas operacionais (dns, onboarding) e itens marcados com noindex
+ *    da query do sitemap nativo.
+ *
+ * @param array  $args      Argumentos da WP_Query do sitemap.
+ * @param string $post_type Post type atual ('post', 'page', etc.).
+ * @return array
+ */
+add_filter( 'wp_sitemaps_posts_query_args', 'pomaroli_sitemaps_exclude_operational_pages', 10, 2 );
+function pomaroli_sitemaps_exclude_operational_pages( $args, $post_type ) {
+    if ( ! in_array( $post_type, array( 'post', 'page' ), true ) ) {
+        return $args;
+    }
+
+    $excluded_ids  = array();
+    $front_page_id = absint( get_option( 'page_on_front' ) );
+
+    // Busca IDs pelos slugs operacionais (dns, configuracao-dns, onboarding).
+    if ( 'page' === $post_type ) {
+        foreach ( pomaroli_sitemaps_get_operational_slugs() as $slug ) {
+            $page_obj = get_page_by_path( $slug, OBJECT, 'page' );
+            if ( $page_obj && ! empty( $page_obj->ID ) ) {
+                $excluded_ids[] = absint( $page_obj->ID );
+            }
+        }
+    }
+
+    // Busca IDs marcados com meta box (_pomaroli_noindex) ou campo personalizado (noindex).
+    $noindex_query = new WP_Query(
+        array(
+            'post_type'              => $post_type,
+            'post_status'            => 'publish',
+            'posts_per_page'         => -1,
+            'fields'                 => 'ids',
+            'no_found_rows'          => true,
+            'update_post_term_cache' => false,
+            'meta_query'             => array(
+                'relation' => 'OR',
+                array(
+                    'key'     => '_pomaroli_noindex',
+                    'value'   => '1',
+                    'compare' => '=',
+                ),
+                array(
+                    'key'     => 'noindex',
+                    'value'   => array( '1', 'true', 'yes', 'sim' ),
+                    'compare' => 'IN',
+                ),
+            ),
+        )
+    );
+
+    if ( ! empty( $noindex_query->posts ) ) {
+        $excluded_ids = array_merge( $excluded_ids, array_map( 'absint', $noindex_query->posts ) );
+    }
+
+    // Garante que a página inicial nunca seja removida acidentalmente.
+    if ( $front_page_id ) {
+        $excluded_ids = array_diff( $excluded_ids, array( $front_page_id ) );
+    }
+
+    if ( ! empty( $excluded_ids ) ) {
+        $current_not_in       = isset( $args['post__not_in'] ) && is_array( $args['post__not_in'] ) ? $args['post__not_in'] : array();
+        $args['post__not_in'] = array_values( array_unique( array_merge( $current_not_in, $excluded_ids ) ) );
+    }
+
+    return $args;
+}
+
+/**
+ * 3. Garante que a página inicial e os posts do blog tenham <lastmod> atualizado no sitemap.
+ *
+ * @param array   $entry     Dados da entrada do sitemap.
+ * @param WP_Post $post      Objeto do post.
+ * @param string  $post_type Tipo de post.
+ * @return array
+ */
+add_filter( 'wp_sitemaps_posts_entry', 'pomaroli_sitemaps_add_lastmod', 10, 3 );
+function pomaroli_sitemaps_add_lastmod( $entry, $post, $post_type ) {
+    if ( $post instanceof WP_Post ) {
+        $lastmod = get_post_modified_time( DATE_W3C, true, $post );
+        if ( $lastmod ) {
+            $entry['lastmod'] = $lastmod;
+        }
+    }
+    return $entry;
+}
+
+/**
+ * Injeta <meta name="robots" content="noindex, follow"> no wp_head para páginas
+ * operacionais e conteúdos marcados com noindex.
+ */
+add_action( 'wp_head', 'pomaroli_output_noindex_meta', 1 );
+function pomaroli_output_noindex_meta() {
+    if ( is_admin() || ! is_singular() ) {
+        return;
+    }
+
+    $post_id = get_queried_object_id();
+    if ( pomaroli_is_noindex_post( $post_id ) ) {
+        echo '<meta name="robots" content="noindex, follow" />' . "\n";
+    }
+}
+
+/**
+ * Meta box "Indexação (SEO)" para marcar qualquer post ou página como noindex.
+ */
+add_action( 'add_meta_boxes', 'pomaroli_register_noindex_metabox' );
+function pomaroli_register_noindex_metabox() {
+    foreach ( array( 'post', 'page' ) as $post_type ) {
+        add_meta_box(
+            'pomaroli_seo_noindex',
+            'Indexação (SEO / Sitemap)',
+            'pomaroli_render_noindex_metabox',
+            $post_type,
+            'side',
+            'default'
+        );
+    }
+}
+
+/**
+ * Renderiza a meta box de noindex.
+ *
+ * @param WP_Post $post Post atual.
+ */
+function pomaroli_render_noindex_metabox( $post ) {
+    wp_nonce_field( 'pomaroli_save_noindex_meta', 'pomaroli_noindex_nonce' );
+    $checked = ( '1' === (string) get_post_meta( $post->ID, '_pomaroli_noindex', true ) );
+    ?>
+    <p style="margin:0;">
+        <label for="pomaroli_noindex_field">
+            <input type="checkbox" id="pomaroli_noindex_field" name="pomaroli_noindex" value="1" <?php checked( $checked ); ?> />
+            <strong>Ocultar dos buscadores (<code>noindex, follow</code>)</strong>
+        </label>
+    </p>
+    <p class="description" style="margin:6px 0 0;">
+        Remove esta página do <code>wp-sitemap.xml</code> e adiciona a meta tag <code>noindex, follow</code>.
+    </p>
+    <?php
+}
+
+/**
+ * Salva o campo da meta box de noindex.
+ *
+ * @param int $post_id ID do post salvo.
+ */
+add_action( 'save_post', 'pomaroli_save_noindex_metabox' );
+function pomaroli_save_noindex_metabox( $post_id ) {
+    if ( ! isset( $_POST['pomaroli_noindex_nonce'] ) ) {
+        return;
+    }
+    $nonce = sanitize_key( wp_unslash( $_POST['pomaroli_noindex_nonce'] ) );
+    if ( ! wp_verify_nonce( $nonce, 'pomaroli_save_noindex_meta' ) ) {
+        return;
+    }
+    if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+        return;
+    }
+    if ( ! current_user_can( 'edit_post', $post_id ) ) {
+        return;
+    }
+
+    if ( ! empty( $_POST['pomaroli_noindex'] ) ) {
+        update_post_meta( $post_id, '_pomaroli_noindex', '1' );
+    } else {
+        delete_post_meta( $post_id, '_pomaroli_noindex' );
+    }
+}
+
+/**
+ * 4. Nota no painel admin para limpar os permalinks após ativar/atualizar o plugin.
+ */
+register_activation_hook( __FILE__, 'pomaroli_sitemaps_set_permalink_notice' );
+function pomaroli_sitemaps_set_permalink_notice() {
+    update_option( 'pomaroli_flush_permalinks_notice', INTERAGE_ONBOARDING_LANDING_VERSION, false );
+}
+
+add_action( 'admin_notices', 'pomaroli_sitemaps_permalink_admin_notice' );
+function pomaroli_sitemaps_permalink_admin_notice() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        return;
+    }
+
+    $saved_ver = (string) get_option( 'pomaroli_flush_permalinks_notice', '' );
+    if ( '' === $saved_ver ) {
+        // Exibe automaticamente após atualização via ZIP (que não dispara register_activation_hook).
+        $seen_ver = (string) get_option( 'pomaroli_last_seen_version', '' );
+        if ( INTERAGE_ONBOARDING_LANDING_VERSION !== $seen_ver ) {
+            update_option( 'pomaroli_last_seen_version', INTERAGE_ONBOARDING_LANDING_VERSION, false );
+            update_option( 'pomaroli_flush_permalinks_notice', INTERAGE_ONBOARDING_LANDING_VERSION, false );
+            $saved_ver = INTERAGE_ONBOARDING_LANDING_VERSION;
+        }
+    }
+
+    if ( '' === $saved_ver ) {
+        return;
+    }
+
+    $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+    if ( $screen && 'options-permalink' === $screen->id && isset( $_GET['settings-updated'] ) ) {
+        delete_option( 'pomaroli_flush_permalinks_notice' );
+        return;
+    }
+
+    if ( isset( $_GET['pomaroli_dismiss_permalink_notice'] ) && check_admin_referer( 'pomaroli_dismiss_permalink' ) ) {
+        delete_option( 'pomaroli_flush_permalinks_notice' );
+        return;
+    }
+
+    $permalink_url = admin_url( 'options-permalink.php' );
+    $dismiss_url   = wp_nonce_url( add_query_arg( 'pomaroli_dismiss_permalink_notice', '1' ), 'pomaroli_dismiss_permalink' );
+    ?>
+    <div class="notice notice-info is-dismissible">
+        <p>
+            <strong>Pomaroli SEO &amp; Sitemap:</strong>
+            Para aplicar as regras do <code>wp-sitemap.xml</code>, acesse
+            <a href="<?php echo esc_url( $permalink_url ); ?>"><strong>Configurações → Links Permanentes</strong></a>
+            e clique em <strong>Salvar Alterações</strong> (sem precisar mudar nenhuma opção).
+            <a href="<?php echo esc_url( $dismiss_url ); ?>" style="margin-left:10px;">Dispensar aviso</a>
+        </p>
+    </div>
+    <?php
 }
