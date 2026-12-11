@@ -239,17 +239,17 @@ function pomaroli_lps_whatsapp_bar($page_file = '') {
 
     if ($is_b2b) {
         $title = 'Fale com um especialista agora!';
-        $sub   = 'Tire dúvidas sobre a plataforma para seu curso · WhatsApp ' . $e['tel'];
+        $sub   = 'Tire dúvidas sobre a plataforma para seu curso pelo WhatsApp';
         $cta   = 'Falar com um especialista';
         $msg   = 'Olá! Vi a página da plataforma white-label da Pomaroli e gostaria de falar com um especialista.';
     } elseif ($is_aff) {
         $title = 'Dúvidas sobre o Programa de Afiliados?';
-        $sub   = 'Fale com nossa equipe pelo WhatsApp ' . $e['tel'];
+        $sub   = 'Fale com nossa equipe pelo WhatsApp';
         $cta   = 'Falar no WhatsApp';
         $msg   = 'Olá! Vi a página de Afiliados da Pomaroli e tenho uma dúvida.';
     } else {
         $title = 'Fale com um especialista agora!';
-        $sub   = 'Tire suas dúvidas pelo WhatsApp ' . $e['tel'];
+        $sub   = 'Tire suas dúvidas com nossa equipe pelo WhatsApp';
         $cta   = 'Falar no WhatsApp';
         $msg   = 'Olá! Estou no site da Pomaroli e gostaria de tirar uma dúvida.';
     }
@@ -289,9 +289,9 @@ function pomaroli_lps_whatsapp_bar($page_file = '') {
   <div class="pm-wa-bar__in">
     <div class="pm-wa-bar__left">
       <span class="pm-wa-bar__icon" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
-          <circle cx="16" cy="16" r="15" fill="#25D366"/>
-          <path d="M22.9 19.3c-.3-.2-2-.9-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9 0 1.7 1.2 3.4 1.4 3.6.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.2-.6-.4z" fill="#fff"/>
+        <svg viewBox="0 0 32 32" width="30" height="30" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#25D366" d="M16 2.5C8.56 2.5 2.5 8.56 2.5 16c0 2.66.77 5.14 2.11 7.23L2.8 29.5l6.45-1.78A13.43 13.43 0 0 0 16 29.5c7.44 0 13.5-6.06 13.5-13.5S23.44 2.5 16 2.5z"/>
+          <path fill="#ffffff" fill-rule="evenodd" clip-rule="evenodd" d="M16 0C7.16 0 0 7.16 0 16c0 2.97.81 5.75 2.22 8.13L.15 31.85l7.9-2.07A15.92 15.92 0 0 0 16 32c8.84 0 16-7.16 16-16S24.84 0 16 0zm0 29.1c-2.66 0-5.14-.78-7.23-2.12l-.52-.32-4.68 1.23 1.25-4.56-.34-.54A13.03 13.03 0 0 1 2.9 16C2.9 8.78 8.78 2.9 16 2.9S29.1 8.78 29.1 16 23.22 29.1 16 29.1zm7.15-9.8c-.39-.2-2.32-1.15-2.68-1.28-.36-.13-.62-.2-.88.2-.26.39-1.01 1.28-1.24 1.54-.23.26-.46.29-.85.1-.39-.2-1.66-.61-3.16-1.95-1.17-1.04-1.96-2.33-2.19-2.72-.23-.39-.02-.6.17-.8.18-.18.39-.46.59-.69.2-.23.26-.39.39-.65.13-.26.07-.49-.03-.69-.1-.2-.88-2.12-1.21-2.9-.32-.77-.64-.66-.88-.67h-.75c-.26 0-.69.1-1.05.49-.36.39-1.37 1.34-1.37 3.27s1.4 3.79 1.6 4.05c.2.26 2.76 4.21 6.68 5.91.93.4 1.66.64 2.23.82.94.3 1.79.26 2.47.16.75-.11 2.32-.95 2.65-1.86.33-.92.33-1.7.23-1.86-.1-.16-.36-.26-.75-.46z"/>
         </svg>
       </span>
       <div class="pm-wa-bar__txt">
