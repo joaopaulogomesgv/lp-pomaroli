@@ -25,7 +25,7 @@ if (!defined('POMAROLI_LPS_PAGES_DIR')) {
 function pomaroli_lps_get_pages_map() {
     $og_image = 'https://pomaroli.com.br/wp-content/uploads/2026/12/pomaroli-simbolo-light.png';
 
-    return [
+    $pages = [
         'alunos' => [
             'file'        => 'lp-alunos-pomaroli.html',
             'title'       => 'Pomaroli — Estude o que mais cai com edital verticalizado, questões e simulados',
@@ -113,14 +113,35 @@ function pomaroli_lps_get_pages_map() {
         'termos' => [
             'file'        => 'termos.html',
             'title'       => 'Termos de Uso — Pomaroli',
-            'description' => 'Termos de uso da plataforma Pomaroli Tecnologia Educacional.',
+            'description' => 'Termos de Uso da Pomaroli: regras para uso da plataforma de questões, planos, pagamento, teste gratuito, cancelamento e reembolso.',
             'og_image'    => $og_image,
             'schema'      => 'org',
         ],
         'privacidade' => [
             'file'        => 'privacidade.html',
             'title'       => 'Política de Privacidade — Pomaroli',
-            'description' => 'Política de privacidade e LGPD da Pomaroli Tecnologia Educacional.',
+            'description' => 'Como a Pomaroli coleta, usa, compartilha e protege seus dados pessoais, em conformidade com a LGPD (Lei nº 13.709/2018).',
+            'og_image'    => $og_image,
+            'schema'      => 'org',
+        ],
+        'reembolso' => [
+            'file'        => 'reembolso.html',
+            'title'       => 'Política de Reembolso e Cancelamento — Pomaroli',
+            'description' => 'Garantia de 7 dias com reembolso integral em todos os planos da Pomaroli. Veja como pedir reembolso, cancelar a assinatura e os prazos de estorno.',
+            'og_image'    => $og_image,
+            'schema'      => 'org',
+        ],
+        'cookies' => [
+            'file'        => 'cookies.html',
+            'title'       => 'Política de Cookies — Pomaroli',
+            'description' => 'Quais cookies a Pomaroli usa, para que servem, por quanto tempo ficam no seu navegador e como mudar suas preferências.',
+            'og_image'    => $og_image,
+            'schema'      => 'org',
+        ],
+        'lgpd' => [
+            'file'        => 'lgpd.html',
+            'title'       => 'Canal do Titular de Dados (LGPD) — Pomaroli',
+            'description' => 'Exerça seus direitos de titular de dados pessoais previstos na LGPD: acesso, correção, exclusão, portabilidade e revogação de consentimento.',
             'og_image'    => $og_image,
             'schema'      => 'org',
         ],
@@ -132,6 +153,33 @@ function pomaroli_lps_get_pages_map() {
             'schema'      => 'org',
         ],
     ];
+
+    return pomaroli_lps_apply_seo_overrides($pages);
+}
+
+/**
+ * Mescla os overrides editáveis no admin (Pomaroli — Social) por cima do mapa padrão.
+ */
+function pomaroli_lps_apply_seo_overrides($pages) {
+    if (!function_exists('pomaroli_get_lps_overrides')) {
+        return $pages;
+    }
+    $overrides = pomaroli_get_lps_overrides();
+    foreach ($overrides as $key => $ov) {
+        if (!isset($pages[$key]) || !is_array($ov)) {
+            continue;
+        }
+        if (!empty($ov['title'])) {
+            $pages[$key]['title'] = $ov['title'];
+        }
+        if (!empty($ov['description'])) {
+            $pages[$key]['description'] = $ov['description'];
+        }
+        if (!empty($ov['image'])) {
+            $pages[$key]['og_image'] = $ov['image'];
+        }
+    }
+    return $pages;
 }
 
 /**
@@ -154,6 +202,9 @@ function pomaroli_lps_get_routes() {
         'configuracao-dns'       => $pages['dns'],
         'termos'                 => $pages['termos'],
         'privacidade'            => $pages['privacidade'],
+        'reembolso'              => $pages['reembolso'],
+        'cookies'                => $pages['cookies'],
+        'lgpd'                   => $pages['lgpd'],
     ];
 }
 
@@ -243,6 +294,12 @@ function pomaroli_lps_render_page_config($cfg, $canonical) {
         } else {
             $html .= $admin_footer;
         }
+    }
+
+    if (function_exists('pomaroli_lps_inject_legal')) {
+        $legal_pages = ['privacidade.html', 'termos.html', 'reembolso.html', 'cookies.html', 'lgpd.html'];
+        $with_strip  = !in_array($cfg['file'], $legal_pages, true);
+        $html        = pomaroli_lps_inject_legal($html, $with_strip);
     }
 
     status_header(200);
@@ -415,8 +472,15 @@ function pomaroli_lps_utm_script() {
     changed = true;
   }
   if (changed && Object.keys(data).length) {
-    document.cookie = COOKIE + '=' + encodeURIComponent(JSON.stringify(data)) +
-      '; domain=' + ROOT_DOMAIN + '; path=/; max-age=2592000; SameSite=Lax; Secure';
+    var attrOk = true;
+    try {
+      var cm = document.cookie.match(/(?:^|;\s*)pomaroli_consent=([^;]*)/);
+      if (cm) { var cv = JSON.parse(decodeURIComponent(cm[1])); if (cv && cv.attr === false) attrOk = false; }
+    } catch(e) {}
+    if (attrOk) {
+      document.cookie = COOKIE + '=' + encodeURIComponent(JSON.stringify(data)) +
+        '; domain=' + ROOT_DOMAIN + '; path=/; max-age=2592000; SameSite=Lax; Secure';
+    }
   }
   function decorarLinks(){
     if (!Object.keys(data).length) return;
@@ -509,3 +573,13 @@ add_filter('template_include', function ($template) {
 
     return $template;
 }, 9999);
+
+/**
+ * 5. SEO Social editável no admin (cards de LPs, posts e páginas)
+ */
+require_once __DIR__ . '/social-meta.php';
+
+/**
+ * 6. Conformidade Legal (LGPD, CDC, Banner de Cookies, Rodapé Legal e Canal do Titular)
+ */
+require_once __DIR__ . '/legal.php';

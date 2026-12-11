@@ -32,6 +32,9 @@ Ao colocar qualquer shortcode abaixo em uma página do WordPress, o plugin inter
 | `[pomaroli_lp pagina="dns"]` | Configuração de DNS | `configuracao-dns.html` |
 | `[pomaroli_lp pagina="termos"]` | Termos de Uso | `termos.html` |
 | `[pomaroli_lp pagina="privacidade"]` | Política de Privacidade | `privacidade.html` |
+| `[pomaroli_lp pagina="reembolso"]` | Política de Reembolso e Cancelamento | `reembolso.html` |
+| `[pomaroli_lp pagina="cookies"]` | Política de Cookies | `cookies.html` |
+| `[pomaroli_lp pagina="lgpd"]` | Canal do Titular de Dados (LGPD) | `lgpd.html` |
 | `[pomaroli_lp pagina="formulario"]` | Formulário | `formulario.html` |
 
 ## O que passa a funcionar automaticamente:

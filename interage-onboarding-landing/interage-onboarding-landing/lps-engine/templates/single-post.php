@@ -30,13 +30,18 @@ $cover   = get_the_post_thumbnail_url($post_id, 'large');
 $logo    = 'https://pomaroli.com.br/wp-content/uploads/2026/12/pomaroli-simbolo-light.png';
 $og_img  = $cover ?: $logo;
 
+$og_custom = function_exists('pomaroli_get_social_meta') ? pomaroli_get_social_meta($post_id) : null;
+$og_title  = ($og_custom && $og_custom['title'] !== '') ? $og_custom['title'] : $title;
+$og_desc   = ($og_custom && $og_custom['description'] !== '') ? $og_custom['description'] : $excerpt;
+$og_img    = ($og_custom && $og_custom['image'] !== '') ? $og_custom['image'] : $og_img;
+
 $schema = [
     '@context' => 'https://schema.org',
     '@graph'   => [
         [
             '@type'            => 'BlogPosting',
             'headline'         => $title,
-            'description'      => $excerpt,
+            'description'      => $og_desc,
             'image'            => $og_img,
             'datePublished'    => $date_iso,
             'dateModified'     => $date_mod,
@@ -73,8 +78,8 @@ $schema = [
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Pomaroli" />
-  <meta property="og:title" content="<?php echo esc_attr($title); ?>" />
-  <meta property="og:description" content="<?php echo esc_attr($excerpt); ?>" />
+  <meta property="og:title" content="<?php echo esc_attr($og_title); ?>" />
+  <meta property="og:description" content="<?php echo esc_attr($og_desc); ?>" />
   <meta property="og:url" content="<?php echo esc_url($canonical); ?>" />
   <meta property="og:image" content="<?php echo esc_url($og_img); ?>" />
   <meta property="article:published_time" content="<?php echo esc_attr($date_iso); ?>" />
@@ -183,6 +188,7 @@ $schema = [
       .pm-article { padding: 32px 16px 60px; }
     }
   </style>
+  <?php if (function_exists('pomaroli_lps_consent_head')) echo pomaroli_lps_consent_head(); ?>
   <?php if (function_exists('pomaroli_lps_utm_script')) echo pomaroli_lps_utm_script(); ?>
   <?php if (function_exists('pomaroli_lps_admin_bar_head')) echo pomaroli_lps_admin_bar_head(); ?>
 </head>
@@ -233,6 +239,7 @@ $schema = [
       </section>
     </article>
   </main>
+  <?php if (function_exists('pomaroli_lps_legal_footer')) echo pomaroli_lps_legal_footer(true); ?>
   <?php if (function_exists('pomaroli_lps_admin_bar_footer')) echo pomaroli_lps_admin_bar_footer(); ?>
 </body>
 </html>

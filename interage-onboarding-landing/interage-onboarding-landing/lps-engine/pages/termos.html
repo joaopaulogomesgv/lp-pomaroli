@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
-  <title>Termos de Uso — Pomaroli Tecnologia</title>
-  <meta name="description" content="Termos e Condições Gerais de Uso da Plataforma de Questões e Soluções Tecnológicas da Pomaroli." />
+  <title>Termos de Uso — Pomaroli</title>
+  <meta name="description" content="Termos de Uso da Pomaroli: regras para uso da plataforma de questões, planos, pagamento, teste gratuito, cancelamento, reembolso e responsabilidades." />
   <link rel="icon" type="image/png" href="https://pomaroli.com.br/wp-content/uploads/2026/12/pomaroli-simbolo-light.png" />
 
   <!-- Google Fonts -->
@@ -503,6 +503,44 @@ html, body {
       } catch(e) {}
     })();
   </script>
+
+  <style id="pm-legal-extra">
+    .legal-content a { color: var(--accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .legal-content code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--bg-subtle); padding: 2px 6px; border-radius: 6px; }
+    .legal-table-wrap { overflow-x: auto; margin: 8px 0 18px; border: 1px solid var(--border); border-radius: 12px; }
+    .legal-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    .legal-table th, .legal-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-2); line-height: 1.55; }
+    .legal-table th { background: var(--bg-subtle); color: var(--text-1); font-weight: 700; font-size: 13px; }
+    .legal-table tr:last-child td { border-bottom: none; }
+    .id-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 8px 0 18px; }
+    .id-card div { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--text-2); line-height: 1.5; }
+    .id-card strong { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); margin-bottom: 4px; }
+    .highlight-box { background: var(--accent-soft); border: 1px solid rgba(110,134,0,.25); border-radius: 16px; padding: 20px 22px; margin: 0 0 28px; }
+    .highlight-box h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; margin: 0 0 8px; color: var(--text-1); }
+    .highlight-box p { margin: 0; }
+    .steps-list { counter-reset: st; list-style: none; padding: 0 !important; }
+    .steps-list li { counter-increment: st; position: relative; padding-left: 40px; margin-bottom: 14px; }
+    .steps-list li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .pm-form { display: grid; gap: 14px; margin-top: 8px; }
+    .pm-form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .pm-form label { display: block; font-size: 13px; font-weight: 600; color: var(--text-1); margin-bottom: 6px; }
+    .pm-form input, .pm-form select, .pm-form textarea { width: 100%; font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: 12px; background: #fff; color: var(--text-1); }
+    .pm-form textarea { min-height: 120px; resize: vertical; }
+    .pm-form input:focus, .pm-form select:focus, .pm-form textarea:focus { outline: none; border-color: var(--border-hover); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .pm-form .check { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--text-2); line-height: 1.5; }
+    .pm-form .check input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+    .pm-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .pm-form button { justify-self: start; height: 50px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 15px; cursor: pointer; }
+    .pm-form button[disabled] { opacity: .6; cursor: wait; }
+    .pm-form-msg { display: none; padding: 14px 16px; border-radius: 12px; font-size: 14.5px; line-height: 1.55; }
+    .pm-form-msg.ok { display: block; background: rgba(22,163,74,.08); border: 1px solid rgba(22,163,74,.3); color: #14532d; }
+    .pm-form-msg.err { display: block; background: rgba(220,38,38,.06); border: 1px solid rgba(220,38,38,.3); color: #7f1d1d; }
+    .footer-legal-id { font-size: 12.5px; color: var(--text-3); line-height: 1.6; }
+    @media (max-width: 720px) {
+      .nav-links .nav-link { display: none; }
+      .pm-form .row2 { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
   <div class="bg-scene">
@@ -512,7 +550,7 @@ html, body {
   <!-- Barra de Navegação -->
   <header class="site-nav">
     <div class="container nav-wrapper">
-      <a href="/plataforma-de-questoes/" class="nav-brand">
+      <a href="/" class="nav-brand">
         <img src="https://pomaroli.com.br/wp-content/uploads/2026/12/pomaroli-simbolo-light.png" alt="Pomaroli — Soluções Educacionais" />
         <div class="nav-brand-text">
           <span class="nav-brand-name">Pomaroli</span>
@@ -521,11 +559,11 @@ html, body {
       </a>
 
       <nav class="nav-links">
-        <a href="/plataforma-de-questoes/" class="nav-link">Início</a>
-        <a href="/blog" class="nav-link">Blog</a>
-        <a href="/afiliados" class="nav-link">Trabalhe conosco</a>
-        <a href="/configuracao-dns" class="nav-link">Apontamento DNS</a>
-        <a href="/plataforma-de-questoes/" class="btn-primary">
+        <a href="/" class="nav-link">Início</a>
+        <a href="/blog/" class="nav-link">Blog</a>
+        <a href="/plataforma-de-questoes/" class="nav-link">Para cursinhos</a>
+        <a href="/lgpd/" class="nav-link">Seus dados</a>
+        <a href="https://questoes.pomaroli.com.br/" class="btn-primary">
           <span>Entrar na plataforma</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
@@ -537,143 +575,180 @@ html, body {
     <div class="page-hero">
       <div class="hero-pill">
         <span class="hero-pill-dot"></span>
-        <span>Documento Oficial Pomaroli</span>
+        <span>Código de Defesa do Consumidor e Marco Civil da Internet</span>
       </div>
       <h1 class="page-title">Termos de Uso</h1>
       <div class="page-meta">
-        <span>Última atualização: Outubro de 2026</span>
+        <span>Última atualização: 11 de dezembro de 2026</span>
         <span>•</span>
-        <span>Versão 2.4</span>
-        <span>•</span>
-        <span>Válido para todos os clientes, cursos parceiros e usuários</span>
+        <span>Versão 3.0</span>
       </div>
     </div>
 
     <div class="legal-layout">
-      <!-- Sumário Lateral -->
       <aside>
         <div class="toc-card">
-          <div class="toc-title">Navegação Rápida</div>
+          <div class="toc-title">Navegação rápida</div>
           <ul class="toc-list">
-            <li><a href="#objeto" class="toc-link">1. Objeto e Escopo</a></li>
-            <li><a href="#contas" class="toc-link">2. Acesso e Contas</a></li>
-            <li><a href="#white-label" class="toc-link">3. Modelo White-Label & DNS</a></li>
-            <li><a href="#propriedade" class="toc-link">4. Propriedade Intelectual</a></li>
-            <li><a href="#planos" class="toc-link">5. Planos e Cobrança</a></li>
-            <li><a href="#conduta" class="toc-link">6. Condutas Proibidas</a></li>
-            <li><a href="#disponibilidade" class="toc-link">7. SLA e Disponibilidade</a></li>
-            <li><a href="#foro" class="toc-link">8. Disposições Gerais</a></li>
+            <li><a href="#fornecedor" class="toc-link">1. Quem somos</a></li>
+            <li><a href="#aceite" class="toc-link">2. Aceite e idade</a></li>
+            <li><a href="#servicos" class="toc-link">3. Serviços</a></li>
+            <li><a href="#conta" class="toc-link">4. Conta e acesso</a></li>
+            <li><a href="#pagamento" class="toc-link">5. Preços e pagamento</a></li>
+            <li><a href="#teste" class="toc-link">6. Teste gratuito</a></li>
+            <li><a href="#arrependimento" class="toc-link">7. Arrependimento e reembolso</a></li>
+            <li><a href="#cancelamento" class="toc-link">8. Cancelamento</a></li>
+            <li><a href="#ia" class="toc-link">9. Tutor IA e conteúdo</a></li>
+            <li><a href="#propriedade" class="toc-link">10. Propriedade intelectual</a></li>
+            <li><a href="#conduta" class="toc-link">11. Condutas proibidas</a></li>
+            <li><a href="#disponibilidade" class="toc-link">12. Disponibilidade</a></li>
+            <li><a href="#whitelabel" class="toc-link">13. White-label</a></li>
+            <li><a href="#responsabilidade" class="toc-link">14. Responsabilidades</a></li>
+            <li><a href="#foro" class="toc-link">15. Alterações e foro</a></li>
+            <li><a href="#contato" class="toc-link">16. Contato</a></li>
           </ul>
         </div>
       </aside>
 
-      <!-- Conteúdo Legal -->
       <article class="legal-content">
         <div class="callout-box">
-          Estes Termos e Condições Gerais regem a contratação e utilização da infraestrutura tecnológica de banco de questões educacionais fornecida pela <strong>Pomaroli Soluções Tecnológicas</strong>. Ao cadastrar-se ou utilizar qualquer um de nossos serviços, você declara estar de acordo com todas as cláusulas aqui estipuladas.
+          Estes Termos regulam o uso do site <strong>pomaroli.com.br</strong>, da plataforma <strong>questoes.pomaroli.com.br</strong> e das plataformas white-label operadas pela Pomaroli. Ao criar uma conta, iniciar o teste gratuito ou contratar um plano, você declara que leu e concorda com estes Termos e com a <a href="/privacidade/">Política de Privacidade</a>.
         </div>
 
-        <section id="objeto" class="legal-section">
-          <h2 class="section-h2"><span class="section-num">1.</span> Objeto e Escopo da Plataforma</h2>
-          <p>
-            A <strong>Pomaroli</strong> disponibiliza soluções SaaS (Software como Serviço) voltadas para instituições de ensino, cursos preparatórios para concursos públicos, professores e mentores independentes. Nossa plataforma viabiliza a criação, gestão, resolução e acompanhamento analítico de questões, simulados, cadernos de estudo e métricas de desempenho.
-          </p>
-          <p>
-            O serviço pode ser contratado tanto no formato padrão quanto no modelo <em>white-label</em>, permitindo personalização visual com a identidade da contratante e acesso através de subdomínio próprio do curso.
-          </p>
+        <section id="fornecedor" class="legal-section">
+          <h2 class="section-h2"><span class="section-num">1.</span> Identificação do fornecedor</h2>
+          <p>Os serviços são prestados por:</p>
+          <div class="id-card">
+            <div><strong>Nome fantasia</strong>Pomaroli</div>
+            <div><strong>Responsável</strong>João Paulo Gomes — Microempreendedor Individual (MEI)</div>
+            <div><strong>CNPJ</strong>46.654.844/0001-90</div>
+            <div><strong>Endereço</strong>Rua Minas Gerais, 272 — Governador Valadares/MG</div>
+            <div><strong>E-mail</strong><a href="mailto:contato@pomaroli.com.br">contato@pomaroli.com.br</a></div>
+            <div><strong>WhatsApp</strong><a href="https://wa.me/5533984607736" target="_blank" rel="noopener noreferrer">(33) 98460-7736</a></div>
+          </div>
         </section>
 
-        <section id="contas" class="legal-section">
-          <h2 class="section-h2"><span class="section-num">2.</span> Acesso, Cadastro e Responsabilidade por Credenciais</h2>
-          <p>
-            Para usufruir da plataforma, o contratante e seus alunos/usuários deverão realizar cadastro prévio, fornecendo informações verídicas, exatas e atualizadas.
-          </p>
+        <section id="aceite" class="legal-section">
+          <h2 class="section-h2"><span class="section-num">2.</span> Aceite e capacidade</h2>
+          <p>Para usar a plataforma, você precisa ter 18 anos ou mais, ou estar autorizado e acompanhado por seus pais ou responsáveis legais. Ao se cadastrar, você garante que as informações fornecidas são verdadeiras e atualizadas.</p>
+        </section>
+
+        <section id="servicos" class="legal-section">
+          <h2 class="section-h2"><span class="section-num">3.</span> Serviços oferecidos</h2>
           <ul>
-            <li>As credenciais de login e senha são estritamente pessoais e intransferíveis.</li>
-            <li>O contratante é o único responsável por toda e qualquer atividade executada sob suas contas e pelas contas de alunos vinculadas ao seu painel institucional.</li>
-            <li>Qualquer suspeita de uso indevido ou quebra de segurança deverá ser comunicada imediatamente ao suporte da Pomaroli.</li>
+            <li><strong>Planos para alunos:</strong> acesso por assinatura mensal ao banco de questões, edital verticalizado, simulados, flashcards, diagnóstico de pontos fracos e Tutor IA, conforme os recursos de cada plano (Carreira, Policial &amp; Carreiras e Black IA Total) descritos na página de vendas.</li>
+            <li><strong>Teste gratuito de 7 dias:</strong> acesso gratuito para conhecer a plataforma, nas condições da seção 6.</li>
+            <li><strong>Plataforma white-label para cursinhos:</strong> plataforma de questões com nome, marca e domínio do cursinho contratante, para uso pelos alunos dele.</li>
+            <li><strong>Programa de afiliados:</strong> divulgação dos planos com comissão, operado pela Hotmart e também sujeito às regras da Hotmart.</li>
           </ul>
         </section>
 
-        <section id="white-label" class="legal-section">
-          <h2 class="section-h2"><span class="section-num">3.</span> Modalidade White-Label e Apontamento de Subdomínio</h2>
-          <p>
-            A personalização de domínio é realizada por meio de apontamento CNAME na zona de DNS do domínio da instituição parceira (ex: <code>questoes.seusite.com.br</code> apontando para <code>pomaroli.com.br</code>).
-          </p>
-          <p>
-            A Pomaroli é responsável por prover a infraestrutura de entrega, prover os certificados de segurança SSL/TLS automatizados e manter a estabilidade do portal educacional. O parceiro é responsável pela manutenção da titularidade do domínio principal perante seu registrador (ex: Registro.br, Cloudflare, etc.).
-          </p>
+        <section id="conta" class="legal-section">
+          <h2 class="section-h2"><span class="section-num">4.</span> Conta, login e senha</h2>
+          <ul>
+            <li>O login e a senha são pessoais e intransferíveis. Não é permitido compartilhar a conta com outras pessoas.</li>
+            <li>Você é responsável pelas atividades feitas na sua conta. Avise-nos imediatamente se suspeitar de uso indevido.</li>
+            <li>No modelo white-label, o cursinho contratante é responsável pelas contas de alunos que cadastrar e pela relação com esses alunos.</li>
+          </ul>
+        </section>
+
+        <section id="pagamento" class="legal-section">
+          <h2 class="section-h2"><span class="section-num">5.</span> Preços, pagamento e renovação</h2>
+          <ul>
+            <li>Os preços e recursos de cada plano estão informados na página de vendas e no checkout, antes da contratação.</li>
+            <li>Os pagamentos são processados pela <strong>Hotmart</strong>, que emite o comprovante da compra.</li>
+            <li>As assinaturas são <strong>mensais e renovadas automaticamente</strong> na mesma forma de pagamento, até que você cancele. Não há fidelidade nem multa de cancelamento.</li>
+            <li>Eventuais reajustes de preço serão comunicados com pelo menos 30 dias de antecedência e só valem a partir da renovação seguinte.</li>
+            <li>A falta de pagamento pode suspender o acesso até a regularização.</li>
+          </ul>
+        </section>
+
+        <section id="teste" class="legal-section">
+          <h2 class="section-h2"><span class="section-num">6.</span> Teste gratuito de 7 dias</h2>
+          <p>O teste gratuito dá acesso à plataforma por 7 dias, <strong>sem cobrança</strong>. Ao final do período, o acesso gratuito é encerrado e, para continuar, você precisa contratar um plano. Podemos limitar o teste a uma vez por pessoa e encerrar testes usados de forma abusiva (por exemplo, criação repetida de contas).</p>
+        </section>
+
+        <section id="arrependimento" class="legal-section">
+          <h2 class="section-h2"><span class="section-num">7.</span> Direito de arrependimento e reembolso</h2>
+          <p>Você pode desistir da compra em até <strong>7 dias corridos</strong> a partir da contratação ou da cobrança de renovação, com <strong>devolução integral</strong> do valor pago, sem precisar justificar (art. 49 do Código de Defesa do Consumidor). Esse prazo vale para todos os planos, inclusive os planos white-label. O passo a passo está na <a href="/reembolso/">Política de Reembolso e Cancelamento</a>.</p>
+        </section>
+
+        <section id="cancelamento" class="legal-section">
+          <h2 class="section-h2"><span class="section-num">8.</span> Cancelamento</h2>
+          <p>Você pode cancelar a assinatura a qualquer momento pela área do comprador da Hotmart ou pelos nossos canais de atendimento. Após o cancelamento, não haverá novas cobranças e o acesso continua até o fim do período já pago. Também podemos encerrar contas que violarem estes Termos, após aviso, salvo em casos graves (fraude, ataques ou violação de direitos de terceiros).</p>
+        </section>
+
+        <section id="ia" class="legal-section">
+          <h2 class="section-h2"><span class="section-num">9.</span> Tutor IA, conteúdo e resultados</h2>
+          <ul>
+            <li>As respostas do Tutor IA são geradas automaticamente e podem conter imprecisões. Elas servem de apoio ao estudo e não substituem a consulta à lei, ao edital oficial e ao material de referência.</li>
+            <li>As questões de concursos são de bancas examinadoras públicas; gabaritos, comentários, organização, filtros, estatísticas e demais conteúdos da plataforma são de propriedade da Pomaroli ou de seus parceiros.</li>
+            <li>A Pomaroli oferece ferramentas de estudo, mas <strong>não garante aprovação</strong> em concursos, que depende de fatores individuais.</li>
+          </ul>
         </section>
 
         <section id="propriedade" class="legal-section">
-          <h2 class="section-h2"><span class="section-num">4.</span> Propriedade Intelectual e Direitos Autorais</h2>
-          <p>
-            A estrutura do software, layout, algoritmos de cálculo de TRI (Teoria de Resposta ao Item), filtros inteligentes, código-fonte e marcas registradas da Pomaroli são de propriedade exclusiva da Pomaroli Tecnologia.
-          </p>
-          <p>
-            Os conteúdos didáticos autorais inseridos pelo contratante (questões inéditas, comentários em vídeo, gabaritos comentados próprios) permanecem sob titularidade intelectual de seus respectivos autores ou da instituição contratante.
-          </p>
-        </section>
-
-        <section id="planos" class="legal-section">
-          <h2 class="section-h2"><span class="section-num">5.</span> Planos, Faturamento e Cancelamento</h2>
-          <p>
-            A plataforma é fornecida mediante modalidades de assinatura periódica (mensal, semestral ou anual) ou pacotes contratados conforme a proposta comercial vigente.
-          </p>
-          <ul>
-            <li>O não pagamento nas datas estipuladas poderá ensejar a suspensão temporária do acesso aos painéis administrativos após notificação prévia.</li>
-            <li>O cancelamento poderá ser solicitado a qualquer momento através do painel ou dos canais oficiais de suporte, respeitando as condições de carência ou fidelidade expressas no momento da contratação.</li>
-          </ul>
+          <h2 class="section-h2"><span class="section-num">10.</span> Propriedade intelectual</h2>
+          <p>O software, o layout, a marca Pomaroli, os textos e o código-fonte são de propriedade exclusiva da Pomaroli. Conteúdos próprios inseridos por cursinhos parceiros (questões inéditas, comentários, vídeos) continuam pertencendo a seus autores ou ao cursinho.</p>
         </section>
 
         <section id="conduta" class="legal-section">
-          <h2 class="section-h2"><span class="section-num">6.</span> Condutas Proibidas e Uso Adequado</h2>
-          <p>É terminantemente vedado a qualquer usuário ou instituição parceira:</p>
+          <h2 class="section-h2"><span class="section-num">11.</span> Condutas proibidas</h2>
           <ol>
-            <li>Praticar engenharia reversa, descompilar ou tentar extrair o código-fonte da aplicação.</li>
-            <li>Utilizar robôs, <em>scrapers</em>, spiders ou ferramentas automatizadas não autorizadas para raspagem maciça de banco de dados.</li>
-            <li>Compartilhar acessos em lote com terceiros não matriculados na respectiva instituição.</li>
-            <li>Inserir materiais que violem leis vigentes, direitos de terceiros ou contenham códigos maliciosos.</li>
+            <li>Compartilhar, revender ou ceder o acesso a terceiros;</li>
+            <li>Copiar em massa questões, comentários ou dados com robôs, <em>scrapers</em> ou ferramentas automatizadas;</li>
+            <li>Fazer engenharia reversa ou tentar acessar áreas restritas do sistema;</li>
+            <li>Inserir conteúdo ilegal, ofensivo, que viole direitos de terceiros ou que contenha código malicioso.</li>
           </ol>
         </section>
 
         <section id="disponibilidade" class="legal-section">
-          <h2 class="section-h2"><span class="section-num">7.</span> Disponibilidade do Sistema (SLA)</h2>
-          <p>
-            A Pomaroli emprega as melhores práticas globais de infraestrutura em nuvem redundante, com meta de disponibilidade contínua de 99,5% do tempo.
-          </p>
-          <p>
-            Janelas de manutenção preventiva ou atualizações programadas serão preferencialmente executadas em horários de menor tráfego (madrugadas), sendo previamente comunicadas sempre que possível.
-          </p>
+          <h2 class="section-h2"><span class="section-num">12.</span> Disponibilidade do serviço</h2>
+          <p>Trabalhamos para manter a plataforma disponível 24 horas por dia, mas podem ocorrer interrupções por manutenção, atualizações ou falhas de terceiros (hospedagem, internet, provedores de pagamento). Manutenções programadas serão feitas, sempre que possível, em horários de menor uso. Em caso de indisponibilidade prolongada por falha nossa, você pode pedir abatimento proporcional do valor pago.</p>
+        </section>
+
+        <section id="whitelabel" class="legal-section">
+          <h2 class="section-h2"><span class="section-num">13.</span> Regras específicas do white-label</h2>
+          <ul>
+            <li>O domínio personalizado é configurado por apontamento DNS (CNAME) feito pelo cursinho no provedor do seu domínio. A titularidade e a renovação do domínio são responsabilidade do cursinho.</li>
+            <li>A Pomaroli fornece a infraestrutura, o certificado de segurança (SSL) e a manutenção da plataforma.</li>
+            <li>O cursinho atua como controlador dos dados dos seus alunos e a Pomaroli como operadora, nos termos da <a href="/privacidade/">Política de Privacidade</a>.</li>
+          </ul>
+        </section>
+
+        <section id="responsabilidade" class="legal-section">
+          <h2 class="section-h2"><span class="section-num">14.</span> Limitação de responsabilidade</h2>
+          <p>A Pomaroli responde pelos serviços que presta nos termos do Código de Defesa do Consumidor. Não nos responsabilizamos por danos causados por uso indevido da conta, por compartilhamento de senha, por falhas de equipamento ou conexão do usuário, ou por decisões tomadas exclusivamente com base em respostas automáticas do Tutor IA.</p>
         </section>
 
         <section id="foro" class="legal-section">
-          <h2 class="section-h2"><span class="section-num">8.</span> Disposições Finais e Foro de Eleição</h2>
-          <p>
-            A Pomaroli reserva-se o direito de atualizar estes termos periodicamente para refletir melhorias do produto ou adequações legais. As alterações entrarão em vigor após a publicação da nova versão nesta página.
-          </p>
-          <p>
-            Para dirimir quaisquer controvérsias oriundas deste contrato, as partes elegem o foro da Comarca sede da Pomaroli Tecnologia, com expressa renúncia a qualquer outro, por mais privilegiado que seja.
-          </p>
+          <h2 class="section-h2"><span class="section-num">15.</span> Alterações, lei aplicável e foro</h2>
+          <p>Estes Termos podem ser atualizados. Mudanças relevantes serão avisadas por e-mail ou na plataforma com antecedência razoável. Aplica-se a legislação brasileira.</p>
+          <p>Para <strong>consumidores</strong>, fica assegurado o foro do seu domicílio (art. 101, I, do CDC). Para contratações entre empresas (como o white-label), fica eleito o foro da Comarca de Governador Valadares/MG.</p>
+        </section>
+
+        <section id="contato" class="legal-section">
+          <h2 class="section-h2"><span class="section-num">16.</span> Atendimento</h2>
+          <p>E-mail: <a href="mailto:contato@pomaroli.com.br">contato@pomaroli.com.br</a> · WhatsApp: <a href="https://wa.me/5533984607736" target="_blank" rel="noopener noreferrer">(33) 98460-7736</a> · Segunda a sexta, das 9h às 18h (horário de Brasília).</p>
         </section>
       </article>
     </div>
   </main>
 
+
   <!-- Rodapé Oficial Pomaroli -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <span>© 2026 Pomaroli Tecnologia. Todos os direitos reservados.</span>
+        <span>© 2026 Pomaroli. Todos os direitos reservados.</span><br />
+        <span class="footer-legal-id">João Paulo Gomes — Microempreendedor Individual (MEI) · CNPJ 46.654.844/0001-90<br />Rua Minas Gerais, 272 — Governador Valadares/MG · (33) 98460-7736</span>
       </div>
       <div class="footer-links">
-        <a href="/plataforma-de-questoes/">Início</a>
-        <a href="/blog">Blog</a>
-        <a href="/afiliados">Trabalhe conosco</a>
-        <a href="/plataforma-de-questoes/#planos">Planos</a>
-        <a href="/configuracao-dns">Apontamento DNS</a>
-        <a href="/termos">Termos de Uso</a>
-        <a href="/privacidade">Privacidade</a>
+        <a href="/termos/">Termos de Uso</a>
+        <a href="/privacidade/">Privacidade</a>
+        <a href="/reembolso/">Reembolso</a>
+        <a href="/cookies/">Cookies</a>
+        <a href="/lgpd/">Seus dados (LGPD)</a>
         <a href="mailto:contato@pomaroli.com.br">contato@pomaroli.com.br</a>
       </div>
     </div>

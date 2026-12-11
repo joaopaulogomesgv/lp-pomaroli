@@ -3,7 +3,7 @@
  * Plugin Name: Interage - Onboarding e Apresentação do Cursinho (Landing)
  * Plugin URI: https://pomaroli.com.br
  * Description: Micro-plugin unificado Pomaroli: Onboarding interativo em 5 etapas para Donos de Cursinho + Engine de LPs ultra-rápidas ([pomaroli_lp]), SEO, GEO (/llms.txt) e Blog SSR.
- * Version: 1.1.1
+ * Version: 1.2.1
  * Author: Pomaroli & Antigravity
  * License: GPL2
  */
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'INTERAGE_ONBOARDING_LANDING_VERSION' ) ) {
-    define( 'INTERAGE_ONBOARDING_LANDING_VERSION', '1.1.1' );
+    define( 'INTERAGE_ONBOARDING_LANDING_VERSION', '1.2.1' );
 }
 
 class Interage_Onboarding_Landing_Plugin {
