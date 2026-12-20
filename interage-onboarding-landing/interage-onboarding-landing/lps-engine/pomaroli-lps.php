@@ -40,6 +40,13 @@ function pomaroli_lps_get_pages_map() {
             'og_image'    => $og_image,
             'schema'      => 'alunos',
         ],
+        'grupo-pcmg' => [
+            'file'        => 'grupo-pcmg.html',
+            'title'       => 'Entre no Grupo de Estudos Gratuito da PCMG (WhatsApp) | Pomaroli',
+            'description' => 'Entre no Grupo de Estudos Gratuito da PCMG da Pomaroli no WhatsApp. Receba avisos do novo edital da Polícia Civil de Minas Gerais, questões comentadas, edital verticalizado e minissimulados.',
+            'og_image'    => $og_image,
+            'schema'      => 'grupo-pcmg',
+        ],
         'whitelabel' => [
             'file'        => 'index.html',
             'title'       => 'Pomaroli — Plataforma White-Label de Questões com a Marca do Seu Curso',
@@ -199,6 +206,7 @@ function pomaroli_lps_get_routes() {
         ''                       => $pages['alunos'],
         'upgrade'                => $pages['upgrade'],
         'planos'                 => $pages['upgrade'],
+        'grupo-pcmg'             => $pages['grupo-pcmg'],
         'plataforma-de-questoes' => $pages['whitelabel'],
         'questoes-gratis'        => $pages['teste-7-dias'],
         'afiliados'              => $pages['afiliados'],
@@ -495,6 +503,94 @@ function pomaroli_lps_build_schema($type, $canonical, $title, $description, $og_
             'url'         => $canonical,
             'inLanguage'  => 'pt-BR',
             'publisher'   => ['@id' => 'https://pomaroli.com.br/#organization'],
+        ];
+    }
+
+    if ($type === 'grupo-pcmg') {
+        $graph[] = [
+            '@type'       => 'WebPage',
+            '@id'         => $canonical . '#webpage',
+            'name'        => $title,
+            'description' => $description,
+            'url'         => $canonical,
+            'inLanguage'  => 'pt-BR',
+            'about'       => [
+                '@type' => 'Thing',
+                'name'  => 'Concurso Polícia Civil de Minas Gerais (PCMG)',
+            ],
+            'publisher'   => ['@id' => 'https://pomaroli.com.br/#organization'],
+        ];
+
+        $graph[] = [
+            '@type'           => 'BreadcrumbList',
+            'itemListElement' => [
+                [
+                    '@type'    => 'ListItem',
+                    'position' => 1,
+                    'name'     => 'Início',
+                    'item'     => 'https://pomaroli.com.br/',
+                ],
+                [
+                    '@type'    => 'ListItem',
+                    'position' => 2,
+                    'name'     => 'Grupo de Estudos PCMG',
+                    'item'     => $canonical,
+                ],
+            ],
+        ];
+
+        $graph[] = [
+            '@type'      => 'FAQPage',
+            'mainEntity' => [
+                [
+                    '@type'          => 'Question',
+                    'name'           => 'O Grupo de Estudos da PCMG da Pomaroli é realmente gratuito?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text'  => 'Sim. A entrada e a permanência no grupo de WhatsApp da PCMG são 100% gratuitas, sem necessidade de cartão de crédito ou cadastro pago.',
+                    ],
+                ],
+                [
+                    '@type'          => 'Question',
+                    'name'           => 'O que é enviado dentro do grupo de WhatsApp da PCMG?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text'  => 'Compartilhamos avisos sobre o concurso da Polícia Civil de Minas Gerais, cadernos de questões comentadas, minissimulados, editais verticalizados e dicas práticas de revisão e estudo ativo.',
+                    ],
+                ],
+                [
+                    '@type'          => 'Question',
+                    'name'           => 'O grupo serve para Investigador e Escrivão da Polícia Civil de Minas Gerais?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text'  => 'Sim. Os conteúdos, questões e avisos atendem principalmente quem está se preparando para Investigador e Escrivão da PCMG, além de ajudar candidatos de outras carreiras policiais em Minas Gerais.',
+                    ],
+                ],
+                [
+                    '@type'          => 'Question',
+                    'name'           => 'Quem tem curso tecnólogo pode fazer o concurso da PCMG?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text'  => 'Sim. Para cargos de nível superior em qualquer área — como Investigador e Escrivão da PCMG — o diploma de curso superior tecnólogo reconhecido pelo MEC é aceito normalmente.',
+                    ],
+                ],
+                [
+                    '@type'          => 'Question',
+                    'name'           => 'O grupo tem muitas mensagens paralelas ou spam?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text'  => 'Não. O grupo é organizado pela equipe Pomaroli com foco em estudos, materiais e atualizações relevantes do concurso, evitando poluição e conversas fora de tema.',
+                    ],
+                ],
+                [
+                    '@type'          => 'Question',
+                    'name'           => 'Além do grupo gratuito, posso treinar questões da PCMG na plataforma Pomaroli?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text'  => 'Sim. Você pode liberar 7 dias de teste gratuito na plataforma Pomaroli Questões para praticar em um banco com mais de 96 mil questões reais, simulados cronometrados, flashcards e Tutor IA.',
+                    ],
+                ],
+            ],
         ];
     }
 
