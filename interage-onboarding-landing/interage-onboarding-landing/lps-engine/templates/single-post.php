@@ -165,6 +165,13 @@ $schema = [
       color: var(--text-1); margin: 28px 0 10px;
     }
     .pm-body p { margin-bottom: 18px; }
+    .pm-body a {
+      color: var(--lime-text);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .pm-body a:hover { color: var(--text-1); }
     .pm-body ul, .pm-body ol { margin: 0 0 20px 22px; }
     .pm-body li { margin-bottom: 8px; }
     .pm-body strong { color: var(--text-1); }
@@ -183,9 +190,37 @@ $schema = [
     }
     .pm-cta-box p { font-size: 15px; color: rgba(245, 247, 238, 0.72); margin-bottom: 22px; }
     .pm-cta-box .pm-post-btn { height: 48px; padding: 0 26px; font-size: 15px; }
+    .pm-wa-box {
+      margin-top: 36px; padding: 28px 26px; border-radius: 20px;
+      background: #ffffff; border: 1.5px solid rgba(37, 211, 102, 0.45);
+      box-shadow: 0 14px 32px -16px rgba(16, 18, 10, 0.12);
+      text-align: center;
+    }
+    .pm-wa-box__badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: #146c36; background: rgba(37, 211, 102, 0.14);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .pm-wa-box h2 {
+      font-family: "Bricolage Grotesque", sans-serif; font-size: 24px; font-weight: 800;
+      margin-bottom: 8px; color: var(--text-1); line-height: 1.2;
+    }
+    .pm-wa-box p { font-size: 15px; color: var(--text-2); margin-bottom: 20px; }
+    .pm-wa-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 50px; padding: 12px 26px; border-radius: 999px;
+      background: #25d366; color: #072612; font-size: 15.5px; font-weight: 700;
+      box-shadow: 0 12px 28px -10px rgba(37, 211, 102, 0.55);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .pm-wa-btn:hover { background: #1ebe5b; transform: translateY(-1px); }
+    .pm-wa-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
     @media (max-width: 720px) {
       .pm-post-nav { display: none; }
       .pm-article { padding: 32px 16px 60px; }
+      .pm-wa-btn { width: 100%; }
     }
   </style>
   <?php if (function_exists('pomaroli_lps_consent_head')) echo pomaroli_lps_consent_head(); ?>
@@ -231,6 +266,22 @@ $schema = [
       <div class="pm-body">
         <?php echo $content_raw; ?>
       </div>
+
+      <?php
+      $post_slug = (string) get_post_field('post_name', $post_id);
+      $is_pcmg_post = (bool) preg_match('/pcmg|pol[ií]cia[\s\-]+civil[\s\-]+(de[\s\-]+)?(mg|minas)/iu', $title . ' ' . $post_slug . ' ' . $cat_name);
+      if ($is_pcmg_post):
+      ?>
+      <section class="pm-wa-box" aria-label="Grupo de Estudos Gratuito da PCMG">
+        <span class="pm-wa-box__badge">Grupo Gratuito · WhatsApp</span>
+        <h2>Entre no Grupo de Estudos Gratuito da PCMG</h2>
+        <p>Receba avisos do novo edital da Polícia Civil de Minas Gerais, cadernos de questões comentadas, edital verticalizado e minissimulados semanais.</p>
+        <a href="https://pomaroli.com.br/grupo-pcmg/" class="pm-wa-btn">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.352.616 4.648 1.787 6.667L2.56 29.44l6.944-1.821a13.28 13.28 0 0 0 6.5 1.707h.005c7.36 0 13.333-5.973 13.333-13.333 0-3.563-1.387-6.912-3.904-9.429a13.24 13.24 0 0 0-9.434-3.897zm0 24.416h-.005a11.06 11.06 0 0 1-5.643-1.547l-.405-.24-4.123 1.083 1.099-4.016-.261-.421a11.03 11.03 0 0 1-1.696-5.888c0-6.112 4.976-11.088 11.093-11.088 2.96 0 5.744 1.152 7.835 3.248a11.01 11.01 0 0 1 3.248 7.845c-.005 6.112-4.981 11.024-11.142 11.024zm6.085-8.299c-.331-.165-1.973-.976-2.277-1.088-.304-.112-.528-.165-.752.165-.224.331-.864 1.088-1.061 1.312-.192.224-.389.251-.72.085-.331-.165-1.403-.517-2.672-1.648-.987-.88-1.653-1.968-1.845-2.299-.192-.331-.021-.512.144-.677.149-.149.331-.389.496-.581.165-.192.224-.331.336-.555.112-.224.053-.421-.027-.587-.085-.165-.752-1.813-1.029-2.48-.272-.651-.549-.565-.752-.576h-.64c-.224 0-.587.085-.891.416-.304.331-1.168 1.141-1.168 2.784s1.195 3.227 1.36 3.451c.165.224 2.352 3.589 5.696 5.035.795.341 1.419.549 1.904.704.8.256 1.525.219 2.101.133.64-.096 1.973-.805 2.251-1.584.277-.779.277-1.445.192-1.584-.08-.139-.304-.224-.635-.389z"/></svg>
+          <span>Entrar no Grupo do WhatsApp da PCMG</span>
+        </a>
+      </section>
+      <?php endif; ?>
 
       <section class="pm-cta-box">
         <h2>Pratique o que mais cai na sua banca por 7 dias grátis</h2>
