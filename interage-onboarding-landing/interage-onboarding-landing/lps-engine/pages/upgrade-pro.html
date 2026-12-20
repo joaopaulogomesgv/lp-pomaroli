@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Migre para o Pro — Planos e Benefícios | Pomaroli</title>
+  <meta name="description" content="Compare os planos da Pomaroli e faça upgrade da sua conta gratuita para liberar Tutor IA ilimitado, edital verticalizado, simulados e análise de pontos fracos." />
+  <link rel="icon" type="image/png" href="https://pomaroli.com.br/wp-content/uploads/2026/12/pomaroli-simbolo-light.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      color-scheme: light !important;
+      --bg: #f5f6f1;
+      --bg-card: #ffffff;
+      --bg-soft: #eeefe8;
+      --bg-dark: #10120a;
+      --text-1: #10120a;
+      --text-2: rgba(16, 18, 10, 0.72);
+      --text-3: rgba(16, 18, 10, 0.48);
+      --lime: #b9d806;
+      --lime-hover: #a8c604;
+      --lime-ink: #0c0f02;
+      --lime-text: #4d5f04;
+      --lime-soft: rgba(185, 216, 6, 0.18);
+      --border: rgba(16, 18, 10, 0.1);
+      --border-strong: rgba(16, 18, 10, 0.18);
+      --shadow-card: 0 18px 40px -16px rgba(16, 18, 10, 0.1);
+      --radius: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text-1);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .pm-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============ NAVBAR ============ */
+    .pm-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 246, 241, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pm-nav__in {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pm-nav__brand {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .pm-nav__brand img {
+      width: 30px;
+      height: 34px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .pm-nav__links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-2);
+    }
+
+    .pm-nav__links a:hover { color: var(--text-1); }
+
+    .pm-nav__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pm-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-1);
+      transition: background 0.15s ease;
+    }
+
+    .pm-btn-ghost:hover { background: var(--bg-soft); }
+
+    /* ============ HERO ENXUTO ============ */
+    .up-hero {
+      padding: 48px 0 28px;
+      text-align: center;
+    }
+
+    .up-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--lime-text);
+      margin-bottom: 18px;
+    }
+
+    .up-pill__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 3px var(--lime-soft);
+    }
+
+    .up-hero__title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(32px, 4.6vw, 52px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 auto 14px;
+      max-width: 780px;
+    }
+
+    .up-hero__title em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--lime-text);
+    }
+
+    .up-hero__sub {
+      font-size: clamp(15.5px, 1.8vw, 18px);
+      color: var(--text-2);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* ============ CARDS DE PLANOS ============ */
+    .up-plans-sec {
+      padding: 24px 0 56px;
+    }
+
+    .up-plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .up-plan {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+    }
+
+    .up-plan--featured {
+      border: 2px solid var(--lime);
+      background: #fcfdf8;
+      box-shadow: 0 24px 50px -18px rgba(110, 134, 0, 0.25);
+    }
+
+    .up-plan__badge {
+      position: absolute;
+      top: -13px;
+      left: 24px;
+      background: var(--lime);
+      color: var(--lime-ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(12, 15, 2, 0.12);
+    }
+
+    .up-plan__tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-3);
+      margin-bottom: 6px;
+    }
+
+    .up-plan__name {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+
+    .up-plan__for {
+      font-size: 14px;
+      color: var(--text-2);
+      margin: 0 0 18px;
+      min-height: 42px;
+    }
+
+    .up-plan__price {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin: 0 0 6px;
+    }
+
+    .up-plan__price small {
+      font-size: 18px;
+      font-weight: 700;
+      margin-right: 3px;
+    }
+
+    .up-plan__price span {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-3);
+    }
+
+    .up-plan__note {
+      font-size: 12.5px;
+      color: var(--text-3);
+      margin: 0 0 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .up-plan__list {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+
+    .up-plan__list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .up-check {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--lime-soft);
+      color: var(--lime-text);
+      font-weight: 800;
+      font-size: 11.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .up-plan__list strong { color: var(--text-1); }
+
+    .pm-btn-lime, .pm-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 50px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .pm-btn-lime {
+      background: var(--lime);
+      color: var(--lime-ink);
+      border: 1px solid rgba(12, 15, 2, 0.1);
+    }
+
+    .pm-btn-lime:hover {
+      background: var(--lime-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -8px rgba(110, 134, 0, 0.45);
+    }
+
+    .pm-btn-outline {
+      background: var(--bg-card);
+      color: var(--text-1);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .pm-btn-outline:hover {
+      background: var(--bg-soft);
+      transform: translateY(-1px);
+    }
+
+    .up-trust {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 24px;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+
+    /* ============ COMPARATIVO GRATUITO VS PRO ============ */
+    .up-compare-sec {
+      padding: 56px 0;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .up-head {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .up-head__eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--lime-text);
+      margin-bottom: 8px;
+    }
+
+    .up-head__title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0 0 8px;
+    }
+
+    .up-head__desc {
+      font-size: 15px;
+      color: var(--text-2);
+      margin: 0;
+    }
+
+    .up-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--bg-card);
+    }
+
+    .up-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .up-table th, .up-table td {
+      padding: 14px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .up-table th:first-child, .up-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+
+    .up-table thead th {
+      background: var(--bg-soft);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-1);
+    }
+
+    .up-table thead th small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+
+    .up-table th.is-feat, .up-table td.is-feat {
+      background: rgba(185, 216, 6, 0.08);
+    }
+
+    .up-table tr:last-child td { border-bottom: none; }
+
+    .up-yes { color: var(--lime-text); font-weight: 800; }
+    .up-no { color: var(--text-3); }
+
+    /* ============ FAQ MIGRAÇÃO ============ */
+    .up-faq-sec {
+      padding: 56px 0 64px;
+    }
+
+    .up-faq {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .up-faq details {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .up-faq summary {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .up-faq summary::-webkit-details-marker { display: none; }
+
+    .up-faq summary::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text-3);
+    }
+
+    .up-faq details[open] summary::after { content: "−"; }
+
+    .up-faq p {
+      margin: 12px 0 0;
+      font-size: 14.5px;
+      color: var(--text-2);
+    }
+
+    /* ============ RESPONSIVO ============ */
+    @media (max-width: 920px) {
+      .up-plans {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+        margin: 0 auto;
+      }
+      .up-plan--featured { order: -1; }
+    }
+
+    @media (max-width: 640px) {
+      .pm-nav__links { display: none; }
+      .pm-container { padding: 0 16px; }
+      .up-hero { padding: 34px 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="pm-nav">
+    <div class="pm-container pm-nav__in">
+      <a href="/" class="pm-nav__brand" aria-label="Pomaroli — Início">
+        <img src="https://pomaroli.com.br/wp-content/uploads/2026/12/pomaroli-simbolo-light.png" alt="Pomaroli" />
+      </a>
+      <nav class="pm-nav__links" aria-label="Navegação">
+        <a href="#planos">Planos Pro</a>
+        <a href="#comparativo">Gratuito vs. Pro</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <div class="pm-nav__actions">
+        <a href="https://questoes.pomaroli.com.br/" class="pm-btn-ghost">Voltar à plataforma</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="up-hero">
+      <div class="pm-container">
+        <div class="up-pill">
+          <span class="up-pill__dot"></span>
+          <span>Upgrade de conta · Acesso imediato</span>
+        </div>
+        <h1 class="up-hero__title">Migre para o Pro e estude <em>sem limites</em></h1>
+        <p class="up-hero__sub">
+          Você já conhece a plataforma pelo plano gratuito. Escolha abaixo o plano ideal para liberar Tutor IA, editais verticalizados, simulados ilimitados e manter todo o seu histórico salvo.
+        </p>
+      </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section class="up-plans-sec" id="planos">
+      <div class="pm-container">
+        <div class="up-plans">
+
+          <!-- Plano Carreira -->
+          <article class="up-plan">
+            <div>
+              <div class="up-plan__tag">Foco em 1 carreira</div>
+              <h2 class="up-plan__name">Plano Carreira</h2>
+              <p class="up-plan__for">Ideal para quem já escolheu seu concurso e quer treinar com questões comentadas e IA.</p>
+              <p class="up-plan__price"><small>R$</small>29,90<span>/mês</span></p>
+              <p class="up-plan__note">Sem fidelidade · Cancele quando quiser</p>
+              <ul class="up-plan__list">
+                <li><span class="up-check">✓</span><span>Banco completo com <strong>96 mil+ questões reais</strong></span></li>
+                <li><span class="up-check">✓</span><span>Acesso liberado a <strong>1 carreira de concurso</strong></span></li>
+                <li><span class="up-check">✓</span><span><strong>Tutor IA</strong> com até 50 consultas/mês</span></li>
+                <li><span class="up-check">✓</span><span>Flashcards com repetição espaçada</span></li>
+                <li><span class="up-check">✓</span><span>Gabaritos comentados com pegadinhas das bancas</span></li>
+                <li><span class="up-check">✓</span><span>Acesso no app celular e computador</span></li>
+              </ul>
+            </div>
+            <button type="button" class="pm-btn-outline js-pm-checkout" data-off="02e1pyg9">Migrar para Carreira</button>
+          </article>
+
+          <!-- Plano Policial & Carreiras -->
+          <article class="up-plan up-plan--featured">
+            <span class="up-plan__badge">Mais escolhido</span>
+            <div>
+              <div class="up-plan__tag">Preparação completa</div>
+              <h2 class="up-plan__name">Plano Policial &amp; Carreiras</h2>
+              <p class="up-plan__for">Para quem quer Tutor IA ilimitado, edital verticalizado e diagnóstico de pontos fracos.</p>
+              <p class="up-plan__price"><small>R$</small>49,90<span>/mês</span></p>
+              <p class="up-plan__note">Sem fidelidade · Garantia de 7 dias</p>
+              <ul class="up-plan__list">
+                <li><span class="up-check">✓</span><span><strong>Tudo do Plano Carreira</strong></span></li>
+                <li><span class="up-check">✓</span><span><strong>Tutor IA ilimitado 24/7</strong> para desmontar pegadinhas</span></li>
+                <li><span class="up-check">✓</span><span><strong>Editais verticalizados</strong> (saiba o que estudar todo dia)</span></li>
+                <li><span class="up-check">✓</span><span><strong>Simulados cronometrados ilimitados</strong> no formato da banca</span></li>
+                <li><span class="up-check">✓</span><span>Decks de flashcards prontos das matérias</span></li>
+                <li><span class="up-check">✓</span><span>Análise de pontos fracos e diagnóstico de nota</span></li>
+              </ul>
+            </div>
+            <button type="button" class="pm-btn-lime js-pm-checkout" data-off="9ubsopfi">Migrar para Policial &amp; Carreiras</button>
+          </article>
+
+          <!-- Plano Black IA Total -->
+          <article class="up-plan">
+            <div>
+              <div class="up-plan__tag">Todas as carreiras</div>
+              <h2 class="up-plan__name">Plano Black IA Total</h2>
+              <p class="up-plan__for">Para quem presta múltiplos concursos e quer velocidade máxima com IA prioritária.</p>
+              <p class="up-plan__price"><small>R$</small>79,90<span>/mês</span></p>
+              <p class="up-plan__note">Sem fidelidade · Suporte prioritário</p>
+              <ul class="up-plan__list">
+                <li><span class="up-check">✓</span><span><strong>Acesso ilimitado a TODAS as 140+ carreiras</strong></span></li>
+                <li><span class="up-check">✓</span><span>PF, PRF, PCDF, Tribunais, Fiscais e Administrativas</span></li>
+                <li><span class="up-check">✓</span><span><strong>Tutor IA Prioritário</strong> em alta velocidade</span></li>
+                <li><span class="up-check">✓</span><span>Geração automática de flashcards via IA</span></li>
+                <li><span class="up-check">✓</span><span>Editais pós-edital atualizados no mesmo dia</span></li>
+                <li><span class="up-check">✓</span><span>Suporte prioritário direto no WhatsApp</span></li>
+              </ul>
+            </div>
+            <button type="button" class="pm-btn-outline js-pm-checkout" data-off="jk7zhfg1">Migrar para Black IA Total</button>
+          </article>
+
+        </div>
+
+        <div class="up-trust">
+          <span>✓ Seu histórico do plano gratuito continua salvo</span>
+          <span>✓ Liberação imediata no Pix ou cartão</span>
+          <span>✓ Garantia incondicional de 7 dias</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABELA COMPARATIVA -->
+    <section class="up-compare-sec" id="comparativo">
+      <div class="pm-container">
+        <div class="up-head">
+          <span class="up-head__eyebrow">Comparativo direto</span>
+          <h2 class="up-head__title">O que muda ao sair do plano gratuito</h2>
+          <p class="up-head__desc">Veja exatamente o que você desbloqueia em cada plano pago.</p>
+        </div>
+
+        <div class="up-table-wrap">
+          <table class="up-table">
+            <thead>
+              <tr>
+                <th>Recurso</th>
+                <th>Gratuito<small>R$ 0,00</small></th>
+                <th>Carreira<small>R$ 29,90/mês</small></th>
+                <th class="is-feat">Policial &amp; Carreiras<small>R$ 49,90/mês</small></th>
+                <th>Black IA Total<small>R$ 79,90/mês</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Banco de 96 mil+ questões reais</td>
+                <td>Limitado</td>
+                <td class="up-yes">Ilimitado</td>
+                <td class="up-yes is-feat">Ilimitado</td>
+                <td class="up-yes">Ilimitado</td>
+              </tr>
+              <tr>
+                <td>Carreiras de concurso</td>
+                <td>Degustação</td>
+                <td>1 carreira</td>
+                <td class="is-feat">Carreira escolhida</td>
+                <td class="up-yes">Todas (140+)</td>
+              </tr>
+              <tr>
+                <td>Tutor IA (explicação de pegadinhas)</td>
+                <td class="up-no">—</td>
+                <td>50 consultas/mês</td>
+                <td class="up-yes is-feat">Ilimitado 24/7</td>
+                <td class="up-yes">Ilimitado prioritário</td>
+              </tr>
+              <tr>
+                <td>Editais verticalizados</td>
+                <td class="up-no">—</td>
+                <td class="up-no">—</td>
+                <td class="up-yes is-feat">✓ Incluso</td>
+                <td class="up-yes">✓ Pós-edital no dia</td>
+              </tr>
+              <tr>
+                <td>Simulados cronometrados</td>
+                <td class="up-no">—</td>
+                <td class="up-no">—</td>
+                <td class="up-yes is-feat">Ilimitados</td>
+                <td class="up-yes">Ilimitados</td>
+              </tr>
+              <tr>
+                <td>Diagnóstico de pontos fracos</td>
+                <td class="up-no">—</td>
+                <td class="up-no">—</td>
+                <td class="up-yes is-feat">✓ Incluso</td>
+                <td class="up-yes">✓ Incluso</td>
+              </tr>
+              <tr>
+                <td>Flashcards inteligentes</td>
+                <td class="up-no">—</td>
+                <td class="up-yes">✓ Repetição espaçada</td>
+                <td class="up-yes is-feat">✓ + Decks prontos</td>
+                <td class="up-yes">✓ Gerados por IA</td>
+              </tr>
+              <tr>
+                <td>Suporte prioritário no WhatsApp</td>
+                <td class="up-no">—</td>
+                <td class="up-no">—</td>
+                <td class="is-feat up-no">—</td>
+                <td class="up-yes">✓ Incluso</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="up-faq-sec" id="duvidas">
+      <div class="pm-container">
+        <div class="up-head">
+          <span class="up-head__eyebrow">Dúvidas sobre o upgrade</span>
+          <h2 class="up-head__title">Antes de concluir sua assinatura</h2>
+        </div>
+
+        <div class="up-faq">
+          <details open>
+            <summary>Vou perder meu histórico de questões do plano gratuito?</summary>
+            <p>Não. Use o mesmo e-mail da sua conta atual na hora do pagamento que todo o seu histórico de questões resolvidas, acertos e estatísticas continua salvo e liberado no plano Pro.</p>
+          </details>
+          <details>
+            <summary>Quanto tempo leva para liberar depois que eu pagar?</summary>
+            <p>Pagamentos no cartão de crédito ou Pix liberam o acesso na hora, em poucos segundos após a confirmação da Hotmart.</p>
+          </details>
+          <details>
+            <summary>Posso cancelar ou mudar de plano depois?</summary>
+            <p>Sim. Os planos são mensais, sem fidelidade e sem multa. Você pode cancelar ou trocar de plano a qualquer momento.</p>
+          </details>
+          <details>
+            <summary>E se eu assinar e não gostar?</summary>
+            <p>Você tem garantia incondicional de 7 dias em todos os planos. Se não ficar satisfeito, devolvemos 100% do valor pago.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script id="pm-upgrade-checkout">
+    (function () {
+      var checkoutBase = ["https://", "pay.", "hotmart.com", "/F107350441I?off="].join("");
+      var buttons = document.querySelectorAll(".js-pm-checkout");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener("click", function () {
+          var off = this.getAttribute("data-off") || "9ubsopfi";
+          var url = checkoutBase + encodeURIComponent(off);
+          if (window.location.search) {
+            var q = window.location.search.replace(/^\?/, "");
+            if (q) url += "&" + q;
+          }
+          window.open(url, "_blank", "noopener,noreferrer");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

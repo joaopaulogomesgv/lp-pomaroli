@@ -20,6 +20,7 @@ Ao colocar qualquer shortcode abaixo em uma página do WordPress, o plugin inter
 | Shortcode | Página | Arquivo |
 |---|---|---|
 | `[pomaroli_lp pagina="alunos"]` | LP Alunos (Principal) | `lp-alunos-pomaroli.html` |
+| `[pomaroli_lp pagina="upgrade"]` | LP Upgrade Pro (Gratuito → Pago) | `upgrade-pro.html` |
 | `[pomaroli_lp pagina="whitelabel"]` | LP White-Label / Cursos | `index.html` |
 | `[pomaroli_lp pagina="teste-7-dias"]` | Teste 7 Dias Grátis | `teste-gratis-7-dias.html` |
 | `[pomaroli_lp pagina="afiliados"]` | Programa de Afiliados (50%) | `afiliados.html` |

@@ -33,6 +33,13 @@ function pomaroli_lps_get_pages_map() {
             'og_image'    => $og_image,
             'schema'      => 'alunos',
         ],
+        'upgrade' => [
+            'file'        => 'upgrade-pro.html',
+            'title'       => 'Migre para o Pro — Planos e Benefícios | Pomaroli',
+            'description' => 'Compare os planos da Pomaroli e faça upgrade da sua conta gratuita para liberar Tutor IA ilimitado, edital verticalizado, simulados e análise de pontos fracos.',
+            'og_image'    => $og_image,
+            'schema'      => 'alunos',
+        ],
         'whitelabel' => [
             'file'        => 'index.html',
             'title'       => 'Pomaroli — Plataforma White-Label de Questões com a Marca do Seu Curso',
@@ -190,6 +197,8 @@ function pomaroli_lps_get_routes() {
     $pages = pomaroli_lps_get_pages_map();
     return [
         ''                       => $pages['alunos'],
+        'upgrade'                => $pages['upgrade'],
+        'planos'                 => $pages['upgrade'],
         'plataforma-de-questoes' => $pages['whitelabel'],
         'questoes-gratis'        => $pages['teste-7-dias'],
         'afiliados'              => $pages['afiliados'],
@@ -334,6 +343,7 @@ function pomaroli_lps_render_page_config($cfg, $canonical) {
     if (function_exists('pomaroli_lps_whatsapp_bar')) {
         $main_pages = [
             'lp-alunos-pomaroli.html',
+            'upgrade-pro.html',
             'index.html',
             'teste-gratis-7-dias.html',
             'afiliados.html',
