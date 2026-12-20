@@ -456,18 +456,24 @@ add_action('wp_head', function () {
     $desc  = $og['description'] !== '' ? $og['description'] : $fallback_desc;
     $img   = $og['image'] !== '' ? $og['image'] : $fallback_img;
 
+    $is_home = (is_front_page() || is_home());
+
     echo "\n<meta property=\"og:locale\" content=\"pt_BR\" />\n";
     echo '<meta property="og:type" content="' . (is_singular('post') ? 'article' : 'website') . "\" />\n";
     echo '<meta property="og:site_name" content="' . esc_attr(get_bloginfo('name')) . "\" />\n";
-    echo '<meta property="og:title" content="' . esc_attr($title) . "\" />\n";
-    echo '<meta property="og:description" content="' . esc_attr($desc) . "\" />\n";
+    if (!$is_home) {
+        echo '<meta property="og:title" content="' . esc_attr($title) . "\" />\n";
+        echo '<meta property="og:description" content="' . esc_attr($desc) . "\" />\n";
+    }
     echo '<meta property="og:url" content="' . esc_url($canonical) . "\" />\n";
     if ($img) {
         echo '<meta property="og:image" content="' . esc_url($img) . "\" />\n";
     }
     echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
-    echo '<meta name="twitter:title" content="' . esc_attr($title) . "\" />\n";
-    echo '<meta name="twitter:description" content="' . esc_attr($desc) . "\" />\n";
+    if (!$is_home) {
+        echo '<meta name="twitter:title" content="' . esc_attr($title) . "\" />\n";
+        echo '<meta name="twitter:description" content="' . esc_attr($desc) . "\" />\n";
+    }
     if ($img) {
         echo '<meta name="twitter:image" content="' . esc_url($img) . "\" />\n";
     }

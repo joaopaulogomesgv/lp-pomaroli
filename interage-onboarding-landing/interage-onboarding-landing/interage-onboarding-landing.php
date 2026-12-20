@@ -3,7 +3,7 @@
  * Plugin Name: Interage - Onboarding e Apresentação do Cursinho (Landing)
  * Plugin URI: https://pomaroli.com.br
  * Description: Micro-plugin unificado Pomaroli: Onboarding interativo em 5 etapas para Donos de Cursinho + Engine de LPs ultra-rápidas ([pomaroli_lp]), SEO, GEO (/llms.txt) e Blog SSR.
- * Version: 1.2.6
+ * Version: 1.2.7
  * Author: Pomaroli & Antigravity
  * License: GPL2
  */
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'INTERAGE_ONBOARDING_LANDING_VERSION' ) ) {
-    define( 'INTERAGE_ONBOARDING_LANDING_VERSION', '1.2.6' );
+    define( 'INTERAGE_ONBOARDING_LANDING_VERSION', '1.2.7' );
 }
 
 class Interage_Onboarding_Landing_Plugin {
@@ -3307,4 +3307,59 @@ function pomaroli_sitemaps_permalink_admin_notice() {
         </p>
     </div>
     <?php
+}
+
+/* ==========================================================================
+   SEO DA PÁGINA INICIAL (TITLE, META DESCRIPTION & OPEN GRAPH SINCRONIZADOS)
+   ========================================================================== */
+
+/**
+ * Título SEO oficial da página inicial.
+ *
+ * @return string
+ */
+function pomaroli_home_seo_title() {
+    return 'Plataforma de Questões White-Label para Cursinhos e Mentores | Pomaroli';
+}
+
+/**
+ * Meta description oficial da página inicial.
+ *
+ * @return string
+ */
+function pomaroli_home_seo_description() {
+    return 'Tenha uma plataforma de questões white-label com a marca do seu cursinho ou mentoria. Entregue mais de 96 mil questões, simulados e métricas aos seus alunos.';
+}
+
+/**
+ * 1. Define o título exato da Home com prioridade alta.
+ *
+ * @param string $title Título atual do documento.
+ * @return string
+ */
+add_filter( 'pre_get_document_title', 'pomaroli_filter_home_document_title', 999 );
+function pomaroli_filter_home_document_title( $title ) {
+    if ( is_front_page() || is_home() ) {
+        return pomaroli_home_seo_title();
+    }
+    return $title;
+}
+
+/**
+ * 2 & 3. Injeta meta description, og:title e og:description sincronizados apenas na Home.
+ */
+add_action( 'wp_head', 'pomaroli_output_home_seo_meta', 1 );
+function pomaroli_output_home_seo_meta() {
+    if ( is_admin() || ( ! is_front_page() && ! is_home() ) ) {
+        return;
+    }
+
+    $title       = pomaroli_home_seo_title();
+    $description = pomaroli_home_seo_description();
+
+    echo '<meta name="description" content="' . esc_attr( $description ) . '" />' . "\n";
+    echo '<meta property="og:title" content="' . esc_attr( $title ) . '" />' . "\n";
+    echo '<meta property="og:description" content="' . esc_attr( $description ) . '" />' . "\n";
+    echo '<meta name="twitter:title" content="' . esc_attr( $title ) . '" />' . "\n";
+    echo '<meta name="twitter:description" content="' . esc_attr( $description ) . '" />' . "\n";
 }

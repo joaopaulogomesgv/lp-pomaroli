@@ -256,6 +256,28 @@ function pomaroli_lps_render_page_config($cfg, $canonical) {
         return false;
     }
 
+    $is_home = (is_front_page() || is_home() || trailingslashit($canonical) === trailingslashit(home_url('/')));
+    if ($is_home && function_exists('pomaroli_home_seo_title') && function_exists('pomaroli_home_seo_description')) {
+        $cfg['title']       = pomaroli_home_seo_title();
+        $cfg['description'] = pomaroli_home_seo_description();
+
+        $home_title_tag = '<title>' . esc_html($cfg['title']) . '</title>';
+        $home_desc_tag  = '<meta name="description" content="' . esc_attr($cfg['description']) . '" />';
+
+        if (preg_match('/<title>[\s\S]*?<\/title>/i', $html)) {
+            $html = preg_replace_callback('/<title>[\s\S]*?<\/title>/i', function () use ($home_title_tag) {
+                return $home_title_tag;
+            }, $html, 1);
+        }
+        if (preg_match('/<meta\s+name=["\']description["\'][^>]*>/i', $html)) {
+            $html = preg_replace_callback('/<meta\s+name=["\']description["\'][^>]*>/i', function () use ($home_desc_tag) {
+                return $home_desc_tag;
+            }, $html, 1);
+        } else {
+            $robots_meta_prefix = $home_desc_tag . "\n";
+        }
+    }
+
     $admin_head   = pomaroli_lps_admin_bar_head();
     $admin_footer = pomaroli_lps_admin_bar_footer();
 
@@ -263,7 +285,7 @@ function pomaroli_lps_render_page_config($cfg, $canonical) {
     if (!$is_noindex && is_page() && function_exists('pomaroli_is_noindex_post')) {
         $is_noindex = pomaroli_is_noindex_post(get_queried_object_id());
     }
-    $robots_meta = $is_noindex ? '<meta name="robots" content="noindex, follow" />' . "\n" : '';
+    $robots_meta = ($robots_meta_prefix ?? '') . ($is_noindex ? '<meta name="robots" content="noindex, follow" />' . "\n" : '');
 
     $seo_head = "\n" .
         $robots_meta .
