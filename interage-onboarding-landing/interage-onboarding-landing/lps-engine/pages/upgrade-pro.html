@@ -312,6 +312,32 @@
       margin-top: 2px;
     }
 
+    .up-cross {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: rgba(16, 18, 10, 0.06);
+      color: var(--text-3);
+      font-weight: 700;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .up-plan__list li.is-off {
+      color: var(--text-3);
+      text-decoration: line-through;
+    }
+
+    .up-plan__badge--dark {
+      background: var(--bg-dark);
+      color: #f5f7ee;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
     .up-plan__list strong { color: var(--text-1); }
 
     .pm-btn-lime, .pm-btn-outline {
@@ -560,62 +586,66 @@
           <!-- Plano Carreira -->
           <article class="up-plan">
             <div>
-              <div class="up-plan__tag">Foco em 1 carreira</div>
+              <div class="up-plan__tag">Foco em 1 concurso</div>
               <h2 class="up-plan__name">Plano Carreira</h2>
               <p class="up-plan__for">Ideal para quem já escolheu seu concurso e quer treinar com questões comentadas e IA.</p>
               <p class="up-plan__price"><small>R$</small>29,90<span>/mês</span></p>
               <p class="up-plan__note">Sem fidelidade · Cancele quando quiser</p>
               <ul class="up-plan__list">
-                <li><span class="up-check">✓</span><span>Banco completo com <strong>96 mil+ questões reais</strong></span></li>
-                <li><span class="up-check">✓</span><span>Acesso liberado a <strong>1 carreira de concurso</strong></span></li>
-                <li><span class="up-check">✓</span><span><strong>Tutor IA</strong> com até 50 consultas/mês</span></li>
-                <li><span class="up-check">✓</span><span>Flashcards com repetição espaçada</span></li>
-                <li><span class="up-check">✓</span><span>Gabaritos comentados com pegadinhas das bancas</span></li>
-                <li><span class="up-check">✓</span><span>Acesso no app celular e computador</span></li>
+                <li><span class="up-check">✓</span><span><strong>Questões ilimitadas</strong> com filtros avançados</span></li>
+                <li><span class="up-check">✓</span><span>Comentários completos em todas as questões</span></li>
+                <li><span class="up-check">✓</span><span><strong>Tutor IA</strong> (até 20 perguntas/dia)</span></li>
+                <li><span class="up-check">✓</span><span><strong>1 Edital Verticalizado</strong> gerado com IA</span></li>
+                <li><span class="up-check">✓</span><span>2 Simulados cronometrados por mês</span></li>
+                <li><span class="up-check">✓</span><span>Flashcards de revisão espaçada ilimitados</span></li>
+                <li><span class="up-check">✓</span><span>Caderno de Erros ilimitado + Exportação Anki</span></li>
+                <li><span class="up-check">✓</span><span>Painel de Desempenho e Jogo de Memorização</span></li>
+                <li class="is-off"><span class="up-cross">✕</span><span>Tutor IA ilimitado</span></li>
+                <li class="is-off"><span class="up-cross">✕</span><span>Múltiplos editais simultâneos</span></li>
               </ul>
             </div>
-            <button type="button" class="pm-btn-outline js-pm-checkout" data-off="02e1pyg9">Migrar para Carreira</button>
+            <button type="button" class="pm-btn-outline js-pm-checkout" data-off="02e1pyg9" data-bid="1797942568762">Assinar Plano Carreira</button>
           </article>
 
           <!-- Plano Policial & Carreiras -->
           <article class="up-plan up-plan--featured">
-            <span class="up-plan__badge">Mais escolhido</span>
+            <span class="up-plan__badge">Mais Escolhido</span>
             <div>
-              <div class="up-plan__tag">Preparação completa</div>
+              <div class="up-plan__tag">Melhor custo-benefício</div>
               <h2 class="up-plan__name">Plano Policial &amp; Carreiras</h2>
               <p class="up-plan__for">Para quem quer Tutor IA ilimitado, edital verticalizado e diagnóstico de pontos fracos.</p>
               <p class="up-plan__price"><small>R$</small>49,90<span>/mês</span></p>
               <p class="up-plan__note">Sem fidelidade · Garantia de 7 dias</p>
               <ul class="up-plan__list">
-                <li><span class="up-check">✓</span><span><strong>Tudo do Plano Carreira</strong></span></li>
-                <li><span class="up-check">✓</span><span><strong>Tutor IA ilimitado 24/7</strong> para desmontar pegadinhas</span></li>
-                <li><span class="up-check">✓</span><span><strong>Editais verticalizados</strong> (saiba o que estudar todo dia)</span></li>
-                <li><span class="up-check">✓</span><span><strong>Simulados cronometrados ilimitados</strong> no formato da banca</span></li>
-                <li><span class="up-check">✓</span><span>Decks de flashcards prontos das matérias</span></li>
-                <li><span class="up-check">✓</span><span>Análise de pontos fracos e diagnóstico de nota</span></li>
+                <li><span class="up-check">✓</span><span><strong>Tudo do Plano Carreira, mais:</strong></span></li>
+                <li><span class="up-check">✓</span><span><strong>Tutor IA 100% ILIMITADO</strong> (tire dúvidas sem trava, 24h)</span></li>
+                <li><span class="up-check">✓</span><span><strong>Até 3 Editais Verticalizados</strong> com IA simultâneos</span></li>
+                <li><span class="up-check">✓</span><span><strong>Simulados cronometrados ILIMITADOS</strong></span></li>
+                <li><span class="up-check">✓</span><span><strong>Diagnóstico completo de pontos fracos</strong> (saiba exatamente o que estudar)</span></li>
+                <li><span class="up-check">✓</span><span>Flashcards, Caderno de Erros e Exportação Anki ilimitados</span></li>
               </ul>
             </div>
-            <button type="button" class="pm-btn-lime js-pm-checkout" data-off="9ubsopfi">Migrar para Policial &amp; Carreiras</button>
+            <button type="button" class="pm-btn-lime js-pm-checkout" data-off="9ubsopfi" data-bid="1797942570489">Assinar Policial &amp; Carreiras</button>
           </article>
 
           <!-- Plano Black IA Total -->
           <article class="up-plan">
+            <span class="up-plan__badge up-plan__badge--dark">Acesso Total</span>
             <div>
-              <div class="up-plan__tag">Todas as carreiras</div>
+              <div class="up-plan__tag">Múltiplos concursos</div>
               <h2 class="up-plan__name">Plano Black IA Total</h2>
               <p class="up-plan__for">Para quem presta múltiplos concursos e quer velocidade máxima com IA prioritária.</p>
               <p class="up-plan__price"><small>R$</small>79,90<span>/mês</span></p>
-              <p class="up-plan__note">Sem fidelidade · Suporte prioritário</p>
+              <p class="up-plan__note">Sem fidelidade · Prioridade máxima</p>
               <ul class="up-plan__list">
-                <li><span class="up-check">✓</span><span><strong>Acesso ilimitado a TODAS as 140+ carreiras</strong></span></li>
-                <li><span class="up-check">✓</span><span>PF, PRF, PCDF, Tribunais, Fiscais e Administrativas</span></li>
-                <li><span class="up-check">✓</span><span><strong>Tutor IA Prioritário</strong> em alta velocidade</span></li>
-                <li><span class="up-check">✓</span><span>Geração automática de flashcards via IA</span></li>
-                <li><span class="up-check">✓</span><span>Editais pós-edital atualizados no mesmo dia</span></li>
-                <li><span class="up-check">✓</span><span>Suporte prioritário direto no WhatsApp</span></li>
+                <li><span class="up-check">✓</span><span><strong>Tudo do Plano Policial &amp; Carreiras, mais:</strong></span></li>
+                <li><span class="up-check">✓</span><span><strong>Editais Verticalizados ILIMITADOS</strong> (concilie quantos concursos quiser)</span></li>
+                <li><span class="up-check">✓</span><span><strong>Tutor IA ILIMITADO</strong> com prioridade máxima</span></li>
+                <li><span class="up-check">✓</span><span><strong>Simulados personalizados e com IA ILIMITADOS</strong></span></li>
+                <li><span class="up-check">✓</span><span>Acesso irrestrito a todas as ferramentas e futuras atualizações de IA</span></li>
               </ul>
             </div>
-            <button type="button" class="pm-btn-outline js-pm-checkout" data-off="jk7zhfg1">Migrar para Black IA Total</button>
+            <button type="button" class="pm-btn-outline js-pm-checkout" data-off="jk7zhfg1" data-bid="1797942572015">Assinar Black IA Total</button>
           </article>
 
         </div>
@@ -632,9 +662,9 @@
     <section class="up-compare-sec" id="comparativo">
       <div class="pm-container">
         <div class="up-head">
-          <span class="up-head__eyebrow">Comparativo direto</span>
-          <h2 class="up-head__title">O que muda ao sair do plano gratuito</h2>
-          <p class="up-head__desc">Veja exatamente o que você desbloqueia em cada plano pago.</p>
+          <span class="up-head__eyebrow">Compare os planos</span>
+          <h2 class="up-head__title">Compare os planos e escolha o seu</h2>
+          <p class="up-head__desc">Veja exatamente o que você libera ao migrar do Teste Grátis para o plano pago.</p>
         </div>
 
         <div class="up-table-wrap">
@@ -642,7 +672,7 @@
             <thead>
               <tr>
                 <th>Recurso</th>
-                <th>Gratuito<small>R$ 0,00</small></th>
+                <th>Teste Grátis (7 dias)<small>R$ 0,00</small></th>
                 <th>Carreira<small>R$ 29,90/mês</small></th>
                 <th class="is-feat">Policial &amp; Carreiras<small>R$ 49,90/mês</small></th>
                 <th>Black IA Total<small>R$ 79,90/mês</small></th>
@@ -650,60 +680,60 @@
             </thead>
             <tbody>
               <tr>
-                <td>Banco de 96 mil+ questões reais</td>
-                <td>Limitado</td>
+                <td>Questões por dia</td>
+                <td>25 / dia</td>
                 <td class="up-yes">Ilimitado</td>
                 <td class="up-yes is-feat">Ilimitado</td>
                 <td class="up-yes">Ilimitado</td>
               </tr>
               <tr>
-                <td>Carreiras de concurso</td>
-                <td>Degustação</td>
-                <td>1 carreira</td>
-                <td class="is-feat">Carreira escolhida</td>
-                <td class="up-yes">Todas (140+)</td>
+                <td>Comentários das questões</td>
+                <td class="up-yes">✓</td>
+                <td class="up-yes">✓</td>
+                <td class="up-yes is-feat">✓</td>
+                <td class="up-yes">✓</td>
               </tr>
               <tr>
-                <td>Tutor IA (explicação de pegadinhas)</td>
-                <td class="up-no">—</td>
-                <td>50 consultas/mês</td>
-                <td class="up-yes is-feat">Ilimitado 24/7</td>
-                <td class="up-yes">Ilimitado prioritário</td>
+                <td>Tutor IA</td>
+                <td>5 perguntas/dia</td>
+                <td>20 perguntas/dia</td>
+                <td class="up-yes is-feat">Ilimitado</td>
+                <td class="up-yes">Ilimitado (Prioritário)</td>
               </tr>
               <tr>
-                <td>Editais verticalizados</td>
-                <td class="up-no">—</td>
-                <td class="up-no">—</td>
-                <td class="up-yes is-feat">✓ Incluso</td>
-                <td class="up-yes">✓ Pós-edital no dia</td>
+                <td>Editais Verticalizados c/ IA</td>
+                <td>1 edital</td>
+                <td>1 edital</td>
+                <td class="up-yes is-feat">Até 3 editais</td>
+                <td class="up-yes">Ilimitados</td>
               </tr>
               <tr>
                 <td>Simulados cronometrados</td>
-                <td class="up-no">—</td>
-                <td class="up-no">—</td>
+                <td>1 (até 20 questões)</td>
+                <td>2 / mês</td>
                 <td class="up-yes is-feat">Ilimitados</td>
                 <td class="up-yes">Ilimitados</td>
               </tr>
               <tr>
+                <td>Flashcards &amp; Caderno de Erros</td>
+                <td>15 cards / 1 caderno</td>
+                <td class="up-yes">Ilimitados</td>
+                <td class="up-yes is-feat">Ilimitados</td>
+                <td class="up-yes">Ilimitados</td>
+              </tr>
+              <tr>
+                <td>Exportação para Anki</td>
+                <td class="up-no">✕</td>
+                <td class="up-yes">✓</td>
+                <td class="up-yes is-feat">✓</td>
+                <td class="up-yes">✓</td>
+              </tr>
+              <tr>
                 <td>Diagnóstico de pontos fracos</td>
-                <td class="up-no">—</td>
-                <td class="up-no">—</td>
-                <td class="up-yes is-feat">✓ Incluso</td>
-                <td class="up-yes">✓ Incluso</td>
-              </tr>
-              <tr>
-                <td>Flashcards inteligentes</td>
-                <td class="up-no">—</td>
-                <td class="up-yes">✓ Repetição espaçada</td>
-                <td class="up-yes is-feat">✓ + Decks prontos</td>
-                <td class="up-yes">✓ Gerados por IA</td>
-              </tr>
-              <tr>
-                <td>Suporte prioritário no WhatsApp</td>
-                <td class="up-no">—</td>
-                <td class="up-no">—</td>
-                <td class="is-feat up-no">—</td>
-                <td class="up-yes">✓ Incluso</td>
+                <td>Parcial</td>
+                <td>Básico</td>
+                <td class="up-yes is-feat">Completo</td>
+                <td class="up-yes">Completo</td>
               </tr>
             </tbody>
           </table>
@@ -748,7 +778,11 @@
       for (var i = 0; i < buttons.length; i++) {
         buttons[i].addEventListener("click", function () {
           var off = this.getAttribute("data-off") || "9ubsopfi";
+          var bid = this.getAttribute("data-bid") || "";
           var url = checkoutBase + encodeURIComponent(off);
+          if (bid) {
+            url += "&bid=" + encodeURIComponent(bid);
+          }
           if (window.location.search) {
             var q = window.location.search.replace(/^\?/, "");
             if (q) url += "&" + q;

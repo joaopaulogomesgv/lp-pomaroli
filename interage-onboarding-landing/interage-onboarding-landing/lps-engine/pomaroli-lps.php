@@ -204,6 +204,7 @@ function pomaroli_lps_get_routes() {
     $pages = pomaroli_lps_get_pages_map();
     return [
         ''                       => $pages['alunos'],
+        'assinatura'             => $pages['upgrade'],
         'upgrade'                => $pages['upgrade'],
         'planos'                 => $pages['upgrade'],
         'grupo-pcmg'             => $pages['grupo-pcmg'],

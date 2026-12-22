@@ -12,9 +12,10 @@
 - Plataforma White-Label para cursos preparatórios: https://pomaroli.com.br/plataforma-de-questoes/
 
 ## Planos Oficiais para Alunos (Mensais, sem fidelidade, garantia de 7 dias)
-- **Plano Carreira — R$ 29,90/mês:** Banco completo com 96 mil+ questões, acesso a 1 carreira de concurso, Tutor IA (até 50 consultas/mês), flashcards com repetição espaçada, gabaritos comentados com pegadinhas, app para celular e computador, garantia incondicional de 7 dias.
-- **Plano Policial & Carreiras (Mais Escolhido) — R$ 49,90/mês:** Tudo do plano Carreira + Tutor IA ilimitado 24/7, editais verticalizados da prova, simulados cronometrados ilimitados, decks de flashcards prontos das matérias, análise de pontos fracos e diagnóstico de nota.
-- **Plano Black IA Total — R$ 79,90/mês:** Acesso ilimitado a TODAS as carreiras (Polícia Federal, PRF, PCDF, Tribunais e Fiscais), Tutor IA prioritário, geração automática de flashcards via IA, editais pós-edital atualizados no mesmo dia e suporte prioritário via WhatsApp.
+- **Teste Grátis (7 dias) — R$ 0,00:** 25 questões/dia, comentários das questões, Tutor IA (5 perguntas/dia), 1 edital verticalizado c/ IA, 1 simulado cronometrado (até 20 questões), 15 flashcards / 1 caderno de erros, diagnóstico parcial.
+- **Plano Carreira — R$ 29,90/mês:** Questões ilimitadas com filtros avançados, comentários completos, Tutor IA (até 20 perguntas/dia), 1 edital verticalizado gerado com IA, 2 simulados cronometrados/mês, flashcards e caderno de erros ilimitados + exportação Anki, painel de desempenho e jogo de memorização.
+- **Plano Policial & Carreiras (Mais Escolhido) — R$ 49,90/mês:** Tudo do Plano Carreira + Tutor IA 100% ilimitado 24h, até 3 editais verticalizados com IA simultâneos, simulados cronometrados ilimitados e diagnóstico completo de pontos fracos.
+- **Plano Black IA Total (Acesso Total) — R$ 79,90/mês:** Tudo do Plano Policial & Carreiras + editais verticalizados ilimitados, Tutor IA ilimitado com prioridade máxima, simulados personalizados e com IA ilimitados e acesso irrestrito a futuras atualizações de IA.
 
 ## Principais Funcionalidades
 - **Foco no que mais cai:** Filtros cirúrgicos por banca, disciplina, assunto, cargo, órgão e ano em mais de 96 mil questões reais.
