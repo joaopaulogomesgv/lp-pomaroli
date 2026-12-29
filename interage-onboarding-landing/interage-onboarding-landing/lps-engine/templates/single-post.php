@@ -181,15 +181,24 @@ $schema = [
     }
     .pm-body img { max-width: 100%; height: auto; border-radius: 12px; margin: 20px 0; }
     .pm-cta-box {
-      margin-top: 48px; padding: 34px 28px; border-radius: 22px;
-      background: #10120a; color: #f5f7ee; text-align: center;
+      margin-top: 44px; padding: 36px 28px; border-radius: 22px;
+      background: radial-gradient(ellipse 85% 65% at 50% 0%, rgba(185, 216, 6, 0.16), transparent 70%), #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 40px -18px rgba(16, 18, 10, 0.1);
+      color: var(--text-1); text-align: center;
+    }
+    .pm-cta-box__badge {
+      display: inline-block; font-family: "JetBrains Mono", monospace;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--lime-text); background: rgba(185, 216, 6, 0.2);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
     }
     .pm-cta-box h2 {
       font-family: "Bricolage Grotesque", sans-serif; font-size: 26px; font-weight: 800;
-      margin-bottom: 10px; color: #ffffff;
+      margin-bottom: 10px; color: var(--text-1); line-height: 1.2; letter-spacing: -0.02em;
     }
-    .pm-cta-box p { font-size: 15px; color: rgba(245, 247, 238, 0.72); margin-bottom: 22px; }
-    .pm-cta-box .pm-post-btn { height: 48px; padding: 0 26px; font-size: 15px; }
+    .pm-cta-box p { font-size: 15px; color: var(--text-2); max-width: 560px; margin: 0 auto 22px; }
+    .pm-cta-box .pm-post-btn { height: 48px; padding: 0 28px; font-size: 15px; }
     .pm-wa-box {
       margin-top: 36px; padding: 28px 26px; border-radius: 20px;
       background: #ffffff; border: 1.5px solid rgba(37, 211, 102, 0.45);
@@ -284,6 +293,7 @@ $schema = [
       <?php endif; ?>
 
       <section class="pm-cta-box">
+        <span class="pm-cta-box__badge">Teste Gratuito · 7 Dias</span>
         <h2>Pratique o que mais cai na sua banca por 7 dias grátis</h2>
         <p>Acesse 96 mil+ questões reais, edital verticalizado, simulados cronometrados e diagnóstico de pontos fracos.</p>
         <a href="https://questoes.pomaroli.com.br/entrar/?convite=uhalmaUgiRmTJlxo" target="_blank" rel="noopener noreferrer" class="pm-post-btn">Experimentar 7 dias grátis →</a>

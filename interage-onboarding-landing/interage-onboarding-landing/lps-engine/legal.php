@@ -62,16 +62,20 @@ HTML;
  *
  * @param bool $with_strip Exibe a faixa com CNPJ/endereço (as páginas legais já têm no rodapé).
  */
-function pomaroli_lps_legal_footer($with_strip = true) {
+function pomaroli_lps_legal_footer($with_strip = true, $dark_strip = false) {
     $e = pomaroli_lps_company();
+    $strip_class = $dark_strip ? 'pm-legal-strip pm-legal-strip--dark' : 'pm-legal-strip';
     ob_start();
     ?>
 <style id="pomaroli-legal-ui">
-  .pm-legal-strip{background:#0d0f08;color:rgba(245,247,238,.62);font:400 12.5px/1.6 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;padding:14px 0;margin:0;position:relative;z-index:5;border-top:1px solid rgba(255,255,255,.06)}
-  .pm-legal-strip__in{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
-  .pm-legal-strip a{color:rgba(245,247,238,.82);text-decoration:none}
-  .pm-legal-strip a:hover{color:#b9d806;text-decoration:underline}
-  .pm-legal-strip nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+  .pm-legal-strip{background:#eeefe8;color:#525646;font:400 12.5px/1.6 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;padding:22px 0;margin:0;position:relative;z-index:5;border-top:1px solid rgba(16,18,10,.09)}
+  .pm-legal-strip__in{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+  .pm-legal-strip a{color:#10120a;font-weight:500;text-decoration:none}
+  .pm-legal-strip a:hover{color:#596c00;text-decoration:underline}
+  .pm-legal-strip nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+  .pm-legal-strip--dark{background:#0d0f08;color:rgba(245,247,238,.62);border-top-color:rgba(255,255,255,.08)}
+  .pm-legal-strip--dark a{color:rgba(245,247,238,.85)}
+  .pm-legal-strip--dark a:hover{color:#b9d806}
   .pm-ck{position:fixed;left:20px;bottom:20px;z-index:2147483000;width:min(420px,calc(100vw - 40px));background:#ffffff;color:#10120a;border:1px solid rgba(16,18,10,.12);border-radius:18px;box-shadow:0 24px 60px -12px rgba(16,18,10,.35);padding:20px;font:400 14px/1.55 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box}
   .pm-ck[hidden]{display:none!important}
   .pm-ck *{box-sizing:border-box}
@@ -92,7 +96,7 @@ function pomaroli_lps_legal_footer($with_strip = true) {
   @media (max-width:560px){.pm-ck{left:10px;right:10px;bottom:10px;width:auto}.pm-legal-strip__in{padding:0 16px}}
 </style>
 <?php if ($with_strip) : ?>
-<div class="pm-legal-strip" role="contentinfo">
+<div class="<?php echo esc_attr($strip_class); ?>" role="contentinfo">
   <div class="pm-legal-strip__in">
     <span><?php echo esc_html($e['fantasia'] . ' · ' . $e['titular'] . ' — ' . $e['tipo'] . ' · CNPJ ' . $e['cnpj'] . ' · ' . $e['endereco']); ?> · <a href="mailto:<?php echo esc_attr($e['email']); ?>"><?php echo esc_html($e['email']); ?></a> · <a href="<?php echo esc_url($e['wa']); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html($e['tel']); ?></a></span>
     <nav aria-label="Links legais">
@@ -212,14 +216,14 @@ function pomaroli_lps_legal_footer($with_strip = true) {
 /**
  * Insere consentimento no <head> e a faixa legal/banner antes de </body> de um HTML completo.
  */
-function pomaroli_lps_inject_legal($html, $with_strip = true) {
+function pomaroli_lps_inject_legal($html, $with_strip = true, $dark_strip = false) {
     $consent = pomaroli_lps_consent_head();
     if (preg_match('/<head(\s[^>]*)?>/i', $html)) {
         $html = preg_replace_callback('/<head(\s[^>]*)?>/i', function ($m) use ($consent) {
             return $m[0] . "\n" . $consent;
         }, $html, 1);
     }
-    $footer = pomaroli_lps_legal_footer($with_strip);
+    $footer = pomaroli_lps_legal_footer($with_strip, $dark_strip);
     if (stripos($html, '</body>') !== false) {
         $pos  = strripos($html, '</body>');
         $html = substr($html, 0, $pos) . $footer . substr($html, $pos);

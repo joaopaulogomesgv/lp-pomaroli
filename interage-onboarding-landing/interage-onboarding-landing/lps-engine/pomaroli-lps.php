@@ -345,8 +345,10 @@ function pomaroli_lps_render_page_config($cfg, $canonical) {
 
     if (function_exists('pomaroli_lps_inject_legal')) {
         $legal_pages = ['privacidade.html', 'termos.html', 'reembolso.html', 'cookies.html', 'lgpd.html'];
+        $dark_pages  = ['erro-que-derruba.html', 'hackeia.html', 'teste-gratis-7-dias.html'];
         $with_strip  = !in_array($cfg['file'], $legal_pages, true);
-        $html        = pomaroli_lps_inject_legal($html, $with_strip);
+        $dark_strip  = in_array($cfg['file'], $dark_pages, true);
+        $html        = pomaroli_lps_inject_legal($html, $with_strip, $dark_strip);
     }
 
     if (function_exists('pomaroli_lps_whatsapp_bar')) {
