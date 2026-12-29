@@ -95,7 +95,7 @@ function pomaroli_lps_legal_footer($with_strip = true, $dark_strip = false) {
   .pm-privacy-note a{color:inherit!important;text-decoration:underline!important}
   @media (max-width:560px){.pm-ck{left:10px;right:10px;bottom:10px;width:auto}.pm-legal-strip__in{padding:0 16px}}
 </style>
-<?php if ($with_strip) : ?>
+<?php if ($with_strip === true) : ?>
 <div class="<?php echo esc_attr($strip_class); ?>" role="contentinfo">
   <div class="pm-legal-strip__in">
     <span><?php echo esc_html($e['fantasia'] . ' · ' . $e['titular'] . ' — ' . $e['tipo'] . ' · CNPJ ' . $e['cnpj'] . ' · ' . $e['endereco']); ?> · <a href="mailto:<?php echo esc_attr($e['email']); ?>"><?php echo esc_html($e['email']); ?></a> · <a href="<?php echo esc_url($e['wa']); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html($e['tel']); ?></a></span>
@@ -109,7 +109,7 @@ function pomaroli_lps_legal_footer($with_strip = true, $dark_strip = false) {
     </nav>
   </div>
 </div>
-<?php else : ?>
+<?php elseif ($with_strip === false) : ?>
 <div style="text-align:center;padding:12px 0 20px;font:500 13px Inter,sans-serif;"><a href="#" class="js-pm-cookie-prefs" style="color:#596c00;text-decoration:underline;">Preferências de cookies</a></div>
 <?php endif; ?>
 <div class="pm-ck" id="pmCookie" role="dialog" aria-label="Preferências de cookies" hidden>

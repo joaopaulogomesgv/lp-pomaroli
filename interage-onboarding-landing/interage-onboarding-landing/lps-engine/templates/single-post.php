@@ -226,10 +226,97 @@ $schema = [
     }
     .pm-wa-btn:hover { background: #1ebe5b; transform: translateY(-1px); }
     .pm-wa-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .pm-post-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 56px 0 28px;
+      margin-top: 32px;
+      color: var(--text-2);
+    }
+    .pm-post-footer__in {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .pm-post-footer__grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.15fr;
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pm-post-footer__brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pm-post-footer__brand span {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-1);
+    }
+    .pm-post-footer__tag {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-2);
+      max-width: 300px;
+    }
+    .pm-post-footer__col h4 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-1);
+      margin-bottom: 14px;
+    }
+    .pm-post-footer__col ul {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+    .pm-post-footer__col a {
+      font-size: 13.5px;
+      color: var(--text-2);
+      transition: color 0.15s ease;
+    }
+    .pm-post-footer__col a:hover { color: var(--text-1); }
+    .pm-post-footer__bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 12.5px;
+      color: var(--text-3);
+    }
+    .pm-post-footer__legal {
+      line-height: 1.6;
+    }
+    .pm-post-footer__bottom-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .pm-post-footer__bottom-links a {
+      color: var(--text-2);
+      font-weight: 500;
+    }
+    .pm-post-footer__bottom-links a:hover { color: var(--text-1); text-decoration: underline; }
+    @media (max-width: 860px) {
+      .pm-post-footer__grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
     @media (max-width: 720px) {
       .pm-post-nav { display: none; }
-      .pm-article { padding: 32px 16px 60px; }
+      .pm-article { padding: 32px 16px 48px; }
       .pm-wa-btn { width: 100%; }
+      .pm-post-footer { padding: 40px 0 24px; }
+      .pm-post-footer__grid { grid-template-columns: 1fr; gap: 24px; }
+      .pm-post-footer__in { padding: 0 16px; }
     }
   </style>
   <?php if (function_exists('pomaroli_lps_consent_head')) echo pomaroli_lps_consent_head(); ?>
@@ -300,7 +387,60 @@ $schema = [
       </section>
     </article>
   </main>
-  <?php if (function_exists('pomaroli_lps_legal_footer')) echo pomaroli_lps_legal_footer(true); ?>
+
+  <footer class="pm-post-footer">
+    <div class="pm-post-footer__in">
+      <div class="pm-post-footer__grid">
+        <div>
+          <a href="/" class="pm-post-footer__brand" aria-label="Pomaroli — Início">
+            <img src="<?php echo esc_url($logo); ?>" alt="Pomaroli" width="28" height="32" style="display:block;object-fit:contain;" />
+            <span>Pomaroli</span>
+          </a>
+          <p class="pm-post-footer__tag">Plataforma de questões, edital verticalizado, simulados cronometrados e estudo adaptativo para aprovação em concursos públicos.</p>
+        </div>
+        <div class="pm-post-footer__col">
+          <h4>Plataforma</h4>
+          <ul>
+            <li><a href="/">Início</a></li>
+            <li><a href="/assinatura/">Planos Pro</a></li>
+            <li><a href="https://questoes.pomaroli.com.br/entrar/?convite=uhalmaUgiRmTJlxo" target="_blank" rel="noopener noreferrer">Testar 7 dias grátis</a></li>
+            <li><a href="/plataforma-de-questoes/">Para cursinhos (White-Label)</a></li>
+          </ul>
+        </div>
+        <div class="pm-post-footer__col">
+          <h4>Conteúdo</h4>
+          <ul>
+            <li><a href="/blog/">Blog Pomaroli</a></li>
+            <li><a href="https://questoes.pomaroli.com.br/" target="_blank" rel="noopener noreferrer">Entrar na plataforma</a></li>
+            <li><a href="/afiliados/">Programa de Afiliados</a></li>
+            <li><a href="https://wa.me/5533984607736" target="_blank" rel="noopener noreferrer">WhatsApp: (33) 98460-7736</a></li>
+          </ul>
+        </div>
+        <div class="pm-post-footer__col">
+          <h4>Legal &amp; Privacidade</h4>
+          <ul>
+            <li><a href="/termos/">Termos de Uso</a></li>
+            <li><a href="/privacidade/">Política de Privacidade</a></li>
+            <li><a href="/reembolso/">Reembolso (7 dias)</a></li>
+            <li><a href="/cookies/">Política de Cookies</a></li>
+            <li><a href="/lgpd/">Seus dados (LGPD)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pm-post-footer__bottom">
+        <div class="pm-post-footer__legal">
+          © <?php echo esc_html(wp_date('Y')); ?> Pomaroli · João Paulo Gomes — MEI · CNPJ 46.654.844/0001-90 · Rua Minas Gerais, 272 — Governador Valadares/MG
+        </div>
+        <div class="pm-post-footer__bottom-links">
+          <a href="mailto:contato@pomaroli.com.br">contato@pomaroli.com.br</a>
+          <a href="#" class="js-pm-cookie-prefs">Preferências de cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <?php if (function_exists('pomaroli_lps_legal_footer')) echo pomaroli_lps_legal_footer('none'); ?>
   <?php if (function_exists('pomaroli_lps_admin_bar_footer')) echo pomaroli_lps_admin_bar_footer(); ?>
 </body>
 </html>
